@@ -29,7 +29,9 @@ Compliance and legal teams operating in Brazil's rapidly evolving betting and lo
 ## Live Dashboard Preview
 
 ### 1. Executive Overview & Verified Updates Feed
-Displays real-time KPIs (**Verified Updates**, **Sources Healthy**, **False Positives Blocked**, and **Last Automated Run** in BRT), interactive filters by jurisdiction/level/impact, and an instant **EN / PT** summary toggle.
+Displays real-time KPIs (**Verified Updates**, **Sources Healthy**, **False Positives Blocked**, **Last Automated Run** in BRT, and **Est. Time Saved**), interactive filters by jurisdiction/level/impact, and an instant **EN / PT** summary toggle.
+
+The **Est. Time Saved** KPI dynamically tracks cumulative human compliance time saved across 7-day-a-week automated runs: `3 min × sources_checked` (~57 min per full 19-source run) **plus** `10 min × verified_updates` whenever new regulations are detected, summarized bilingually, and emailed.
 
 ![Dashboard Overview and Verified Updates](assets/dashboard-overview.png)
 
@@ -209,3 +211,7 @@ To monitor a new regulator or state lottery, add a YAML block to [`sources.yaml`
       - "main"
       - "article"
 ```
+
+---
+
+*Developed by Joao Victor*
