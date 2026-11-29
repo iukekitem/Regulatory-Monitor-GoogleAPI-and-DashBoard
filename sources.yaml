@@ -250,11 +250,11 @@ sources:
     notes: "Automated grounded web search for Banese CTLOTESE and Sergipe lottery regulation updates."
 
   - id: br_other_states_search
-    name: "RN & Other Brazilian States — New iGaming / Lottery Regulations"
+    name: "Other Brazilian States — New iGaming / Lottery Regulations"
     jurisdiction: "Other States"
-    agency: "State Governments / SEFAZ-RN / State Lotteries"
+    agency: "State Governments / Emerging State Lotteries"
     schedule: "weekly"
     type: "web_search"
-    url: "https://www.sefaz.rn.gov.br/"
-    search_query: "SEFAZ-RN OR loteria estadual apostas de quota fixa iGaming iLottery portaria decreto resolução credenciamento edital regulamentação estado Brasil"
-    notes: "Automated grounded web search across SEFAZ-RN and other Brazilian states publishing new iGaming, sportsbook, or lottery regulations."
+    url: "https://www.gov.br/"
+    search_query: "loteria estadual OR Amapá OR Bahia OR Ceará OR Goiás OR Pernambuco OR Distrito Federal OR Mato Grosso apostas de quota fixa iGaming iLottery portaria decreto resolução credenciamento edital regulamentação Brasil"
+    notes: "Automated grounded web search across all other Brazilian states (such as Amapá and any emerging jurisdictions) publishing new iGaming, sportsbook, or lottery regulations."
