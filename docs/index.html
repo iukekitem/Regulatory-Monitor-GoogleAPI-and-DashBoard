@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brazil iGaming &amp; iLottery Regulatory Radar</title>
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -12,16 +12,16 @@
       <div class="brand">
         <div class="brand-dot" aria-hidden="true"></div>
         <div>
-          <h1>Brazil iGaming &amp; iLottery Regulatory Radar</h1>
-          <p class="subtitle">Automated Daily Federal &amp; State Compliance Monitor (08:00 BRT) · Zero-Spam Email Alerts</p>
+          <h1 data-i18n="appTitle">Brazil iGaming &amp; iLottery Regulatory Radar</h1>
+          <p class="subtitle" data-i18n="appSubtitle">Automated Daily Federal &amp; State Compliance Monitor (08:00 BRT)</p>
         </div>
       </div>
       <div class="topbar-actions">
-        <div class="lang-toggle" role="group" aria-label="Summary Language">
+        <div class="lang-toggle" role="group" aria-label="Language">
           <button id="lang-en" class="lang-btn active" type="button">EN</button>
           <button id="lang-pt" class="lang-btn" type="button">PT</button>
         </div>
-        <button id="refresh-btn" class="btn-secondary" type="button">Refresh Data</button>
+        <button id="refresh-btn" class="btn-secondary" type="button" data-i18n="refreshBtn">Refresh Data</button>
       </div>
     </div>
   </header>
@@ -30,22 +30,22 @@
     <!-- KPI Strip -->
     <section class="kpi-grid" aria-label="Monitoring Overview">
       <div class="kpi-card">
-        <span class="kpi-label">Verified Updates</span>
+        <span class="kpi-label" data-i18n="kpiUpdates">Verified Updates</span>
         <strong id="kpi-updates" class="kpi-value">—</strong>
         <span id="kpi-high-impact" class="kpi-meta">Loading…</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Sources Healthy</span>
+        <span class="kpi-label" data-i18n="kpiHealth">Sources Healthy</span>
         <strong id="kpi-health" class="kpi-value">—</strong>
         <span id="kpi-health-detail" class="kpi-meta">Checking portals…</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">False Positives Blocked</span>
+        <span class="kpi-label" data-i18n="kpiNoise">False Positives Blocked</span>
         <strong id="kpi-noise" class="kpi-value">—</strong>
-        <span class="kpi-meta">Filtered by 3-layer AI gate</span>
+        <span class="kpi-meta" data-i18n="kpiNoiseMeta">Filtered by 3-layer AI gate</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Last Automated Run</span>
+        <span class="kpi-label" data-i18n="kpiLastRun">Last Automated Run</span>
         <strong id="kpi-last-run" class="kpi-value kpi-value-sm">—</strong>
         <span id="kpi-last-schedule" class="kpi-meta">Waiting for first run</span>
       </div>
@@ -54,13 +54,13 @@
     <!-- Navigation Tabs -->
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="updates" role="tab" aria-selected="true">
-        Verified Updates <span id="badge-updates" class="pill">0</span>
+        <span data-i18n="tabUpdates">Verified Updates</span> <span id="badge-updates" class="pill">0</span>
       </button>
       <button class="tab" data-tab="sources" role="tab" aria-selected="false">
-        Monitored Sources <span id="badge-sources" class="pill">0</span>
+        <span data-i18n="tabSources">Monitored Sources</span> <span id="badge-sources" class="pill">0</span>
       </button>
       <button class="tab" data-tab="runs" role="tab" aria-selected="false">
-        Run Audit Log <span id="badge-runs" class="pill">0</span>
+        <span data-i18n="tabRuns">Run Audit Log</span> <span id="badge-runs" class="pill">0</span>
       </button>
     </nav>
 
@@ -72,15 +72,15 @@
           <option value="all">All Jurisdictions</option>
         </select>
         <select id="filter-schedule" aria-label="Filter by level">
-          <option value="all">All Levels (Daily)</option>
-          <option value="daily">Federal (Daily 08:00 BRT)</option>
-          <option value="weekly">State (Daily 08:00 BRT)</option>
+          <option value="all" data-i18n="optAllLevels">All Levels (Daily)</option>
+          <option value="daily" data-i18n="optFederalDaily">Federal (Daily 08:00 BRT)</option>
+          <option value="weekly" data-i18n="optStateDaily">State (Daily 08:00 BRT)</option>
         </select>
         <select id="filter-impact" aria-label="Filter by impact">
-          <option value="all">All Impact Levels</option>
-          <option value="high">High Impact</option>
-          <option value="medium">Medium Impact</option>
-          <option value="info">Info</option>
+          <option value="all" data-i18n="optAllImpact">All Impact Levels</option>
+          <option value="high" data-i18n="optHighImpact">High Impact</option>
+          <option value="medium" data-i18n="optMedImpact">Medium Impact</option>
+          <option value="info" data-i18n="optInfoImpact">Info</option>
         </select>
       </div>
       <div id="updates-list" class="updates-list"></div>
@@ -88,31 +88,39 @@
 
     <!-- TAB 2: MONITORED SOURCES -->
     <section id="panel-sources" class="tab-panel">
+      <div class="info-banner" role="note">
+        <div class="info-banner-icon" aria-hidden="true">i</div>
+        <div class="info-banner-body">
+          <strong data-i18n="fallbackTitle">Automatic Google Search Fallback for Geo-Restricted Portals</strong>
+          <p data-i18n="fallbackDesc">Some Brazilian state .gov.br portals restrict automated requests from cloud servers outside Brazil (returning HTTP 403 or timeout). Whenever direct access is unavailable, this monitor automatically runs a targeted Google Search via Gemini for that agency to capture new portarias, editais, and resolutions—ensuring continuous coverage.</p>
+        </div>
+      </div>
+
       <div class="filters-bar">
         <select id="source-schedule-filter" aria-label="Filter sources by level">
-          <option value="all">All Sources (Daily 08:00 BRT)</option>
-          <option value="daily">Federal (Daily 08:00 BRT)</option>
-          <option value="weekly">State (Daily 08:00 BRT)</option>
+          <option value="all" data-i18n="optAllSources">All Sources (Daily 08:00 BRT)</option>
+          <option value="daily" data-i18n="optFederalDaily">Federal (Daily 08:00 BRT)</option>
+          <option value="weekly" data-i18n="optStateDaily">State (Daily 08:00 BRT)</option>
         </select>
         <select id="source-status-filter" aria-label="Filter sources by status">
-          <option value="all">All Statuses</option>
-          <option value="ok">Healthy</option>
-          <option value="warning">Warning</option>
-          <option value="error">Error</option>
-          <option value="never_run">Not Yet Run</option>
+          <option value="all" data-i18n="optAllStatus">All Statuses</option>
+          <option value="ok" data-i18n="statusOk">Healthy</option>
+          <option value="warning" data-i18n="statusWarning">Warning / Fallback</option>
+          <option value="error" data-i18n="statusError">Error</option>
+          <option value="never_run" data-i18n="statusPending">Pending</option>
         </select>
       </div>
       <div class="table-wrap">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Status</th>
-              <th>Source</th>
-              <th>Jurisdiction</th>
-              <th>Schedule</th>
-              <th>Tracked</th>
-              <th>Last Checked (BRT)</th>
-              <th>Link</th>
+              <th data-i18n="colStatus">Status</th>
+              <th data-i18n="colSource">Source</th>
+              <th data-i18n="colJurisdiction">Jurisdiction</th>
+              <th data-i18n="colSchedule">Schedule</th>
+              <th data-i18n="colTracked">Tracked</th>
+              <th data-i18n="colLastChecked">Last Checked (BRT)</th>
+              <th data-i18n="colLink">Link</th>
             </tr>
           </thead>
           <tbody id="sources-tbody"></tbody>
@@ -126,13 +134,13 @@
         <table class="data-table">
           <thead>
             <tr>
-              <th>Finished (BRT)</th>
-              <th>Schedule</th>
-              <th>Mode</th>
-              <th>Sources OK / Total</th>
-              <th>Candidates</th>
-              <th>Noise Blocked</th>
-              <th>Verified Updates</th>
+              <th data-i18n="colFinished">Finished (BRT)</th>
+              <th data-i18n="colRunSchedule">Schedule</th>
+              <th data-i18n="colMode">Mode</th>
+              <th data-i18n="colSourcesOk">Sources OK / Total</th>
+              <th data-i18n="colCandidates">Candidates</th>
+              <th data-i18n="colNoiseBlocked">Noise Blocked</th>
+              <th data-i18n="colVerifiedUpdates">Verified Updates</th>
             </tr>
           </thead>
           <tbody id="runs-tbody"></tbody>
@@ -142,9 +150,9 @@
   </main>
 
   <footer class="footer container">
-    <span>Zero-IT Regulatory Monitoring · Powered by GitHub Actions + Gemini AI Filter</span>
+    <span data-i18n="footerText">Automated Regulatory Monitoring · Powered by GitHub Actions + Gemini AI Filter</span>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

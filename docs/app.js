@@ -1,4 +1,147 @@
 (() => {
+  const I18N = {
+    en: {
+      appTitle: "Brazil iGaming & iLottery Regulatory Radar",
+      appSubtitle: "Automated Daily Federal & State Compliance Monitor (08:00 BRT)",
+      refreshBtn: "Refresh Data",
+      kpiUpdates: "Verified Updates",
+      kpiHealth: "Sources Healthy",
+      kpiNoise: "False Positives Blocked",
+      kpiNoiseMeta: "Filtered by 3-layer AI gate",
+      kpiLastRun: "Last Automated Run",
+      tabUpdates: "Verified Updates",
+      tabSources: "Monitored Sources",
+      tabRuns: "Run Audit Log",
+      searchPlaceholder: "Search portaria, state, agency, or keyword…",
+      optAllJurisdictions: "All Jurisdictions",
+      optAllLevels: "All Levels (Daily)",
+      optAllSources: "All Sources (Daily 08:00 BRT)",
+      optFederalDaily: "Federal (Daily 08:00 BRT)",
+      optStateDaily: "State (Daily 08:00 BRT)",
+      optAllImpact: "All Impact Levels",
+      optHighImpact: "High Impact",
+      optMedImpact: "Medium Impact",
+      optInfoImpact: "Info",
+      optAllStatus: "All Statuses",
+      statusOk: "Healthy",
+      statusWarning: "Warning / Fallback",
+      statusError: "Error",
+      statusPending: "Pending",
+      fallbackTitle: "Automatic Google Search Fallback for Geo-Restricted Portals",
+      fallbackDesc:
+        "Some Brazilian state .gov.br portals restrict automated requests from cloud servers outside Brazil (returning HTTP 403 or timeout). Whenever direct access is unavailable, this monitor automatically runs a targeted Google Search via Gemini for that agency to capture new portarias, editais, and resolutions—ensuring continuous coverage.",
+      colStatus: "Status",
+      colSource: "Source",
+      colJurisdiction: "Jurisdiction",
+      colSchedule: "Schedule",
+      colTracked: "Tracked",
+      colLastChecked: "Last Checked (BRT)",
+      colLink: "Link",
+      colFinished: "Finished (BRT)",
+      colRunSchedule: "Schedule",
+      colMode: "Mode",
+      colSourcesOk: "Sources OK / Total",
+      colCandidates: "Candidates",
+      colNoiseBlocked: "Noise Blocked",
+      colVerifiedUpdates: "Verified Updates",
+      footerText: "Automated Regulatory Monitoring · Powered by GitHub Actions + Gemini AI Filter",
+      never: "Never",
+      notYetRun: "Not yet run",
+      runToInit: "Run workflow to initialize",
+      noHighImpact: "No high-impact alerts yet",
+      highImpactCount: (n) => `${n} high-impact item(s)`,
+      sourcesNeedAttention: (n) => `${n} source(s) using fallback / attention`,
+      allPortalsReachable: "All active portals reachable",
+      scopeLabel: (s, isBase) => `Scope: ${s}${isBase ? " (baseline)" : ""}`,
+      emptyTitle: "No verified regulatory updates matching your filters",
+      emptyBody:
+        "Only AI-verified iGaming, iLottery, and SIGAP regulatory changes appear here—layout tweaks and unrelated government notices are automatically filtered out.",
+      impactBadge: (lvl) =>
+        ({ high: "HIGH IMPACT", medium: "MEDIUM IMPACT", info: "INFO" }[lvl] || "MEDIUM IMPACT"),
+      detectedPrefix: "Detected",
+      confidenceLabel: "Confidence",
+      openOfficial: "Open Official Source →",
+      openLink: "Open ↗",
+      dailyFederal: "Daily · Federal",
+      dailyState: "Daily · State",
+      aiSearchTag: " (AI Search)",
+      docsTag: " (Docs)",
+      modeBaseline: "Baseline",
+      modeLive: "Live Monitor",
+      noRunsYet: "No runs recorded yet.",
+    },
+    pt: {
+      appTitle: "Radar Regulatório de iGaming & iLottery — Brasil",
+      appSubtitle: "Monitoramento Diário Automatizado Federal e Estadual (08:00 BRT)",
+      refreshBtn: "Atualizar Dados",
+      kpiUpdates: "Atualizações Verificadas",
+      kpiHealth: "Fontes Saudáveis",
+      kpiNoise: "Falsos Positivos Bloqueados",
+      kpiNoiseMeta: "Filtrados pela IA em 3 camadas",
+      kpiLastRun: "Última Execução",
+      tabUpdates: "Atualizações Verificadas",
+      tabSources: "Fontes Monitoradas",
+      tabRuns: "Histórico de Execuções",
+      searchPlaceholder: "Buscar portaria, estado, órgão ou palavra-chave…",
+      optAllJurisdictions: "Todas as Jurisdições",
+      optAllLevels: "Todos os Níveis (Diário)",
+      optAllSources: "Todas as Fontes (Diário 08:00 BRT)",
+      optFederalDaily: "Federal (Diário 08:00 BRT)",
+      optStateDaily: "Estadual (Diário 08:00 BRT)",
+      optAllImpact: "Todos os Impactos",
+      optHighImpact: "Alto Impacto",
+      optMedImpact: "Médio Impacto",
+      optInfoImpact: "Informativo",
+      optAllStatus: "Todos os Status",
+      statusOk: "Saudável",
+      statusWarning: "Aviso / Fallback",
+      statusError: "Erro",
+      statusPending: "Pendente",
+      fallbackTitle: "Fallback Automático via Google Search para Portais Bloqueados",
+      fallbackDesc:
+        "Alguns portais estaduais .gov.br restringem acessos automatizados de servidores fora do Brasil (retornando HTTP 403 ou timeout). Sempre que o acesso direto fica indisponível, o monitor executa automaticamente uma busca direcionada no Google via Gemini para aquele órgão, capturando novas portarias, editais e resoluções sem perda de cobertura.",
+      colStatus: "Status",
+      colSource: "Fonte",
+      colJurisdiction: "Jurisdição",
+      colSchedule: "Frequência",
+      colTracked: "Itens",
+      colLastChecked: "Última Verificação (BRT)",
+      colLink: "Link",
+      colFinished: "Concluído (BRT)",
+      colRunSchedule: "Escopo",
+      colMode: "Modo",
+      colSourcesOk: "Fontes OK / Total",
+      colCandidates: "Candidatos",
+      colNoiseBlocked: "Ruído Bloqueado",
+      colVerifiedUpdates: "Atualizações Verificadas",
+      footerText: "Monitoramento Regulatório Automatizado · GitHub Actions + Filtro IA Gemini",
+      never: "Nunca",
+      notYetRun: "Ainda não executado",
+      runToInit: "Execute o workflow para iniciar",
+      noHighImpact: "Nenhum alerta de alto impacto ainda",
+      highImpactCount: (n) => `${n} item(ns) de alto impacto`,
+      sourcesNeedAttention: (n) => `${n} fonte(s) com fallback / atenção`,
+      allPortalsReachable: "Todos os portais acessíveis",
+      scopeLabel: (s, isBase) => `Escopo: ${s}${isBase ? " (linha de base)" : ""}`,
+      emptyTitle: "Nenhuma atualização regulatória verificada para estes filtros",
+      emptyBody:
+        "Apenas alterações regulatórias de iGaming, iLottery e SIGAP verificadas pela IA aparecem aqui — mudanças visuais e avisos sem relação são filtrados automaticamente.",
+      impactBadge: (lvl) =>
+        ({ high: "ALTO IMPACTO", medium: "MÉDIO IMPACTO", info: "INFORMATIVO" }[lvl] || "MÉDIO IMPACTO"),
+      detectedPrefix: "Detectado em",
+      confidenceLabel: "Confiança",
+      openOfficial: "Abrir Fonte Oficial →",
+      openLink: "Abrir ↗",
+      dailyFederal: "Diário · Federal",
+      dailyState: "Diário · Estadual",
+      aiSearchTag: " (Busca IA)",
+      docsTag: " (Docs)",
+      modeBaseline: "Linha de Base",
+      modeLive: "Monitoramento Ativo",
+      noRunsYet: "Nenhuma execução registrada ainda.",
+    },
+  };
+
   const state = {
     lang: "en",
     updates: [],
@@ -6,8 +149,28 @@
     runs: [],
   };
 
+  function t(key) {
+    return I18N[state.lang][key] ?? I18N.en[key] ?? key;
+  }
+
+  function applyStaticTranslations() {
+    document.documentElement.lang = state.lang === "pt" ? "pt-BR" : "en";
+    document.title = t("appTitle");
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      const val = t(key);
+      if (typeof val === "string") {
+        el.textContent = val;
+      }
+    });
+
+    const searchInput = document.getElementById("search-input");
+    if (searchInput) searchInput.placeholder = t("searchPlaceholder");
+  }
+
   function formatBRT(isoString) {
-    if (!isoString) return "Never";
+    if (!isoString) return t("never");
     const d = new Date(isoString);
     if (Number.isNaN(d.getTime())) return isoString;
     return new Intl.DateTimeFormat("pt-BR", {
@@ -39,6 +202,15 @@
     }
   }
 
+  function renderAll() {
+    applyStaticTranslations();
+    populateJurisdictionFilter();
+    renderKPIs();
+    renderUpdates();
+    renderSources();
+    renderRuns();
+  }
+
   async function loadAllData() {
     const [rawState, rawUpdates, rawRuns] = await Promise.all([
       fetchJson("data/state.json", { sources: {} }),
@@ -53,11 +225,7 @@
       return (a.jurisdiction || "").localeCompare(b.jurisdiction || "");
     });
 
-    populateJurisdictionFilter();
-    renderKPIs();
-    renderUpdates();
-    renderSources();
-    renderRuns();
+    renderAll();
   }
 
   function populateJurisdictionFilter() {
@@ -70,7 +238,8 @@
       ])
     ).filter(Boolean).sort();
 
-    select.innerHTML = `<option value="all">All Jurisdictions</option>` +
+    select.innerHTML =
+      `<option value="all">${escapeHtml(t("optAllJurisdictions"))}</option>` +
       jurisdictions.map((j) => `<option value="${escapeHtml(j)}">${escapeHtml(j)}</option>`).join("");
     if (jurisdictions.includes(current)) select.value = current;
   }
@@ -79,22 +248,22 @@
     const highCount = state.updates.filter((u) => u.impact_level === "high").length;
     document.getElementById("kpi-updates").textContent = String(state.updates.length);
     document.getElementById("kpi-high-impact").textContent =
-      highCount > 0 ? `${highCount} high-impact item(s)` : "No high-impact alerts yet";
+      highCount > 0 ? t("highImpactCount")(highCount) : t("noHighImpact");
 
     const okCount = state.sources.filter((s) => s.status === "ok").length;
-    const errCount = state.sources.filter((s) => s.status === "error").length;
+    const attentionCount = state.sources.filter((s) => s.status === "error" || s.status === "warning").length;
     document.getElementById("kpi-health").textContent = `${okCount} / ${state.sources.length}`;
     document.getElementById("kpi-health-detail").textContent =
-      errCount > 0 ? `${errCount} source(s) need attention` : "All active portals reachable";
+      attentionCount > 0 ? t("sourcesNeedAttention")(attentionCount) : t("allPortalsReachable");
 
     const totalNoise = state.runs.reduce((acc, r) => acc + (r.noise_filtered_out || 0), 0);
     document.getElementById("kpi-noise").textContent = String(totalNoise);
 
     const lastRun = state.runs[0];
-    document.getElementById("kpi-last-run").textContent = lastRun ? formatBRT(lastRun.finished_at) : "Not yet run";
+    document.getElementById("kpi-last-run").textContent = lastRun ? formatBRT(lastRun.finished_at) : t("notYetRun");
     document.getElementById("kpi-last-schedule").textContent = lastRun
-      ? `Scope: ${lastRun.schedule}${lastRun.baseline_mode ? " (baseline)" : ""}`
-      : "Run workflow to initialize";
+      ? t("scopeLabel")(lastRun.schedule, lastRun.baseline_mode)
+      : t("runToInit");
 
     document.getElementById("badge-updates").textContent = String(state.updates.length);
     document.getElementById("badge-sources").textContent = String(state.sources.length);
@@ -122,21 +291,22 @@
     if (!filtered.length) {
       container.innerHTML = `
         <div class="empty-state">
-          <h3>No verified regulatory updates matching your filters</h3>
-          <p>Only AI-verified iGaming, iLottery, and SIGAP regulatory changes appear here—layout tweaks and unrelated government notices are automatically filtered out.</p>
+          <h3>${escapeHtml(t("emptyTitle"))}</h3>
+          <p>${escapeHtml(t("emptyBody"))}</p>
         </div>
       `;
       return;
     }
 
-    container.innerHTML = filtered.map((u) => {
-      const summary = state.lang === "pt" ? (u.summary_pt || u.summary_en) : (u.summary_en || u.summary_pt);
-      const impactLabel = (u.impact_level || "medium").toUpperCase();
-      const confPct = Math.round((u.confidence || 0) * 100);
-      return `
+    container.innerHTML = filtered
+      .map((u) => {
+        const summary = state.lang === "pt" ? u.summary_pt || u.summary_en : u.summary_en || u.summary_pt;
+        const impactText = t("impactBadge")(u.impact_level || "medium");
+        const confPct = Math.round((u.confidence || 0) * 100);
+        return `
         <article class="update-card">
           <div class="card-meta">
-            <span class="badge badge-${escapeHtml(u.impact_level || "medium")}">${escapeHtml(impactLabel)} IMPACT</span>
+            <span class="badge badge-${escapeHtml(u.impact_level || "medium")}">${escapeHtml(impactText)}</span>
             <span class="badge badge-jurisdiction">${escapeHtml(u.jurisdiction)} · ${escapeHtml(u.agency)}</span>
             ${u.doc_number ? `<span class="badge badge-doc">${escapeHtml(u.doc_number)}</span>` : ""}
             <span class="badge badge-jurisdiction">${escapeHtml(u.category)}</span>
@@ -146,12 +316,13 @@
           </h2>
           <p class="card-summary">${escapeHtml(summary)}</p>
           <div class="card-footer">
-            <span>Detected ${escapeHtml(formatBRT(u.detected_at))} BRT · Confidence ${confPct}% · ${escapeHtml(u.source_name)}</span>
-            <a class="link-btn" href="${escapeHtml(u.url)}" target="_blank" rel="noopener noreferrer">Open Official Source →</a>
+            <span>${escapeHtml(t("detectedPrefix"))} ${escapeHtml(formatBRT(u.detected_at))} BRT · ${escapeHtml(t("confidenceLabel"))} ${confPct}% · ${escapeHtml(u.source_name)}</span>
+            <a class="link-btn" href="${escapeHtml(u.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openOfficial"))}</a>
           </div>
         </article>
       `;
-    }).join("");
+      })
+      .join("");
   }
 
   function renderSources() {
@@ -164,13 +335,21 @@
       return true;
     });
 
+    const statusLabels = {
+      ok: t("statusOk"),
+      warning: t("statusWarning"),
+      error: t("statusError"),
+      never_run: t("statusPending"),
+    };
+
     const tbody = document.getElementById("sources-tbody");
-    tbody.innerHTML = filtered.map((s) => {
-      const statusLabels = { ok: "Healthy", warning: "Warning", error: "Error", never_run: "Pending" };
-      const label = statusLabels[s.status] || s.status;
-      const scheduleLabel = s.schedule === "daily" ? "Daily · Federal" : "Daily · State";
-      const typeTag = s.type === "web_search" ? " (AI Search)" : s.type === "docs" ? " (Docs)" : "";
-      return `
+    tbody.innerHTML = filtered
+      .map((s) => {
+        const label = statusLabels[s.status] || s.status;
+        const scheduleLabel = s.schedule === "daily" ? t("dailyFederal") : t("dailyState");
+        const typeTag =
+          s.type === "web_search" ? t("aiSearchTag") : s.type === "docs" ? t("docsTag") : "";
+        return `
         <tr>
           <td>
             <span class="status-dot status-${escapeHtml(s.status)}">${escapeHtml(label)}</span>
@@ -181,38 +360,43 @@
           <td>${escapeHtml(scheduleLabel)}</td>
           <td>${escapeHtml(s.items_tracked ?? 0)}</td>
           <td>${escapeHtml(formatBRT(s.last_checked))}</td>
-          <td><a class="link-btn" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
+          <td><a class="link-btn" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("openLink"))}</a></td>
         </tr>
       `;
-    }).join("");
+      })
+      .join("");
   }
 
   function renderRuns() {
     const tbody = document.getElementById("runs-tbody");
     if (!state.runs.length) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;">No runs recorded yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px;">${escapeHtml(t("noRunsYet"))}</td></tr>`;
       return;
     }
 
-    tbody.innerHTML = state.runs.map((r) => `
+    tbody.innerHTML = state.runs
+      .map(
+        (r) => `
       <tr>
         <td>${escapeHtml(formatBRT(r.finished_at))}</td>
         <td>${escapeHtml(r.schedule)}</td>
-        <td>${r.baseline_mode ? "Baseline" : "Live Monitor"}</td>
+        <td>${r.baseline_mode ? escapeHtml(t("modeBaseline")) : escapeHtml(t("modeLive"))}</td>
         <td>${escapeHtml(r.sources_ok)} / ${escapeHtml(r.sources_checked)}</td>
         <td>${escapeHtml(r.candidates_found)}</td>
         <td>${escapeHtml(r.noise_filtered_out)}</td>
         <td><strong>${escapeHtml(r.verified_updates)}</strong></td>
       </tr>
-    `).join("");
+    `
+      )
+      .join("");
   }
 
   // Event bindings
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((t) => {
-        t.classList.remove("active");
-        t.setAttribute("aria-selected", "false");
+      document.querySelectorAll(".tab").forEach((tEl) => {
+        tEl.classList.remove("active");
+        tEl.setAttribute("aria-selected", "false");
       });
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
       btn.classList.add("active");
@@ -225,14 +409,14 @@
     state.lang = "en";
     document.getElementById("lang-en").classList.add("active");
     document.getElementById("lang-pt").classList.remove("active");
-    renderUpdates();
+    renderAll();
   });
 
   document.getElementById("lang-pt").addEventListener("click", () => {
     state.lang = "pt";
     document.getElementById("lang-pt").classList.add("active");
     document.getElementById("lang-en").classList.remove("active");
-    renderUpdates();
+    renderAll();
   });
 
   ["search-input", "filter-jurisdiction", "filter-schedule", "filter-impact"].forEach((id) => {
