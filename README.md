@@ -1,55 +1,211 @@
 # Brazil iGaming & iLottery Regulatory Radar
 
-Automated, zero-IT regulatory monitoring for Brazilian federal (SPA/MF, SIGAP) and state lottery / iGaming portals, powered by **GitHub Actions**, **Gemini AI** (3-layer anti-false-positive filter + Google Search grounding), and a live **GitHub Pages** web dashboard.
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages-0284c7?style=for-the-badge&logo=githubpages&logoColor=white)](https://iukekitem.github.io/Regulatory-Monitor-GoogleAPI-and-DashBoard/)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-10b981?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Gemini AI](https://img.shields.io/badge/AI%20Filter-Gemini%202.5%20Flash-0369a1?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![GitHub Actions](https://img.shields.io/badge/Automation-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
+[![Cost: $0/mo](https://img.shields.io/badge/Infrastructure-$0%20Serverless-059669?style=for-the-badge)](#architecture--design)
 
-## Monitored Schedule
+An automated, **zero-infrastructure, zero-false-positive** regulatory intelligence platform that monitors **19 Brazilian federal and state portals** for new iGaming, fixed-odds sports betting (*apostas de quota fixa*), iLottery, and **SIGAP** technical regulations every morning—delivering bilingual (EN/PT) AI-verified summaries to a live public web dashboard and zero-spam email alerts.
 
-- **Daily All-Sources Screen (08:00 BRT / 11:00 UTC):**
-  - **Federal:** SPA/MF Apostas de Quota Fixa Portal & Legislação Directory, SIGAP API Specifications & Modelo de Dados (SERPRO).
-  - **States:** Minas Gerais (LEMG & Portal MG), Paraná (Lottopar Atos Normativos & Portarias), Rio de Janeiro (LOTERJ), Tocantins (Tocantins Parcerias & Lototins), Paraíba (LOTEP), São Paulo (Parcerias SP), Espírito Santo (ARSP), Maranhão (MAPA / LOTEMA), Sergipe (AGRESE + Banese/CTLOTESE AI search), Rio Grande do Norte (SEFAZ-RN), and an automated AI web search across other Brazilian states.
-  - **Automatic Fallback:** If any state portal is geo-restricted or times out from cloud runners, the monitor automatically falls back to **Gemini Google Search grounding** for that agency so updates are still captured without bypassing any site controls.
-  - **Zero-Spam Email Alerts:** Emails are only sent when at least one genuine new regulatory update is verified.
+> **Live Dashboard:** [https://iukekitem.github.io/Regulatory-Monitor-GoogleAPI-and-DashBoard/](https://iukekitem.github.io/Regulatory-Monitor-GoogleAPI-and-DashBoard/)
 
-## Zero-IT Cloud Setup (5 Minutes)
+---
 
-1. **Push to GitHub:**
-   Create a new GitHub repository (public or private) and push this folder to the `main` branch.
-2. **Add your Secrets (Gemini AI + Email Alerts):**
-   In your GitHub repo, go to **Settings → Secrets and variables → Actions → New repository secret** and add:
-   - `GEMINI_API_KEY`: Free key from [Google AI Studio](https://aistudio.google.com/apikey).
-   - `SMTP_USERNAME`: Your Gmail address (e.g. `yourname@gmail.com`).
-   - `SMTP_PASSWORD`: A 16-character [Google App Password](https://myaccount.google.com/apppasswords) (requires 2-Step Verification on your Google account; works with zero IT involvement).
-   - `ALERT_EMAIL_TO`: Recipient email(s), comma-separated (e.g. `you@company.com, teammate@company.com`).
-   - *(Optional)* `DASHBOARD_URL`: Your GitHub Pages URL so every email includes a one-click button to the live dashboard.
-   - *(Optional)* `SMTP_HOST` / `SMTP_PORT`: Defaults to `smtp.gmail.com` / `587`.
-   > Emails are **only sent when genuine new regulatory updates are verified** (zero spam on quiet days).
-3. **Enable the Web Dashboard (GitHub Pages):**
-   - Go to **Settings → Pages**.
-   - Under **Build and deployment**, select **Deploy from a branch**, choose **`main`** and folder **`/docs`**, then click **Save**.
-   - Your dashboard will be live at `https://<your-username>.github.io/<repo-name>/`.
-4. **Done!**
-   - GitHub Actions runs automatically every day at 08:00 BRT (Federal) and every Tuesday at 09:00 BRT (States).
-   - You can also trigger any run manually from the **Actions** tab.
+## The Problem
 
-## How False Positives Are Eliminated
+Compliance and legal teams operating in Brazil's rapidly evolving betting and lottery market face a daily operational bottleneck:
 
-1. **Targeted Extraction:** Strips navigation, footers, scripts, cookie banners, and session/UTM parameters; extracts only structured regulatory links and documentation sections.
-2. **State Deduplication:** Tracks every seen URL and section hash in `docs/data/state.json` so layout changes never re-trigger.
-3. **Gemini Semantic Gate:** Newly detected items are evaluated by Gemini (`gemini-2.5-flash`) with strict instructions to reject non-regulatory pages and unrelated government sectors (such as sanitation, roads, or energy on multi-sector agency portals like ARSP, AGRESE, SEFAZ-RN, or Parcerias SP). Only high-confidence (`>= 0.75`) regulatory updates appear on the dashboard.
+1. **Fragmented Regulatory Landscape:** Binding rules (*Portarias*, *Instruções Normativas*, *Resoluções*, *Editais de Credenciamento*) and technical API changes (**SIGAP / SERPRO**) are scattered across federal portals and more than a dozen independent state lottery and regulatory agencies.
+2. **Noisy Legacy Diff Tools:** Standard webpage-change monitors trigger constant false positives on footer timestamps, session tokens, cookie banners, layout tweaks, or unrelated announcements (e.g., water, sanitation, and highway notices published on multi-sector state agency websites like ARSP, AGRESE, SEFAZ-RN, and Parcerias SP).
+3. **Zero-IT / Zero-Budget Constraints:** Standing up corporate cloud servers, databases, or firewall exceptions often requires lengthy IT approval cycles.
 
-## Local Usage
+### The Solution
+
+**Regulatory Radar** eliminates manual checking completely using a **$0/month serverless architecture** (GitHub Actions + GitHub Pages + Gemini API free tier) paired with a **3-layer anti-false-positive verification pipeline** and an **automatic AI web-search fallback** for geo-restricted `.gov.br` portals.
+
+---
+
+## Live Dashboard Preview
+
+### 1. Executive Overview & Verified Updates Feed
+Displays real-time KPIs (**Verified Updates**, **Sources Healthy**, **False Positives Blocked**, and **Last Automated Run** in BRT), interactive filters by jurisdiction/level/impact, and an instant **EN / PT** summary toggle.
+
+![Dashboard Overview and Verified Updates](assets/dashboard-overview.png)
+
+### 2. Monitored Sources Health Matrix (19 Federal & State Portals)
+Tracks the live operational status of every configured source, including HTTP status, tracked document count, last checked timestamp (BRT), direct links, and transparent warnings when a portal falls back to AI public search.
+
+![Monitored Sources Health Matrix](assets/dashboard-sources.png)
+
+### 3. Automated Run Audit Log
+Maintains an auditable history of every daily execution, showing exactly how many sources were checked, how many raw candidates were detected, how many false positives were blocked by the AI gate, and how many verified updates were published.
+
+![Automated Run Audit Log](assets/dashboard-runs.png)
+
+---
+
+## Architecture & Design
+
+```mermaid
+flowchart TD
+    Cron["GitHub Actions Cron<br/>Daily 08:00 BRT (11:00 UTC)"] --> Runner["Python Monitoring Engine<br/>(monitor/cli.py)"]
+
+    Runner --> Fetcher["Resilient HTTP Fetcher<br/>(httpx + .gov.br SSL fallback)"]
+    Fetcher -->|HTTP 200 OK| Extractor["Layer 1: Targeted HTML Extractor<br/>(Strip nav/footer/UTM, extract Doc IDs & section hashes)"]
+    Fetcher -->|HTTP 403 / Timeout| Fallback["Automatic Sanctioned Fallback<br/>(Gemini Google Search Grounding)"]
+
+    Extractor --> Diff["Layer 2: State Diff & Dedup<br/>(Compare against docs/data/state.json)"]
+    Diff -->|Unchanged| Silent["Drop Silently (0 Noise)"]
+    Diff -->|New / Changed Candidates| Gate["Layer 3: Gemini 2.5 Flash Semantic Gate<br/>(Structured JSON Schema · Confidence >= 0.75)"]
+
+    Gate -->|Irrelevant / Non-iGaming Sector| Silent
+    Gate -->|Verified Regulation| Store["Persist to docs/data/*.json<br/>(state.json, updates.json, runs.json)"]
+    Fallback -->|Verified Regulation| Store
+
+    Store --> Pages["GitHub Pages Static Dashboard<br/>(Zero Backend · Auto-Updated)"]
+    Store --> Email["Zero-Spam SMTP Email Digest<br/>(Fires ONLY when verified_updates > 0)"]
+```
+
+### How False Positives Are Eliminated (3-Layer Gate)
+
+| Layer | Component | What It Blocks |
+| :--- | :--- | :--- |
+| **Layer 1: Targeted Extraction** | `monitor/extractor.py` | Strips `<nav>`, `<header>`, `<footer>`, scripts, cookie/LGPD banners, pagination, and volatile tracking query params (`utm_*`, `ts`, `sessionid`). Extracts structured regulatory links (`Portaria`, `Instrução Normativa`, `Resolução`, `Decreto`, `Edital`) and heading-level section hashes for SIGAP technical documentation. |
+| **Layer 2: State Deduplication** | `monitor/state.py` | Persists canonical URLs and section content hashes in `docs/data/state.json`. Page layout tweaks and already-seen historical regulations produce zero diffs. |
+| **Layer 3: Gemini Semantic Gate** | `monitor/ai_filter.py` | Passes only genuinely new candidates to `gemini-2.5-flash` using strict Pydantic JSON schemas (`CandidateVerdictBatch`). Rejects institutional/menu links and unrelated government sectors (e.g., sanitation, roads, energy on ARSP/AGRESE/Parcerias SP). Only items with `is_relevant = true` and `confidence >= 0.75` are published. |
+
+### Handling Geo-Restricted `.gov.br` Portals Cleanly
+
+Several Brazilian state `.gov.br` portals geo-restrict cloud runner IPs outside Brazil (returning `HTTP 403` or connection timeouts). Rather than spoofing headers or bypassing access controls, `monitor/cli.py` automatically falls back to **Gemini Google Search Grounding** for any unreachable agency, querying public search indexes for recent *portarias*, *editais*, and resolutions—ensuring uninterrupted coverage while staying 100% compliant.
+
+### Zero-Spam Email Alerts
+
+`monitor/notifier.py` builds a responsive HTML + plain-text compliance digest containing:
+- Color-coded impact badges (**HIGH / MEDIUM / INFO**)
+- Jurisdiction, agency, and official document number
+- Bilingual (**English + Portuguese**) AI-generated compliance summaries
+- Direct clickable links to the official source and the live dashboard
+
+**Zero-spam guarantee:** Emails are suppressed completely on quiet days and fire **only** when `verified_updates > 0`.
+
+---
+
+## Monitored Jurisdictions (19 Sources)
+
+All 19 sources are scanned daily at **08:00 BRT (11:00 UTC)**:
+
+| Jurisdiction | Source / Agency | Type |
+| :--- | :--- | :--- |
+| **Federal** | Ministry of Finance (SPA/MF) — Apostas de Quota Fixa Portal | Portal |
+| **Federal** | Ministry of Finance (SPA/MF) — Legislação Directory | Portal |
+| **Federal** | SERPRO / SPA/MF — SIGAP API Specifications | Technical Docs (Section Diff) |
+| **Federal** | SERPRO / SPA/MF — SIGAP Modelo de Dados | Technical Docs (Section Diff) |
+| **Minas Gerais** | Loteria Mineira (LEMG) & Portal MG — LEMG | Portal + AI Fallback |
+| **Paraná** | Lottopar — Atos Normativos & Portarias | Portal |
+| **Rio de Janeiro** | LOTERJ — Portarias | Portal |
+| **Tocantins** | Tocantins Parcerias & Lototins | Portal + AI Fallback |
+| **Paraíba** | LOTEP — Legislação | Portal |
+| **São Paulo** | Digital Platform for Partnerships (Governo de SP) | Portal |
+| **Espírito Santo** | ARSP — Resoluções | Portal (Multi-sector AI Filtered) |
+| **Maranhão** | Maranhão Parcerias / LOTEMA | Portal |
+| **Sergipe** | AGRESE + Banese / CTLOTESE | Portal + Grounded AI Search |
+| **Rio Grande do Norte** | SEFAZ-RN | Portal + Grounded AI Search |
+| **Other Brazilian States** | Emerging State Lotteries & iGaming Regulations | Grounded AI Search |
+
+---
+
+## Tech Stack
+
+- **Core Engine:** Python 3.12+, `httpx`, `BeautifulSoup4`, `lxml`, `PyYAML`, `Pydantic v2`
+- **AI Verification & Grounded Search:** Google `google-genai` SDK (`gemini-2.5-flash` with structured JSON output + Google Search grounding)
+- **Notifications:** Python standard-library `smtplib` + `email.message` (STARTTLS, Gmail App Password or any SMTP provider)
+- **Frontend Dashboard:** Zero-build static HTML5, CSS3, and Vanilla ES6+ reading versioned JSON state directly from `docs/data/`
+- **CI/CD & Hosting:** GitHub Actions (cron + `workflow_dispatch`) & GitHub Pages
+- **Testing:** `pytest` (9 automated unit & integration tests covering extraction, deduplication, AI noise filtering, email suppression/delivery, and unreachable-portal search fallback)
+
+---
+
+## Project Structure
+
+```text
+.
+├── .github/workflows/
+│   └── daily-monitor.yml     # Daily 08:00 BRT cron + manual test_email / baseline triggers
+├── assets/                   # Dashboard screenshots for documentation
+├── docs/                     # GitHub Pages static web dashboard
+│   ├── index.html            # Dashboard layout & tabs
+│   ├── styles.css            # Light green & blue executive theme
+│   ├── app.js                # Interactive filtering, EN/PT toggle & BRT formatting
+│   └── data/                 # Versioned JSON state committed by Actions
+│       ├── state.json        # Tracked item hashes & per-source health
+│       ├── updates.json      # AI-verified regulatory updates feed
+│       └── runs.json         # Execution audit log
+├── monitor/                  # Python monitoring package
+│   ├── cli.py                # CLI runner & orchestration
+│   ├── fetcher.py            # Resilient HTTP client with .gov.br SSL fallback
+│   ├── extractor.py          # Layer 1 HTML & docs section extractor
+│   ├── state.py              # Layer 2 JSON diff & deduplication store
+│   ├── ai_filter.py          # Layer 3 Gemini structured filter & Google Search grounding
+│   ├── notifier.py           # Zero-spam HTML/text SMTP email digest
+│   └── models.py             # Pydantic data schemas
+├── tests/
+│   └── test_monitor.py       # Automated pytest suite
+├── sources.yaml              # Declarative registry of all 19 monitored sources
+└── requirements.txt
+```
+
+---
+
+## Quickstart & Zero-IT Deployment
+
+### 1. Deploy on GitHub (Free Cloud)
+1. Fork or push this repository to GitHub (`main` branch).
+2. In **Settings → Pages**, set **Deploy from a branch** → `main` → `/docs`.
+3. In **Settings → Secrets and variables → Actions**, add:
+   - `GEMINI_API_KEY` — Free API key from [Google AI Studio](https://aistudio.google.com/apikey)
+   - `SMTP_USERNAME` — Sender email address (e.g., Gmail)
+   - `SMTP_PASSWORD` — 16-character [Google App Password](https://myaccount.google.com/apppasswords)
+   - `ALERT_EMAIL_TO` — Comma-separated recipient email(s)
+   - `DASHBOARD_URL` *(optional)* — Your GitHub Pages URL
+4. Open **Actions → Daily Regulatory Screen — All Sources → Run workflow** and toggle `test_email` to verify email delivery.
+
+### 2. Run Locally & Run Tests
 
 ```bash
-# Run a baseline snapshot (indexes current links without alerting)
+# Install dependencies
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# Run automated test suite
+.venv/bin/python -m pytest -v
+
+# Snapshot baseline across all sources (no alerts emitted)
 .venv/bin/python -m monitor --schedule all --baseline
 
-# Run a live check (requires GEMINI_API_KEY)
+# Run a live AI-filtered scan
 export GEMINI_API_KEY="your-key"
-.venv/bin/python -m monitor --schedule daily
+.venv/bin/python -m monitor --schedule all
 
 # Preview the dashboard locally
 python3 -m http.server 8000 --directory docs
-# Open http://localhost:8000
 ```
 
-To add or edit monitored portals, update `sources.yaml`.
+---
+
+## Extending the Platform
+
+To monitor a new regulator or state lottery, add a YAML block to [`sources.yaml`](sources.yaml) (no Python changes required):
+
+```yaml
+  - id: ba_loteba
+    name: "LOTEBA — Bahia State Lottery"
+    jurisdiction: "Bahia"
+    agency: "LOTEBA"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://example.ba.gov.br/"
+    content_selectors:
+      - "main"
+      - "article"
+```
