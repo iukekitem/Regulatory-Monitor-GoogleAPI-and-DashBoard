@@ -1,0 +1,65 @@
+name: Daily Regulatory Screen — All Sources (08:00 BRT)
+
+on:
+  schedule:
+    # 08:00 America/Sao_Paulo (UTC-3, no DST) = 11:00 UTC every day
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: "Snapshot baseline without emitting alerts"
+        type: boolean
+        default: false
+      test_email:
+        description: "Send a test email to verify SMTP credentials"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  monitor-all:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Daily All-Sources Regulatory Screen
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+        run: |
+          if [ "${{ inputs.test_email }}" = "true" ]; then
+            python -m monitor --test-email
+          elif [ "${{ inputs.baseline }}" = "true" ]; then
+            python -m monitor --schedule all --baseline
+          else
+            python -m monitor --schedule all
+          fi
+
+      - name: Commit updated state and dashboard data
+        run: |
+          git config user.name "regulatory-radar-bot"
+          git config user.email "actions@github.com"
+          git add docs/data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(monitor): daily regulatory screen $(date -u +'%Y-%m-%d')"
+            git push
+          else
+            echo "No changes to commit."
+          fi

@@ -1,0 +1,260 @@
+# Brazil iGaming & iLottery Regulatory Monitoring Sources
+# Schedules:
+#   daily  -> Daily Federal Screen (~08:00 BRT / 11:00 UTC)
+#   weekly -> Weekly State Screen (Tuesdays ~09:00 BRT / 12:00 UTC)
+
+sources:
+  # ============================================================================
+  # DAILY FEDERAL SCREEN (8:00 AM BRT)
+  # ============================================================================
+  - id: spa_mf_portal
+    name: "SPA/MF — Apostas de Quota Fixa Portal"
+    jurisdiction: "Federal"
+    agency: "Ministry of Finance (SPA/MF)"
+    schedule: "daily"
+    type: "portal"
+    url: "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/apostas-de-quota-fixa"
+    content_selectors:
+      - "#content-core"
+      - "main#main-content"
+      - "article"
+    notes: "Main SPA/MF portal for fixed-odds betting announcements and guidance."
+
+  - id: spa_mf_legislacao
+    name: "SPA/MF — Legislação Directory"
+    jurisdiction: "Federal"
+    agency: "Ministry of Finance (SPA/MF)"
+    schedule: "daily"
+    type: "portal"
+    url: "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/apostas-de-quota-fixa/legislacao"
+    content_selectors:
+      - "#content-core"
+      - "main#main-content"
+      - "article"
+    notes: "Official SPA/MF ordinances (Portarias), Normative Instructions, and laws."
+
+  - id: sigap_api_docs
+    name: "SIGAP — API Specifications"
+    jurisdiction: "Federal"
+    agency: "SERPRO / SPA/MF (SIGAP)"
+    schedule: "daily"
+    type: "docs"
+    url: "https://documentacao-sigap-rec.ni.estaleiro.serpro.gov.br/"
+    content_selectors:
+      - "main"
+      - ".md-content"
+      - "article"
+      - "body"
+    notes: "Technical SIGAP API documentation, changelog, and integration updates."
+
+  - id: sigap_modelo_dados
+    name: "SIGAP — Modelo de Dados"
+    jurisdiction: "Federal"
+    agency: "SERPRO / SPA/MF (SIGAP)"
+    schedule: "daily"
+    type: "docs"
+    url: "https://documentacao-sigap-rec.ni.estaleiro.serpro.gov.br/modelo_dados/"
+    content_selectors:
+      - "main"
+      - ".md-content"
+      - "article"
+      - "body"
+    notes: "SIGAP data model, schemas, and field specification updates."
+
+  # ============================================================================
+  # WEEKLY STATE SCREEN (Tuesdays 9:00 AM BRT)
+  # ============================================================================
+  - id: mg_loteria_mineira
+    name: "Loteria Mineira (LEMG)"
+    jurisdiction: "Minas Gerais"
+    agency: "LEMG"
+    schedule: "weekly"
+    type: "portal"
+    url: "http://www.loteriamineira.mg.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - ".content"
+      - "article"
+    notes: "Official Minas Gerais State Lottery portal."
+
+  - id: mg_portal_lemg
+    name: "Portal MG — LEMG"
+    jurisdiction: "Minas Gerais"
+    agency: "Governo de Minas Gerais"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.mg.gov.br/instituicao_unidade/loteria-do-estado-de-minas-gerais-lemg"
+    content_selectors:
+      - "main"
+      - ".region-content"
+      - "article"
+    notes: "Minas Gerais institutional portal page for LEMG."
+
+  - id: pr_lottopar_atos
+    name: "Lottopar — Atos Normativos"
+    jurisdiction: "Paraná"
+    agency: "Lottopar"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.lottopar.pr.gov.br/Pagina/Atos-Normativos"
+    content_selectors:
+      - "main"
+      - ".region-content"
+      - "article"
+    notes: "Paraná State Lottery normative acts."
+
+  - id: pr_lottopar_portarias
+    name: "Lottopar — Portarias"
+    jurisdiction: "Paraná"
+    agency: "Lottopar"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.lottopar.pr.gov.br/Pagina/Portarias"
+    content_selectors:
+      - "main"
+      - ".region-content"
+      - "article"
+    notes: "Paraná State Lottery ordinances (Portarias)."
+
+  - id: rj_loterj_portarias
+    name: "LOTERJ — Portarias"
+    jurisdiction: "Rio de Janeiro"
+    agency: "LOTERJ"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.loterj.rj.gov.br/portarias"
+    content_selectors:
+      - "main"
+      - "#content"
+      - ".entry-content"
+      - "article"
+    notes: "Rio de Janeiro State Lottery ordinances and accreditation notices."
+
+  - id: to_tocantins_parcerias
+    name: "Tocantins Parcerias"
+    jurisdiction: "Tocantins"
+    agency: "Tocantins Parcerias"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.to.gov.br/tocantinsparcerias"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "Tocantins state partnerships & lottery concessions portal."
+
+  - id: to_lototins
+    name: "Lototins"
+    jurisdiction: "Tocantins"
+    agency: "Lototins"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.lototins.com.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "Tocantins State Lottery official website."
+
+  - id: pb_lotep_legislacao
+    name: "LOTEP — Legislação"
+    jurisdiction: "Paraíba"
+    agency: "LOTEP"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://lotep.pb.gov.br/legislacao"
+    content_selectors:
+      - "#content-core"
+      - "main"
+      - "article"
+    notes: "Paraíba State Lottery legislation directory."
+
+  - id: sp_parcerias
+    name: "Digital Platform for Partnerships (Governo de SP)"
+    jurisdiction: "São Paulo"
+    agency: "Governo de São Paulo"
+    schedule: "weekly"
+    type: "portal"
+    url: "http://www.parcerias.sp.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "São Paulo state lottery / concession partnership updates."
+
+  - id: es_arsp_resolucoes
+    name: "ARSP — Resoluções"
+    jurisdiction: "Espírito Santo"
+    agency: "ARSP"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://arsp.es.gov.br/resolucoes"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "Espírito Santo regulatory agency resolutions."
+
+  - id: ma_mapa_lotema
+    name: "Maranhão Parcerias / LOTEMA"
+    jurisdiction: "Maranhão"
+    agency: "MAPA / LOTEMA"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://mapa.ma.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - ".entry-content"
+      - "article"
+    notes: "Maranhão Parcerias and LOTEMA regulatory & accreditation updates."
+
+  - id: se_agrese
+    name: "AGRESE (Sergipe)"
+    jurisdiction: "Sergipe"
+    agency: "AGRESE"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://agrese.se.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "Sergipe regulatory agency updates."
+
+  - id: rn_sefaz
+    name: "SEFAZ-RN"
+    jurisdiction: "Rio Grande do Norte"
+    agency: "SEFAZ-RN"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.sefaz.rn.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "Rio Grande do Norte Finance Secretariat portal."
+
+  # ============================================================================
+  # WEEKLY AI WEB SEARCH SWEEPS (Gemini Google Search Grounding)
+  # ============================================================================
+  - id: se_banese_ctlotese_search
+    name: "Sergipe — Banese / CTLOTESE Updates"
+    jurisdiction: "Sergipe"
+    agency: "Banese / CTLOTESE"
+    schedule: "weekly"
+    type: "web_search"
+    url: "https://agrese.se.gov.br/"
+    search_query: "Banese OR CTLOTESE OR Loteria de Sergipe OR AGRESE apostas quota fixa loteria portaria edital credenciamento regulamentação Brasil"
+    notes: "Automated grounded web search for Banese CTLOTESE and Sergipe lottery regulation updates."
+
+  - id: br_other_states_search
+    name: "RN & Other Brazilian States — New iGaming / Lottery Regulations"
+    jurisdiction: "Other States"
+    agency: "State Governments / SEFAZ-RN / State Lotteries"
+    schedule: "weekly"
+    type: "web_search"
+    url: "https://www.sefaz.rn.gov.br/"
+    search_query: "SEFAZ-RN OR loteria estadual apostas de quota fixa iGaming iLottery portaria decreto resolução credenciamento edital regulamentação estado Brasil"
+    notes: "Automated grounded web search across SEFAZ-RN and other Brazilian states publishing new iGaming, sportsbook, or lottery regulations."
