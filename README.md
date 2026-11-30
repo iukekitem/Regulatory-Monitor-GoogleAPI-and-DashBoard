@@ -111,9 +111,9 @@ All 19 sources are scanned daily at **08:00 BRT (11:00 UTC)**:
 | **São Paulo** | Digital Platform for Partnerships (Governo de SP) | Portal |
 | **Espírito Santo** | ARSP — Resoluções | Portal (Multi-sector AI Filtered) |
 | **Maranhão** | Maranhão Parcerias / LOTEMA | Portal |
-| **Sergipe** | AGRESE + Banese / CTLOTESE | Portal + Grounded AI Search |
-| **Rio Grande do Norte** | SEFAZ-RN | Portal + Grounded AI Search |
-| **Other Brazilian States** | Emerging State Lotteries & iGaming Regulations | Grounded AI Search |
+| **Sergipe** | AGRESE + Banese / CTLOTESE | Portal + Google News RSS + Gemini AI |
+| **Rio Grande do Norte** | SEFAZ-RN | Portal + Google News RSS + Gemini AI |
+| **Other Brazilian States** | Emerging State Lotteries & iGaming Regulations | Google News RSS + Gemini AI |
 
 ---
 
