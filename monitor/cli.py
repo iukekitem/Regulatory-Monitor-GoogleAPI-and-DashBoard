@@ -136,12 +136,15 @@ def _process_portal_source(
                 }
             )
             try:
-                findings = ai_filter.run_rss_search(fallback_src, lookback_days=7)
+                seen_keys = set(store.state.get("web_search_seen", {}).get(src.id, []))
+                findings, evaluated_keys = ai_filter.run_rss_search(
+                    fallback_src, lookback_days=7, seen_keys=seen_keys
+                )
+                for key in evaluated_keys:
+                    store.mark_web_search_url_seen(src.id, key)
                 added = 0
                 for f in findings:
                     dedup_key = sha256_short(f"{f.url.lower()}|{f.title.lower()}")
-                    if store.is_web_search_url_seen(src.id, dedup_key):
-                        continue
                     record.candidates_found += 1
                     update = VerifiedUpdate(
                         id=f"{src.id}-{dedup_key[:8]}",
@@ -338,13 +341,14 @@ def _process_web_search_source(
         return
 
     try:
-        findings = ai_filter.run_rss_search(src)
+        seen_keys = set(store.state.get("web_search_seen", {}).get(src.id, []))
+        findings, evaluated_keys = ai_filter.run_rss_search(src, seen_keys=seen_keys)
+        for key in evaluated_keys:
+            store.mark_web_search_url_seen(src.id, key)
         record.sources_ok += 1
         added = 0
         for f in findings:
             dedup_key = sha256_short(f"{f.url.lower()}|{f.title.lower()}")
-            if store.is_web_search_url_seen(src.id, dedup_key):
-                continue
             record.candidates_found += 1
             update = VerifiedUpdate(
                 id=f"{src.id}-{dedup_key[:8]}",
@@ -372,7 +376,7 @@ def _process_web_search_source(
                 newly_verified.append(update)
                 print(f"    [VERIFIED RSS] ({f.jurisdiction}) {f.title}")
 
-        print(f"  [OK] Google News RSS sweep complete: {added} new verified update(s).")
+        print(f"  [OK] Google News RSS sweep complete: {added} new verified update(s) ({len(evaluated_keys)} new RSS item(s) checked).")
         store.update_source_health(
             SourceHealth(
                 source_id=src.id,

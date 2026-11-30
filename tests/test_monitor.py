@@ -334,7 +334,7 @@ sources:
             ),
         ),
         patch("monitor.ai_filter.GeminiFilter.enabled", True),
-        patch("monitor.ai_filter.GeminiFilter.run_rss_search", return_value=[fake_finding]),
+        patch("monitor.ai_filter.GeminiFilter.run_rss_search", return_value=([fake_finding], ["k1"])),
         patch("monitor.cli.send_email_digest", return_value=(True, "Sent")) as mock_email,
     ):
         rec = run_monitor(schedule="all", baseline=False, sources_file=sources_yaml, data_dir=data_dir)
