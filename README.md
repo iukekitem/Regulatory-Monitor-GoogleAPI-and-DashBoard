@@ -74,8 +74,9 @@ flowchart TD
 | Layer | Component | What It Blocks |
 | :--- | :--- | :--- |
 | **Layer 1: Targeted Extraction** | `monitor/extractor.py` | Strips `<nav>`, `<header>`, `<footer>`, scripts, cookie/LGPD banners, pagination, and volatile tracking query params (`utm_*`, `ts`, `sessionid`). Extracts structured regulatory links (`Portaria`, `Instrução Normativa`, `Resolução`, `Decreto`, `Edital`) and heading-level section hashes for SIGAP technical documentation. |
-| **Layer 2: State Deduplication** | `monitor/state.py` | Persists canonical URLs and section content hashes in `docs/data/state.json`. Page layout tweaks and already-seen historical regulations produce zero diffs. |
-| **Layer 3: Gemini Semantic Gate** | `monitor/ai_filter.py` | Passes only genuinely new candidates to `gemini-3.8-flash` using strict Pydantic JSON schemas (`CandidateVerdictBatch`). Rejects institutional/menu links and unrelated government sectors (e.g., sanitation, roads, energy on ARSP/AGRESE/Parcerias SP). Only items with `is_relevant = true` and `confidence >= 0.75` are published. |
+| **Layer 2: State Deduplication & RSS Auto-Baseline** | `monitor/state.py` | Persists canonical URLs, section content hashes, and `web_search_seen` RSS keys in `docs/data/state.json`. Auto-baselines existing RSS items on first run and pre-deduplicates before calling Gemini so already-seen notices consume **0 API calls**. |
+| **Layer 2.5: Multi-Sector Keyword Pre-Filter** | `monitor/ai_filter.py` | Deterministically filters obvious non-betting/non-lottery notices on multi-sector state portals (ARSP, AGRESE, SEFAZ-RN, Parcerias SP, Tocantins Parcerias) before invoking Gemini, keeping daily usage well within the Free Tier 20 RPD limit. |
+| **Layer 3: Gemini Semantic Gate** | `monitor/ai_filter.py` | Passes only genuinely new gaming/lottery candidates to `gemini-3.8-flash` (`thinking_budget=0` for fast ~1–2s classification) using strict Pydantic JSON schemas (`CandidateVerdictBatch`). Only items with `is_relevant = true` and `confidence >= 0.75` are published. |
 
 ### Handling Geo-Restricted `.gov.br` Portals Cleanly
 
