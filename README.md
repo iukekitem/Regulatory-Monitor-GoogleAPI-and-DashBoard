@@ -2,7 +2,7 @@
 
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages-0284c7?style=for-the-badge&logo=githubpages&logoColor=white)](https://iukekitem.github.io/Regulatory-Monitor-GoogleAPI-and-DashBoard/)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12+-10b981?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Gemini AI](https://img.shields.io/badge/AI%20Filter-Gemini%202.5%20Flash-0369a1?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![Gemini AI](https://img.shields.io/badge/AI%20Filter-Gemini%203.8%20Flash-0369a1?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![GitHub Actions](https://img.shields.io/badge/Automation-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/features/actions)
 [![Cost: $0/mo](https://img.shields.io/badge/Infrastructure-$0%20Serverless-059669?style=for-the-badge)](#architecture--design)
 
@@ -59,7 +59,7 @@ flowchart TD
 
     Extractor --> Diff["Layer 2: State Diff & Dedup<br/>(Compare against docs/data/state.json)"]
     Diff -->|Unchanged| Silent["Drop Silently (0 Noise)"]
-    Diff -->|New / Changed Candidates| Gate["Layer 3: Gemini 2.5 Flash Semantic Gate<br/>(Structured JSON Schema · Confidence >= 0.75)"]
+    Diff -->|New / Changed Candidates| Gate["Layer 3: Gemini 3.8 Flash Semantic Gate<br/>(Structured JSON Schema · Confidence >= 0.75)"]
 
     Gate -->|Irrelevant / Non-iGaming Sector| Silent
     Gate -->|Verified Regulation| Store["Persist to docs/data/*.json<br/>(state.json, updates.json, runs.json)"]
@@ -75,7 +75,7 @@ flowchart TD
 | :--- | :--- | :--- |
 | **Layer 1: Targeted Extraction** | `monitor/extractor.py` | Strips `<nav>`, `<header>`, `<footer>`, scripts, cookie/LGPD banners, pagination, and volatile tracking query params (`utm_*`, `ts`, `sessionid`). Extracts structured regulatory links (`Portaria`, `Instrução Normativa`, `Resolução`, `Decreto`, `Edital`) and heading-level section hashes for SIGAP technical documentation. |
 | **Layer 2: State Deduplication** | `monitor/state.py` | Persists canonical URLs and section content hashes in `docs/data/state.json`. Page layout tweaks and already-seen historical regulations produce zero diffs. |
-| **Layer 3: Gemini Semantic Gate** | `monitor/ai_filter.py` | Passes only genuinely new candidates to `gemini-2.5-flash` using strict Pydantic JSON schemas (`CandidateVerdictBatch`). Rejects institutional/menu links and unrelated government sectors (e.g., sanitation, roads, energy on ARSP/AGRESE/Parcerias SP). Only items with `is_relevant = true` and `confidence >= 0.75` are published. |
+| **Layer 3: Gemini Semantic Gate** | `monitor/ai_filter.py` | Passes only genuinely new candidates to `gemini-3.8-flash` using strict Pydantic JSON schemas (`CandidateVerdictBatch`). Rejects institutional/menu links and unrelated government sectors (e.g., sanitation, roads, energy on ARSP/AGRESE/Parcerias SP). Only items with `is_relevant = true` and `confidence >= 0.75` are published. |
 
 ### Handling Geo-Restricted `.gov.br` Portals Cleanly
 

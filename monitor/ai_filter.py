@@ -14,7 +14,7 @@ from monitor.models import ExtractedItem, ImpactLevel, SourceConfig
 
 
 MIN_CONFIDENCE_THRESHOLD = 0.75
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.8-flash"
 
 
 class CandidateVerdict(BaseModel):
