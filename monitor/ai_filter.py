@@ -91,7 +91,10 @@ class GeminiFilter:
             except Exception as exc:
                 last_exc = exc
                 msg = str(exc)
-                transient = any(code in msg for code in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED"))
+                transient = any(
+                    code in msg
+                    for code in ("503", "504", "UNAVAILABLE", "DEADLINE_EXCEEDED", "429", "RESOURCE_EXHAUSTED")
+                )
                 if transient and attempt < len(RETRY_BACKOFF_SECONDS):
                     time.sleep(RETRY_BACKOFF_SECONDS[attempt])
                     continue
@@ -205,7 +208,7 @@ STRICT ANTI-FALSE-POSITIVE RULES:
 - Include ONLY items reporting genuine official government/regulatory publications, new state decrees, portarias, resolutions, editais de credenciamento, SEFAZ-RN announcements, Banese/CTLOTESE updates, or other Brazilian state lottery/iGaming regulatory milestones.
 - Exclude casino promotions, affiliate blogs, sports match previews, betting odds, opinion pieces, or unrelated non-betting news.
 - Use the EXACT `url` from the input item — never invent URLs.
-- If NONE of the RSS items are genuine regulatory updates, return `{"findings": []}`.
+- If NONE of the RSS items are genuine regulatory updates, return `{{"findings": []}}`.
 
 RSS Items to evaluate:
 {json.dumps(rss_items, ensure_ascii=False, indent=2)}
