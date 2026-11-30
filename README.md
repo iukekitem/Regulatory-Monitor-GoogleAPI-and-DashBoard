@@ -120,7 +120,7 @@ All 19 sources are scanned daily at **08:00 BRT (11:00 UTC)**:
 ## Tech Stack
 
 - **Core Engine:** Python 3.12+, `httpx`, `BeautifulSoup4`, `lxml`, `PyYAML`, `Pydantic v2`
-- **AI Verification & Grounded Search:** Google `google-genai` SDK (`gemini-2.5-flash` with structured JSON output + Google Search grounding)
+- **AI Verification & Grounded Search:** Google `google-genai` SDK (`gemini-3.8-flash` with structured JSON output + Google Search grounding)
 - **Notifications:** Python standard-library `smtplib` + `email.message` (STARTTLS, Gmail App Password or any SMTP provider)
 - **Frontend Dashboard:** Zero-build static HTML5, CSS3, and Vanilla ES6+ reading versioned JSON state directly from `docs/data/`
 - **CI/CD & Hosting:** GitHub Actions (cron + `workflow_dispatch`) & GitHub Pages
