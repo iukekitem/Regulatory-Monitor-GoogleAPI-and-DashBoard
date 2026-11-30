@@ -1,20 +1,23 @@
-"""Layer 3 anti-false-positive filter and grounded web search powered by Gemini API."""
+"""Layer 3 anti-false-positive filter and free Google News RSS verification powered by Gemini API."""
 
 from __future__ import annotations
 
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
-from typing import Literal, Optional
+from typing import Optional
 
 from pydantic import BaseModel, Field
 
+from monitor.fetcher import fetch_google_news_rss
 from monitor.models import ExtractedItem, ImpactLevel, SourceConfig
 
 
 MIN_CONFIDENCE_THRESHOLD = 0.75
 DEFAULT_MODEL = "gemini-3.8-flash"
+RETRY_BACKOFF_SECONDS = (2, 5, 10)
 
 
 class CandidateVerdict(BaseModel):
@@ -49,6 +52,10 @@ class WebSearchFinding(BaseModel):
     reason: str
 
 
+class WebSearchFindingBatch(BaseModel):
+    findings: list[WebSearchFinding] = Field(default_factory=list)
+
+
 class GeminiFilter:
     def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None) -> None:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY", "").strip()
@@ -66,6 +73,27 @@ class GeminiFilter:
             self._client = genai.Client(api_key=self.api_key)
         return self._client
 
+    def _generate_with_retry(self, contents: str, config):
+        """Call Gemini generate_content with exponential backoff on transient 503/429 spikes."""
+        client = self._get_client()
+        last_exc: Optional[Exception] = None
+        for attempt in range(len(RETRY_BACKOFF_SECONDS) + 1):
+            try:
+                return client.models.generate_content(
+                    model=self.model,
+                    contents=contents,
+                    config=config,
+                )
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc)
+                transient = any(code in msg for code in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED"))
+                if transient and attempt < len(RETRY_BACKOFF_SECONDS):
+                    time.sleep(RETRY_BACKOFF_SECONDS[attempt])
+                    continue
+                raise
+        raise last_exc  # pragma: no cover
+
     def verify_candidates(
         self,
         source: SourceConfig,
@@ -78,10 +106,11 @@ class GeminiFilter:
 
         from google.genai import types
 
-        client = self._get_client()
         all_verdicts: list[CandidateVerdict] = []
 
         for i in range(0, len(candidates), batch_size):
+            if i > 0:
+                time.sleep(1.2)
             batch = candidates[i : i + batch_size]
             payload = [
                 {
@@ -123,8 +152,7 @@ Evaluate every item in this JSON array and return one verdict per item_key:
 {json.dumps(payload, ensure_ascii=False, indent=2)}
 """
 
-            response = client.models.generate_content(
-                model=self.model,
+            response = self._generate_with_retry(
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
@@ -138,80 +166,62 @@ Evaluate every item in this JSON array and return one verdict per item_key:
 
         return all_verdicts
 
-    def run_grounded_web_search(
+    def run_rss_search(
         self,
         source: SourceConfig,
         lookback_days: int = 14,
     ) -> list[WebSearchFinding]:
-        """Run a Google Search-grounded sweep for RN, Banese CTLOTESE, or other Brazilian states."""
+        """Fetch free Google News RSS items for Brazilian state/lottery queries and filter via Gemini."""
         if not self.enabled or not source.search_query:
+            return []
+
+        rss_items = fetch_google_news_rss(
+            query=source.search_query,
+            lookback_days=lookback_days,
+            hl="pt-BR",
+            gl="BR",
+            ceid="BR:pt-419",
+            max_items=15,
+        )
+        if not rss_items:
             return []
 
         from google.genai import types
 
-        client = self._get_client()
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
         prompt = f"""You are a senior Brazilian iGaming and iLottery regulatory compliance analyst.
 Today's date is {today_str}.
 
-Use Google Search to find ONLY genuine, official regulatory updates published in the last {lookback_days} days matching this monitoring scope:
+Below are recent articles/notices fetched from Google News RSS (last {lookback_days} days) for:
 - Scope: {source.name}
 - Focus: {source.notes}
-- Suggested search terms: {source.search_query}
 
-STRICT RULES:
-- Include ONLY real official government/regulatory publications, new state decrees, portarias, resolutions, editais de credenciamento, SEFAZ-RN announcements, Banese/CTLOTESE updates, or other Brazilian state lottery/iGaming regulatory milestones.
-- Exclude casino promotions, affiliate blogs, sports match previews, opinion pieces, or old articles older than {lookback_days} days.
-- Every finding MUST have a real, verifiable URL returned by search results.
-- If there are NO genuine new regulatory updates in the last {lookback_days} days, return an empty JSON array `[]`.
+STRICT ANTI-FALSE-POSITIVE RULES:
+- Include ONLY items reporting genuine official government/regulatory publications, new state decrees, portarias, resolutions, editais de credenciamento, SEFAZ-RN announcements, Banese/CTLOTESE updates, or other Brazilian state lottery/iGaming regulatory milestones.
+- Exclude casino promotions, affiliate blogs, sports match previews, betting odds, opinion pieces, or unrelated non-betting news.
+- Use the EXACT `url` from the input item — never invent URLs.
+- If NONE of the RSS items are genuine regulatory updates, return `{"findings": []}`.
 
-Return ONLY a valid JSON array (no markdown outside the JSON) where each object has:
-{{
-  "jurisdiction": "State name (e.g. Rio Grande do Norte, Sergipe, Bahia, etc.)",
-  "agency": "Official agency or lottery name",
-  "category": "Portaria | Decreto | Edital | Resolução | Official Notice",
-  "doc_number": "Document number if any, else null",
-  "title": "Concise title of the regulatory update",
-  "url": "Direct URL to the official page or reliable regulatory report",
-  "published_date": "YYYY-MM-DD if known, else null",
-  "impact_level": "high | medium | info",
-  "confidence": 0.0 to 1.0,
-  "summary_en": "1-2 sentence English compliance summary",
-  "summary_pt": "1-2 sentence Portuguese compliance summary",
-  "reason": "Why this is a genuine regulatory update"
-}}
+RSS Items to evaluate:
+{json.dumps(rss_items, ensure_ascii=False, indent=2)}
 """
 
-        response = client.models.generate_content(
-            model=self.model,
+        response = self._generate_with_retry(
             contents=prompt,
             config=types.GenerateContentConfig(
-                tools=[types.Tool(google_search=types.GoogleSearch())],
+                response_mime_type="application/json",
+                response_schema=WebSearchFindingBatch,
                 temperature=0.1,
             ),
         )
 
-        raw_text = (response.text or "").strip()
-        json_text = _extract_json_array(raw_text)
-        if not json_text:
-            return []
-
-        try:
-            items = json.loads(json_text)
-            if not isinstance(items, list):
-                return []
-            findings: list[WebSearchFinding] = []
-            for entry in items:
-                try:
-                    finding = WebSearchFinding.model_validate(entry)
-                    if finding.confidence >= MIN_CONFIDENCE_THRESHOLD and finding.url.startswith("http"):
-                        findings.append(finding)
-                except Exception:
-                    continue
-            return findings
-        except json.JSONDecodeError:
-            return []
+        parsed = WebSearchFindingBatch.model_validate_json(response.text)
+        return [
+            f
+            for f in parsed.findings
+            if f.confidence >= MIN_CONFIDENCE_THRESHOLD and f.url.startswith("http")
+        ]
 
 
 def _extract_json_array(text: str) -> Optional[str]:

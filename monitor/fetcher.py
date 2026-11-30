@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import re
 import time
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from typing import Optional
+from urllib.parse import quote_plus
 
 import httpx
 
@@ -101,3 +104,52 @@ def fetch_page(
         ssl_fallback_used=ssl_fallback_used,
         error=last_error or "Unknown fetch error",
     )
+
+
+def fetch_google_news_rss(
+    query: str,
+    lookback_days: int = 14,
+    hl: str = "pt-BR",
+    gl: str = "BR",
+    ceid: str = "BR:pt-419",
+    max_items: int = 15,
+    timeout: float = 20.0,
+) -> list[dict[str, str]]:
+    """Fetch recent regulatory news/gazette items via free public Google News RSS."""
+    q = query.strip()
+    if not q:
+        return []
+    if "when:" not in q:
+        q = f"{q} when:{lookback_days}d"
+
+    rss_url = (
+        f"https://news.google.com/rss/search"
+        f"?q={quote_plus(q)}&hl={hl}&gl={gl}&ceid={ceid}"
+    )
+
+    with httpx.Client(headers=DEFAULT_HEADERS, follow_redirects=True, timeout=timeout) as client:
+        resp = client.get(rss_url)
+        resp.raise_for_status()
+        root = ET.fromstring(resp.text)
+
+    items: list[dict[str, str]] = []
+    for node in root.findall("./channel/item")[:max_items]:
+        title = (node.findtext("title") or "").strip()
+        link = (node.findtext("link") or "").strip()
+        pub_date = (node.findtext("pubDate") or "").strip()
+        source_el = node.find("source")
+        source_name = (source_el.text or "").strip() if source_el is not None and source_el.text else ""
+        raw_desc = (node.findtext("description") or "").strip()
+        snippet = re.sub(r"<[^>]+>", " ", raw_desc)
+        snippet = re.sub(r"\s+", " ", snippet).strip()[:400]
+        if title and link:
+            items.append(
+                {
+                    "title": title,
+                    "url": link,
+                    "published_date": pub_date,
+                    "publisher": source_name,
+                    "snippet": snippet,
+                }
+            )
+    return items

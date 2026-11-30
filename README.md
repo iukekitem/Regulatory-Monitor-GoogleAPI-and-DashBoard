@@ -22,7 +22,7 @@ Compliance and legal teams operating in Brazil's rapidly evolving betting and lo
 
 ### The Solution
 
-**Regulatory Radar** eliminates manual checking completely using a **$0/month serverless architecture** (GitHub Actions + GitHub Pages + Gemini API free tier) paired with a **3-layer anti-false-positive verification pipeline** and an **automatic AI web-search fallback** for geo-restricted `.gov.br` portals.
+**Regulatory Radar** eliminates manual checking completely using a **$0/month serverless architecture** (GitHub Actions + GitHub Pages + Gemini API free tier + Google News RSS) paired with a **3-layer anti-false-positive verification pipeline** and an **automatic Google News RSS + Gemini AI fallback** for geo-restricted `.gov.br` portals.
 
 ---
 
@@ -55,7 +55,7 @@ flowchart TD
 
     Runner --> Fetcher["Resilient HTTP Fetcher<br/>(httpx + .gov.br SSL fallback)"]
     Fetcher -->|HTTP 200 OK| Extractor["Layer 1: Targeted HTML Extractor<br/>(Strip nav/footer/UTM, extract Doc IDs & section hashes)"]
-    Fetcher -->|HTTP 403 / Timeout| Fallback["Automatic Sanctioned Fallback<br/>(Gemini Google Search Grounding)"]
+    Fetcher -->|HTTP 403 / Timeout| Fallback["Automatic Sanctioned Fallback<br/>(Google News RSS + Gemini AI Filter)"]
 
     Extractor --> Diff["Layer 2: State Diff & Dedup<br/>(Compare against docs/data/state.json)"]
     Diff -->|Unchanged| Silent["Drop Silently (0 Noise)"]
@@ -79,7 +79,7 @@ flowchart TD
 
 ### Handling Geo-Restricted `.gov.br` Portals Cleanly
 
-Several Brazilian state `.gov.br` portals geo-restrict cloud runner IPs outside Brazil (returning `HTTP 403` or connection timeouts). Rather than spoofing headers or bypassing access controls, `monitor/cli.py` automatically falls back to **Gemini Google Search Grounding** for any unreachable agency, querying public search indexes for recent *portarias*, *editais*, and resolutions—ensuring uninterrupted coverage while staying 100% compliant.
+Several Brazilian state `.gov.br` portals geo-restrict cloud runner IPs outside Brazil (returning `HTTP 403` or connection timeouts). Rather than spoofing headers or bypassing access controls, `monitor/cli.py` automatically falls back to **free Google News RSS feeds filtered by Gemini AI** for any unreachable agency, capturing recent *portarias*, *editais*, and resolutions—ensuring uninterrupted coverage at **$0/month** while staying 100% compliant.
 
 ### Zero-Spam Email Alerts
 
@@ -120,7 +120,7 @@ All 19 sources are scanned daily at **08:00 BRT (11:00 UTC)**:
 ## Tech Stack
 
 - **Core Engine:** Python 3.12+, `httpx`, `BeautifulSoup4`, `lxml`, `PyYAML`, `Pydantic v2`
-- **AI Verification & Grounded Search:** Google `google-genai` SDK (`gemini-3.8-flash` with structured JSON output + Google Search grounding)
+- **AI Verification & RSS Sweeps:** Free public Google News RSS feeds + Google `google-genai` SDK (`gemini-3.8-flash` with structured JSON output and automatic retry on transient spikes)
 - **Notifications:** Python standard-library `smtplib` + `email.message` (STARTTLS, Gmail App Password or any SMTP provider)
 - **Frontend Dashboard:** Zero-build static HTML5, CSS3, and Vanilla ES6+ reading versioned JSON state directly from `docs/data/`
 - **CI/CD & Hosting:** GitHub Actions (cron + `workflow_dispatch`) & GitHub Pages
@@ -148,7 +148,7 @@ All 19 sources are scanned daily at **08:00 BRT (11:00 UTC)**:
 │   ├── fetcher.py            # Resilient HTTP client with .gov.br SSL fallback
 │   ├── extractor.py          # Layer 1 HTML & docs section extractor
 │   ├── state.py              # Layer 2 JSON diff & deduplication store
-│   ├── ai_filter.py          # Layer 3 Gemini structured filter & Google Search grounding
+│   ├── ai_filter.py          # Layer 3 Gemini structured filter & Google News RSS verification
 │   ├── notifier.py           # Zero-spam HTML/text SMTP email digest
 │   └── models.py             # Pydantic data schemas
 ├── tests/

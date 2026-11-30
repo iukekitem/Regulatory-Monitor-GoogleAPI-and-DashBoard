@@ -237,7 +237,7 @@ sources:
     notes: "Rio Grande do Norte Finance Secretariat portal."
 
   # ============================================================================
-  # WEEKLY AI WEB SEARCH SWEEPS (Gemini Google Search Grounding)
+  # GOOGLE NEWS RSS + GEMINI AI REGULATORY SWEEPS (100% FREE TIER)
   # ============================================================================
   - id: se_banese_ctlotese_search
     name: "Sergipe — Banese / CTLOTESE Updates"
@@ -247,7 +247,7 @@ sources:
     type: "web_search"
     url: "https://agrese.se.gov.br/"
     search_query: "Banese OR CTLOTESE OR Loteria de Sergipe OR AGRESE apostas quota fixa loteria portaria edital credenciamento regulamentação Brasil"
-    notes: "Automated grounded web search for Banese CTLOTESE and Sergipe lottery regulation updates."
+    notes: "Automated Google News RSS sweep filtered by Gemini AI for Banese CTLOTESE and Sergipe lottery regulation updates."
 
   - id: br_other_states_search
     name: "Other Brazilian States — New iGaming / Lottery Regulations"
@@ -257,4 +257,4 @@ sources:
     type: "web_search"
     url: "https://www.gov.br/"
     search_query: "loteria estadual OR Amapá OR Bahia OR Ceará OR Goiás OR Pernambuco OR Distrito Federal OR Mato Grosso apostas de quota fixa iGaming iLottery portaria decreto resolução credenciamento edital regulamentação Brasil"
-    notes: "Automated grounded web search across all other Brazilian states (such as Amapá and any emerging jurisdictions) publishing new iGaming, sportsbook, or lottery regulations."
+    notes: "Automated Google News RSS sweep filtered by Gemini AI across all other Brazilian states (such as Amapá and any emerging jurisdictions) publishing new iGaming, sportsbook, or lottery regulations."
