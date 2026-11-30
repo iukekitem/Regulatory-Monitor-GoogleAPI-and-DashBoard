@@ -37,8 +37,8 @@ class FetchResult:
 
 def fetch_page(
     url: str,
-    timeout: float = 25.0,
-    retries: int = 2,
+    timeout: float = 12.0,
+    retries: int = 1,
 ) -> FetchResult:
     """Fetch a webpage with retries and graceful SSL fallback for legacy .gov.br chains."""
     last_error: Optional[str] = None

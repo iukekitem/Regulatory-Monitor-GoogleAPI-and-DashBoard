@@ -69,8 +69,12 @@ class GeminiFilter:
     def _get_client(self):
         if self._client is None:
             from google import genai
+            from google.genai import types
 
-            self._client = genai.Client(api_key=self.api_key)
+            self._client = genai.Client(
+                api_key=self.api_key,
+                http_options=types.HttpOptions(timeout=45_000),
+            )
         return self._client
 
     def _generate_with_retry(self, contents: str, config):
