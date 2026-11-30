@@ -13,7 +13,7 @@ import yaml
 
 from monitor.ai_filter import GeminiFilter, MIN_CONFIDENCE_THRESHOLD
 from monitor.extractor import extract_items, sha256_short
-from monitor.fetcher import fetch_page
+from monitor.fetcher import fetch_google_news_rss, fetch_page
 from monitor.models import RunRecord, SourceConfig, SourceHealth, VerifiedUpdate
 from monitor.notifier import send_email_digest
 from monitor.state import StateStore
@@ -136,44 +136,65 @@ def _process_portal_source(
                 }
             )
             try:
-                seen_keys = set(store.state.get("web_search_seen", {}).get(src.id, []))
-                findings, evaluated_keys = ai_filter.run_rss_search(
-                    fallback_src, lookback_days=7, seen_keys=seen_keys
-                )
-                for key in evaluated_keys:
-                    store.mark_web_search_url_seen(src.id, key)
-                added = 0
-                for f in findings:
-                    dedup_key = sha256_short(f"{f.url.lower()}|{f.title.lower()}")
-                    record.candidates_found += 1
-                    update = VerifiedUpdate(
-                        id=f"{src.id}-{dedup_key[:8]}",
-                        detected_at=now,
-                        source_id=src.id,
-                        source_name=f"{src.name} (RSS Fallback)",
-                        jurisdiction=f.jurisdiction or src.jurisdiction,
-                        agency=f.agency or src.agency,
-                        schedule=src.schedule,
-                        category=f.category,
-                        doc_number=f.doc_number,
-                        title=f.title,
-                        url=f.url,
-                        impact_level=f.impact_level,
-                        confidence=f.confidence,
-                        summary_en=f.summary_en,
-                        summary_pt=f.summary_pt,
-                        reason=f.reason,
-                        item_key=f"search:{dedup_key}",
+                was_rss_initialized = src.id in store.state.get("web_search_seen", {})
+                if not was_rss_initialized:
+                    rss_seed = fetch_google_news_rss(
+                        query=fallback_src.search_query or "",
+                        lookback_days=7,
+                        hl="pt-BR",
+                        gl="BR",
+                        ceid="BR:pt-419",
+                        max_items=12,
                     )
-                    if store.add_verified_update(update):
-                        store.mark_web_search_url_seen(src.id, dedup_key)
-                        added += 1
-                        record.verified_updates += 1
-                        newly_verified.append(update)
-                        print(f"    [VERIFIED FALLBACK] ({src.jurisdiction}) {f.title}")
+                    store.state.setdefault("web_search_seen", {}).setdefault(src.id, [])
+                    for item in rss_seed:
+                        store.mark_web_search_url_seen(
+                            src.id, sha256_short(f"{item['url'].lower()}|{item['title'].lower()}")
+                        )
+                    fallback_note = (
+                        f"Direct fetch failed ({result.error}); RSS fallback initialized "
+                        f"({len(rss_seed)} existing items indexed)."
+                    )
+                    print(f"  [FALLBACK OK] {fallback_note}")
+                else:
+                    seen_keys = set(store.state.get("web_search_seen", {}).get(src.id, []))
+                    findings, evaluated_keys = ai_filter.run_rss_search(
+                        fallback_src, lookback_days=7, seen_keys=seen_keys
+                    )
+                    for key in evaluated_keys:
+                        store.mark_web_search_url_seen(src.id, key)
+                    added = 0
+                    for f in findings:
+                        dedup_key = sha256_short(f"{f.url.lower()}|{f.title.lower()}")
+                        record.candidates_found += 1
+                        update = VerifiedUpdate(
+                            id=f"{src.id}-{dedup_key[:8]}",
+                            detected_at=now,
+                            source_id=src.id,
+                            source_name=f"{src.name} (RSS Fallback)",
+                            jurisdiction=f.jurisdiction or src.jurisdiction,
+                            agency=f.agency or src.agency,
+                            schedule=src.schedule,
+                            category=f.category,
+                            doc_number=f.doc_number,
+                            title=f.title,
+                            url=f.url,
+                            impact_level=f.impact_level,
+                            confidence=f.confidence,
+                            summary_en=f.summary_en,
+                            summary_pt=f.summary_pt,
+                            reason=f.reason,
+                            item_key=f"search:{dedup_key}",
+                        )
+                        if store.add_verified_update(update):
+                            store.mark_web_search_url_seen(src.id, dedup_key)
+                            added += 1
+                            record.verified_updates += 1
+                            newly_verified.append(update)
+                            print(f"    [VERIFIED FALLBACK] ({src.jurisdiction}) {f.title}")
 
-                fallback_note = f"Direct fetch failed ({result.error}); covered via Google News RSS + Gemini fallback."
-                print(f"  [FALLBACK OK] {added} new verified update(s) via Google News RSS.")
+                    fallback_note = f"Direct fetch failed ({result.error}); covered via Google News RSS + Gemini fallback."
+                    print(f"  [FALLBACK OK] {added} new verified update(s) via Google News RSS.")
                 record.sources_ok += 1
                 store.update_source_health(
                     SourceHealth(
@@ -341,6 +362,40 @@ def _process_web_search_source(
         return
 
     try:
+        was_rss_initialized = src.id in store.state.get("web_search_seen", {})
+        if not was_rss_initialized:
+            rss_seed = fetch_google_news_rss(
+                query=src.search_query or "",
+                lookback_days=14,
+                hl="pt-BR",
+                gl="BR",
+                ceid="BR:pt-419",
+                max_items=12,
+            )
+            store.state.setdefault("web_search_seen", {}).setdefault(src.id, [])
+            for item in rss_seed:
+                store.mark_web_search_url_seen(
+                    src.id, sha256_short(f"{item['url'].lower()}|{item['title'].lower()}")
+                )
+            record.sources_ok += 1
+            print(f"  [OK] auto-baseline RSS (first run): indexed {len(rss_seed)} existing items.")
+            store.update_source_health(
+                SourceHealth(
+                    source_id=src.id,
+                    name=src.name,
+                    jurisdiction=src.jurisdiction,
+                    agency=src.agency,
+                    schedule=src.schedule,
+                    type=src.type,
+                    url=src.url,
+                    status="ok",
+                    last_checked=now,
+                    last_success=now,
+                    items_tracked=len(store.state.get("web_search_seen", {}).get(src.id, [])),
+                )
+            )
+            return
+
         seen_keys = set(store.state.get("web_search_seen", {}).get(src.id, []))
         findings, evaluated_keys = ai_filter.run_rss_search(src, seen_keys=seen_keys)
         for key in evaluated_keys:

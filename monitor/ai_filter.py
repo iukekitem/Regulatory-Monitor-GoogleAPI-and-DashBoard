@@ -18,7 +18,7 @@ from monitor.models import ExtractedItem, ImpactLevel, SourceConfig
 
 MIN_CONFIDENCE_THRESHOLD = 0.75
 DEFAULT_MODEL = "gemini-3.8-flash"
-MODEL_FALLBACK_CHAIN = ("gemini-3.8-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash")
+MODEL_FALLBACK_CHAIN = ("gemini-3.8-flash",)
 
 # Broad inclusive keyword gate for multi-sector Brazilian portals and RSS feeds.
 # Obvious non-gaming notices (sanitation, highways, energy, general taxes) are filtered with 0 API calls.
@@ -250,6 +250,7 @@ Evaluate every item in this JSON array and return one verdict per item_key:
                     response_mime_type="application/json",
                     response_schema=CandidateVerdictBatch,
                     temperature=0.1,
+                    thinking_config=types.ThinkingConfig(thinking_budget=0),
                 ),
             )
 
@@ -327,6 +328,7 @@ RSS Items to evaluate:
                 response_mime_type="application/json",
                 response_schema=WebSearchFindingBatch,
                 temperature=0.1,
+                thinking_config=types.ThinkingConfig(thinking_budget=0),
             ),
         )
 
