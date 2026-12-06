@@ -9,12 +9,12 @@
       "type": "portal",
       "url": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/apostas-de-quota-fixa",
       "status": "warning",
-      "last_checked": "2026-12-04T19:45:16+00:00",
-      "last_success": "2026-12-04T19:45:16+00:00",
+      "last_checked": "2026-12-06T19:21:40+00:00",
+      "last_success": "2026-12-06T19:21:40+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 12,
-      "error_message": "AI verification error (will retry next run): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      "error_message": "AI verification error (will retry next run): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
     },
     "spa_mf_legislacao": {
       "source_id": "spa_mf_legislacao",
@@ -25,8 +25,8 @@
       "type": "portal",
       "url": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/apostas-de-quota-fixa/legislacao",
       "status": "ok",
-      "last_checked": "2026-12-04T19:46:48+00:00",
-      "last_success": "2026-12-04T19:46:48+00:00",
+      "last_checked": "2026-12-06T19:22:33+00:00",
+      "last_success": "2026-12-06T19:22:33+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 97,
@@ -41,8 +41,8 @@
       "type": "docs",
       "url": "https://documentacao-sigap-rec.ni.estaleiro.serpro.gov.br/",
       "status": "ok",
-      "last_checked": "2026-12-04T19:46:48+00:00",
-      "last_success": "2026-12-04T19:46:48+00:00",
+      "last_checked": "2026-12-06T19:22:34+00:00",
+      "last_success": "2026-12-06T19:22:34+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 4,
@@ -57,8 +57,8 @@
       "type": "docs",
       "url": "https://documentacao-sigap-rec.ni.estaleiro.serpro.gov.br/modelo_dados/",
       "status": "ok",
-      "last_checked": "2026-12-04T19:46:51+00:00",
-      "last_success": "2026-12-04T19:46:51+00:00",
+      "last_checked": "2026-12-06T19:22:36+00:00",
+      "last_success": "2026-12-06T19:22:36+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 4,
@@ -72,13 +72,13 @@
       "schedule": "weekly",
       "type": "portal",
       "url": "http://www.loteriamineira.mg.gov.br/",
-      "status": "error",
-      "last_checked": "2026-12-04T19:46:53+00:00",
-      "last_success": "2026-11-30T01:57:07+00:00",
-      "http_status": 403,
+      "status": "ok",
+      "last_checked": "2026-12-06T19:22:37+00:00",
+      "last_success": "2026-12-06T19:22:37+00:00",
+      "http_status": 200,
       "ssl_fallback_used": false,
-      "items_tracked": 0,
-      "error_message": "HTTP 403; AI search fallback also failed: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      "items_tracked": 6,
+      "error_message": null
     },
     "mg_portal_lemg": {
       "source_id": "mg_portal_lemg",
@@ -89,8 +89,8 @@
       "type": "portal",
       "url": "https://www.mg.gov.br/instituicao_unidade/loteria-do-estado-de-minas-gerais-lemg",
       "status": "ok",
-      "last_checked": "2026-12-04T19:47:47+00:00",
-      "last_success": "2026-12-04T19:47:47+00:00",
+      "last_checked": "2026-12-06T19:22:39+00:00",
+      "last_success": "2026-12-06T19:22:39+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 17,
@@ -105,8 +105,8 @@
       "type": "portal",
       "url": "https://www.lottopar.pr.gov.br/Pagina/Atos-Normativos",
       "status": "ok",
-      "last_checked": "2026-12-04T19:47:48+00:00",
-      "last_success": "2026-12-04T19:47:48+00:00",
+      "last_checked": "2026-12-06T19:22:40+00:00",
+      "last_success": "2026-12-06T19:22:40+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 21,
@@ -121,12 +121,12 @@
       "type": "portal",
       "url": "https://www.lottopar.pr.gov.br/Pagina/Portarias",
       "status": "warning",
-      "last_checked": "2026-12-04T19:47:52+00:00",
-      "last_success": "2026-12-04T19:47:52+00:00",
+      "last_checked": "2026-12-06T19:22:43+00:00",
+      "last_success": "2026-12-06T19:22:43+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 325,
-      "error_message": "AI verification error (will retry next run): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      "error_message": "AI verification error (will retry next run): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
     },
     "rj_loterj_portarias": {
       "source_id": "rj_loterj_portarias",
@@ -137,12 +137,12 @@
       "type": "portal",
       "url": "https://www.loterj.rj.gov.br/portarias",
       "status": "warning",
-      "last_checked": "2026-12-04T19:48:02+00:00",
-      "last_success": "2026-12-04T19:48:02+00:00",
+      "last_checked": "2026-12-06T19:23:38+00:00",
+      "last_success": "2026-12-06T19:23:38+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 113,
-      "error_message": "AI verification error (will retry next run): 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      "error_message": "AI verification error (will retry next run): 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
     },
     "to_tocantins_parcerias": {
       "source_id": "to_tocantins_parcerias",
@@ -152,13 +152,13 @@
       "schedule": "weekly",
       "type": "portal",
       "url": "https://www.to.gov.br/tocantinsparcerias",
-      "status": "error",
-      "last_checked": "2026-12-04T19:48:52+00:00",
-      "last_success": "2026-11-30T15:31:00+00:00",
+      "status": "warning",
+      "last_checked": "2026-12-06T19:24:02+00:00",
+      "last_success": "2026-12-06T19:24:02+00:00",
       "http_status": null,
       "ssl_fallback_used": false,
-      "items_tracked": 0,
-      "error_message": "Timed out after 12.0s; AI search fallback also failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      "items_tracked": 25,
+      "error_message": "Direct fetch failed (Timed out after 12.0s); covered via Google News RSS + Gemini fallback."
     },
     "to_lototins": {
       "source_id": "to_lototins",
@@ -168,13 +168,13 @@
       "schedule": "weekly",
       "type": "portal",
       "url": "https://www.lototins.com.br/",
-      "status": "ok",
-      "last_checked": "2026-12-04T19:50:16+00:00",
-      "last_success": "2026-12-04T19:50:16+00:00",
-      "http_status": 200,
+      "status": "warning",
+      "last_checked": "2026-12-06T19:25:18+00:00",
+      "last_success": "2026-12-06T19:25:18+00:00",
+      "http_status": null,
       "ssl_fallback_used": false,
-      "items_tracked": 1,
-      "error_message": null
+      "items_tracked": 12,
+      "error_message": "Direct fetch failed (Timed out after 12.0s); RSS fallback initialized (12 existing items indexed)."
     },
     "pb_lotep_legislacao": {
       "source_id": "pb_lotep_legislacao",
@@ -185,12 +185,12 @@
       "type": "portal",
       "url": "https://lotep.pb.gov.br/legislacao",
       "status": "error",
-      "last_checked": "2026-12-04T19:50:17+00:00",
+      "last_checked": "2026-12-06T19:25:44+00:00",
       "last_success": "2026-12-02T09:09:10+00:00",
-      "http_status": 403,
+      "http_status": null,
       "ssl_fallback_used": false,
       "items_tracked": 14,
-      "error_message": "HTTP 403; AI search fallback also failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+      "error_message": "Timed out after 12.0s; AI search fallback also failed: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
     },
     "sp_parcerias": {
       "source_id": "sp_parcerias",
@@ -201,8 +201,8 @@
       "type": "portal",
       "url": "http://www.parcerias.sp.gov.br/",
       "status": "ok",
-      "last_checked": "2026-12-04T19:51:05+00:00",
-      "last_success": "2026-12-04T19:51:05+00:00",
+      "last_checked": "2026-12-06T19:27:40+00:00",
+      "last_success": "2026-12-06T19:27:40+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 7,
@@ -217,8 +217,8 @@
       "type": "portal",
       "url": "https://arsp.es.gov.br/resolucoes",
       "status": "ok",
-      "last_checked": "2026-12-04T19:51:07+00:00",
-      "last_success": "2026-12-04T19:51:07+00:00",
+      "last_checked": "2026-12-06T19:27:41+00:00",
+      "last_success": "2026-12-06T19:27:41+00:00",
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 255,
@@ -232,13 +232,13 @@
       "schedule": "weekly",
       "type": "portal",
       "url": "https://mapa.ma.gov.br/",
-      "status": "warning",
-      "last_checked": "2026-12-04T19:51:09+00:00",
-      "last_success": "2026-12-04T19:51:09+00:00",
-      "http_status": null,
+      "status": "ok",
+      "last_checked": "2026-12-06T19:27:43+00:00",
+      "last_success": "2026-12-06T19:27:43+00:00",
+      "http_status": 200,
       "ssl_fallback_used": false,
-      "items_tracked": 12,
-      "error_message": "Direct fetch failed (Connection error: [Errno 104] Connection reset by peer); RSS fallback initialized (12 existing items indexed)."
+      "items_tracked": 10,
+      "error_message": null
     },
     "se_agrese": {
       "source_id": "se_agrese",
@@ -248,13 +248,13 @@
       "schedule": "weekly",
       "type": "portal",
       "url": "https://agrese.se.gov.br/",
-      "status": "warning",
-      "last_checked": "2026-12-04T19:51:34+00:00",
+      "status": "error",
+      "last_checked": "2026-12-06T19:27:47+00:00",
       "last_success": "2026-12-04T19:51:34+00:00",
       "http_status": null,
       "ssl_fallback_used": false,
-      "items_tracked": 22,
-      "error_message": "Direct fetch failed (Timed out after 12.0s); covered via Google News RSS + Gemini fallback."
+      "items_tracked": 0,
+      "error_message": "Timed out after 12.0s; AI search fallback also failed: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
     },
     "rn_sefaz": {
       "source_id": "rn_sefaz",
@@ -264,13 +264,13 @@
       "schedule": "weekly",
       "type": "portal",
       "url": "https://www.sefaz.rn.gov.br/",
-      "status": "error",
-      "last_checked": "2026-12-04T19:52:35+00:00",
-      "last_success": "2026-11-30T15:32:55+00:00",
+      "status": "warning",
+      "last_checked": "2026-12-06T19:29:44+00:00",
+      "last_success": "2026-12-06T19:29:44+00:00",
       "http_status": null,
       "ssl_fallback_used": false,
-      "items_tracked": 0,
-      "error_message": "Connection error: [Errno 101] Network is unreachable; AI search fallback also failed: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}"
+      "items_tracked": 27,
+      "error_message": "Direct fetch failed (Connection error: [Errno 101] Network is unreachable); covered via Google News RSS + Gemini fallback."
     },
     "se_banese_ctlotese_search": {
       "source_id": "se_banese_ctlotese_search",
@@ -281,8 +281,8 @@
       "type": "web_search",
       "url": "https://agrese.se.gov.br/",
       "status": "ok",
-      "last_checked": "2026-12-04T19:54:31+00:00",
-      "last_success": "2026-12-04T19:54:31+00:00",
+      "last_checked": "2026-12-06T19:30:10+00:00",
+      "last_success": "2026-12-06T19:30:10+00:00",
       "http_status": null,
       "ssl_fallback_used": false,
       "items_tracked": 0,
@@ -297,8 +297,8 @@
       "type": "web_search",
       "url": "https://www.gov.br/",
       "status": "ok",
-      "last_checked": "2026-12-04T19:54:31+00:00",
-      "last_success": "2026-12-04T19:54:31+00:00",
+      "last_checked": "2026-12-06T19:30:10+00:00",
+      "last_success": "2026-12-06T19:30:10+00:00",
       "http_status": null,
       "ssl_fallback_used": false,
       "items_tracked": 0,
@@ -1212,7 +1212,15 @@
       "link:https://mapa.ma.gov.br/programas-ou-campanhas/servico-de-scvs": "7064b802f1569f77",
       "link:https://mapa.ma.gov.br/programas-ou-campanhas/transporte-semiurbano": "d38540a6e2f9863c"
     },
-    "se_agrese": {}
+    "se_agrese": {},
+    "mg_loteria_mineira": {
+      "link:https://www.loteriamineira.mg.gov.br/historico": "969cd6147b8f6b09",
+      "link:https://www.loteriamineira.mg.gov.br/noticias": "399d44f869d26f8c",
+      "link:https://www.loteriamineira.mg.gov.br/regras-para-prevenir-a-lavagem-de-dinheiro-nas-loterias": "ecdb893fd12115b7",
+      "link:https://www.loteriamineira.mg.gov.br/certificacaointernacional": "111825156c8b4b51",
+      "link:https://www.loteriamineira.mg.gov.br/avancos-em-2025": "281b0a15837dd91a",
+      "link:https://www.instagram.com/loteria.mineira/": "ebaf5856455cc4c5"
+    }
   },
   "web_search_seen": {
     "spa_mf_portal": [
@@ -1272,7 +1280,19 @@
       "36b9b75c362ae612",
       "d43397c22454ea81",
       "bcf07f8c7587eb25",
-      "604e798ee0eb950f"
+      "604e798ee0eb950f",
+      "7b2955b5b9c9cf7f",
+      "deaf74c055e6a0f2",
+      "2b84b79304c5bd64",
+      "220f92709fb3085d",
+      "d5af1d7f1069a70a",
+      "fbd2c524181f8b98",
+      "f583bde31c5a098d",
+      "128bcad8174bb2c1",
+      "2406b2e5c47ac247",
+      "483f995c9235c3bd",
+      "da8b89ef03e08751",
+      "91118e4410bdf1f4"
     ],
     "pb_lotep_legislacao": [
       "518b7d030d28439f",
@@ -1333,7 +1353,19 @@
       "6dedad869063ac5c",
       "3f8549e81a298a61",
       "2ed863ba38c6b77a",
-      "6f8d56fe7c20a609"
+      "6f8d56fe7c20a609",
+      "954923938c93b6eb",
+      "dc1134880bc681da",
+      "6678a12f07f0735c",
+      "b969d2f461acab23",
+      "59e98939f97183d3",
+      "6f068403ae949c6a",
+      "2d82c8019969f013",
+      "e9633483b46314e2",
+      "109115ec83a6cb3b",
+      "b2a457bc7147f0d7",
+      "ea42443db69fa8d2",
+      "79764b53f55125cb"
     ],
     "se_banese_ctlotese_search": [],
     "br_other_states_search": [],
@@ -1364,6 +1396,20 @@
       "c79091dffdf8ad32",
       "a5a9896304143fb8",
       "c9f39ed3953f901f"
+    ],
+    "to_lototins": [
+      "7b2955b5b9c9cf7f",
+      "d5f869007721757e",
+      "2b84b79304c5bd64",
+      "220f92709fb3085d",
+      "d5af1d7f1069a70a",
+      "f583bde31c5a098d",
+      "128bcad8174bb2c1",
+      "2406b2e5c47ac247",
+      "da8b89ef03e08751",
+      "483f995c9235c3bd",
+      "802441d75f5a63d5",
+      "91118e4410bdf1f4"
     ]
   }
 }
