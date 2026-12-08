@@ -1,5 +1,21 @@
 [
   {
+    "run_id": "c7b30ac436",
+    "started_at": "2026-12-08T22:27:13+00:00",
+    "finished_at": "2026-12-08T22:33:50+00:00",
+    "schedule": "all",
+    "baseline_mode": false,
+    "sources_checked": 19,
+    "sources_ok": 18,
+    "sources_failed": 1,
+    "candidates_found": 6,
+    "noise_filtered_out": 4,
+    "verified_updates": 2,
+    "notes": [
+      "Email digest sent to j.victor@gaminglabs.com, sr.jk.kleber@gmail.com (2 update(s))."
+    ]
+  },
+  {
     "run_id": "21bae35075",
     "started_at": "2026-12-08T00:34:44+00:00",
     "finished_at": "2026-12-08T00:42:51+00:00",

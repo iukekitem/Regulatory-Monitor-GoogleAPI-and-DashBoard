@@ -1,1 +1,40 @@
-[]
+[
+  {
+    "id": "rj_loterj_portarias-b40e3a9c",
+    "detected_at": "2026-12-08T22:28:07+00:00",
+    "source_id": "rj_loterj_portarias",
+    "source_name": "LOTERJ — Portarias",
+    "jurisdiction": "Rio de Janeiro",
+    "agency": "LOTERJ",
+    "schedule": "weekly",
+    "category": "Governance & Data Protection",
+    "doc_number": "770",
+    "title": "Portaria LOTERJ Nº 770 - Programa Interno de Governança em Privacidade e Proteção de Dados Pessoais",
+    "url": "https://www.loterj.rj.gov.br/uploads/Portarias/ordinance-770-0-770-2026-12-03-institui-o-programa-interno-de-governanc-a-em-privacidade-e-protec-a-o-de-dados-pessoais-da-loterj-integrado-a-s-ac-o-es-de-transpare-ncia-pu-blica-e-acesso-a-informac-a-o-20261203-113927-c0a735ac.pdf",
+    "impact_level": "medium",
+    "confidence": 0.85,
+    "summary_en": "Establishes LOTERJ's internal privacy and personal data protection governance program aligned with LGPD, public transparency, and access to information.",
+    "summary_pt": "Institui o Programa Interno de Governança em Privacidade e Proteção de Dados Pessoais da LOTERJ integrado às ações de transparência pública e acesso à informação.",
+    "reason": "Official ordinance defining LOTERJ's data protection and governance program, directly affecting data handling, transparency, and regulatory interactions between LOTERJ and market stakeholders.",
+    "item_key": "link:https://www.loterj.rj.gov.br/uploads/Portarias/ordinance-770-0-770-2026-12-03-institui-o-programa-interno-de-governanc-a-em-privacidade-e-protec-a-o-de-dados-pessoais-da-loterj-integrado-a-s-ac-o-es-de-transpare-ncia-pu-blica-e-acesso-a-informac-a-o-20261203-113927-c0a735ac.pdf"
+  },
+  {
+    "id": "pr_lottopar_portarias-31fd291b",
+    "detected_at": "2026-12-08T22:27:41+00:00",
+    "source_id": "pr_lottopar_portarias",
+    "source_name": "Lottopar — Portarias",
+    "jurisdiction": "Paraná",
+    "agency": "Lottopar",
+    "schedule": "weekly",
+    "category": "regulation",
+    "doc_number": "Portaria nº 075/2026",
+    "title": "Portaria nº 075/2026 - LOTTOPAR – Enquadramento obrigatório da atividade econômica (CNAE) dos concessionários",
+    "url": "https://www.lottopar.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-12/Portaria%20n%20075%202026.pdf",
+    "impact_level": "high",
+    "confidence": 0.95,
+    "summary_en": "Lottopar issued Portaria No. 075/2026 establishing mandatory economic activity classification (CNAE) requirements for lottery and betting concessionaires operating in the state of Paraná.",
+    "summary_pt": "A Lottopar publicou a Portaria nº 075/2026 estabelecendo o enquadramento obrigatório de Classificação Nacional de Atividades Econômicas (CNAE) para os concessionários lotéricos no Paraná.",
+    "reason": "This is an official Portaria issued by Lottopar establishing mandatory regulatory and tax classification (CNAE) compliance rules for licensed lottery and betting concessionaires.",
+    "item_key": "link:https://www.lottopar.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-12/Portaria%20n%20075%202026.pdf"
+  }
+]
