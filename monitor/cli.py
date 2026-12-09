@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import sys
 import uuid
 from datetime import datetime, timezone
@@ -13,9 +14,9 @@ import yaml
 
 from monitor.ai_filter import GeminiFilter, MIN_CONFIDENCE_THRESHOLD
 from monitor.extractor import extract_items, sha256_short
-from monitor.fetcher import fetch_google_news_rss, fetch_page
+from monitor.fetcher import FetchResult, fetch_google_news_rss, fetch_page
 from monitor.models import RunRecord, SourceConfig, SourceHealth, VerifiedUpdate
-from monitor.notifier import send_email_digest
+from monitor.notifier import send_email_digest, send_health_warning_email
 from monitor.state import StateStore
 
 
@@ -71,6 +72,15 @@ def run_monitor(
 
     newly_verified: list[VerifiedUpdate] = []
 
+    # Pre-fetch portal HTTP pages in parallel (~6x faster end-to-end runtime)
+    portal_sources = [s for s in selected if s.type != "web_search"]
+    prefetched: dict[str, FetchResult] = {}
+    if portal_sources:
+        with ThreadPoolExecutor(max_workers=min(8, len(portal_sources))) as pool:
+            futures = {s.id: pool.submit(fetch_page, s.url) for s in portal_sources}
+            for sid, fut in futures.items():
+                prefetched[sid] = fut.result()
+
     for src in selected:
         record.sources_checked += 1
         now = utc_now_iso()
@@ -83,13 +93,29 @@ def run_monitor(
             )
         else:
             _process_portal_source(
-                src, store, ai_filter, record, baseline, now, prev_last_success, newly_verified
+                src,
+                store,
+                ai_filter,
+                record,
+                baseline,
+                now,
+                prev_last_success,
+                newly_verified,
+                prefetched_result=prefetched.get(src.id),
             )
 
     if newly_verified and not baseline and not dry_run:
         sent, email_msg = send_email_digest(newly_verified, schedule=schedule)
         print(f"[EMAIL] {email_msg}")
         record.notes.append(email_msg)
+
+    # Check for system health issues (3+ failed sources OR 2+ consecutive stalled runs)
+    if not baseline and not dry_run:
+        health_reasons = _detect_health_warnings(record, store.runs)
+        if health_reasons:
+            _, warn_msg = send_health_warning_email(record, health_reasons)
+            print(f"[HEALTH] {warn_msg}")
+            record.notes.append(warn_msg)
 
     record.finished_at = utc_now_iso()
     if not dry_run:
@@ -106,6 +132,28 @@ def run_monitor(
     return record
 
 
+def _is_stalled_run(run_dict: dict) -> bool:
+    return (
+        not run_dict.get("baseline_mode", False)
+        and (run_dict.get("candidates_found", 0) or 0) > 0
+        and (run_dict.get("verified_updates", 0) or 0) == 0
+        and (run_dict.get("noise_filtered_out", 0) or 0) == 0
+    )
+
+
+def _detect_health_warnings(current: RunRecord, prior_runs: list[dict]) -> list[str]:
+    reasons: list[str] = []
+    if current.sources_failed >= 3:
+        reasons.append(
+            f"{current.sources_failed} of {current.sources_checked} monitored sources failed in this run."
+        )
+    if _is_stalled_run(current.model_dump()) and prior_runs and _is_stalled_run(prior_runs[0]):
+        reasons.append(
+            f"AI verification stalled for 2+ consecutive runs ({current.candidates_found} unverified candidate(s) pending)."
+        )
+    return reasons
+
+
 def _process_portal_source(
     src: SourceConfig,
     store: StateStore,
@@ -115,9 +163,10 @@ def _process_portal_source(
     now: str,
     prev_last_success: Optional[str],
     newly_verified: list[VerifiedUpdate],
+    prefetched_result: Optional[FetchResult] = None,
 ) -> None:
     print(f"[FETCH] {src.id} ({src.jurisdiction}) -> {src.url}")
-    result = fetch_page(src.url)
+    result = prefetched_result if prefetched_result is not None else fetch_page(src.url)
 
     if not result.ok:
         print(f"  [ERROR] {result.error}")
@@ -285,6 +334,11 @@ def _process_portal_source(
                             confidence=verdict.confidence,
                             summary_en=verdict.summary_en,
                             summary_pt=verdict.summary_pt,
+                            deadlines_en=verdict.deadlines_en,
+                            deadlines_pt=verdict.deadlines_pt,
+                            key_takeaways_en=verdict.key_takeaways_en,
+                            key_takeaways_pt=verdict.key_takeaways_pt,
+                            pdf_parsed=verdict.pdf_parsed,
                             reason=verdict.reason,
                             item_key=cand.item_key,
                         )

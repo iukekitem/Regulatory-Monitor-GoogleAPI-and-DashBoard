@@ -153,3 +153,63 @@ def fetch_google_news_rss(
                 }
             )
     return items
+
+
+def fetch_pdf_text(
+    url: str,
+    max_pages: int = 5,
+    max_chars: int = 4500,
+    timeout: float = 15.0,
+) -> Optional[str]:
+    """Download a regulatory PDF and extract clean text from its first few pages."""
+    if not url or ".pdf" not in url.lower():
+        return None
+
+    import io
+    from pypdf import PdfReader
+
+    pdf_bytes: Optional[bytes] = None
+    for verify in (True, False):
+        try:
+            with httpx.Client(
+                headers=DEFAULT_HEADERS,
+                follow_redirects=True,
+                timeout=timeout,
+                verify=verify,
+            ) as client:
+                resp = client.get(url)
+                if resp.status_code >= 400:
+                    return None
+                content_type = (resp.headers.get("content-type") or "").lower()
+                if "pdf" not in content_type and not resp.content.startswith(b"%PDF"):
+                    return None
+                # Guard against huge multi-hundred-MB attachments (>15MB)
+                if len(resp.content) > 15 * 1024 * 1024:
+                    return None
+                pdf_bytes = resp.content
+                break
+        except httpx.ConnectError as exc:
+            if verify and ("CERTIFICATE_VERIFY_FAILED" in str(exc) or "SSL" in str(exc).upper()):
+                continue
+            return None
+        except Exception:
+            return None
+
+    if not pdf_bytes:
+        return None
+
+    try:
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        chunks: list[str] = []
+        total_len = 0
+        for page in reader.pages[:max_pages]:
+            page_text = re.sub(r"\s+", " ", page.extract_text() or "").strip()
+            if page_text:
+                chunks.append(page_text)
+                total_len += len(page_text)
+                if total_len >= max_chars:
+                    break
+        extracted = "\n".join(chunks).strip()
+        return extracted[:max_chars] if extracted else None
+    except Exception:
+        return None

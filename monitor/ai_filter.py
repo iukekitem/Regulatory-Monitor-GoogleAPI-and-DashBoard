@@ -12,13 +12,24 @@ from typing import Optional
 from pydantic import BaseModel, Field
 
 from monitor.extractor import sha256_short
-from monitor.fetcher import fetch_google_news_rss
+from monitor.fetcher import fetch_google_news_rss, fetch_pdf_text
 from monitor.models import ExtractedItem, ImpactLevel, SourceConfig
 
 
 MIN_CONFIDENCE_THRESHOLD = 0.75
 DEFAULT_MODEL = "gemini-3.8-flash"
-MODEL_FALLBACK_CHAIN = ("gemini-3.8-flash",)
+MODEL_FALLBACK_CHAIN = ("gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite")
+
+STANDARD_CATEGORIES = (
+    "Portaria",
+    "Instrução Normativa",
+    "Resolução",
+    "Edital / Accreditation",
+    "SIGAP Technical",
+    "Decreto / Lei",
+    "Internal / Admin Notice",
+    "Official Notice",
+)
 
 # Broad inclusive keyword gate for multi-sector Brazilian portals and RSS feeds.
 # Obvious non-gaming notices (sanitation, highways, energy, general taxes) are filtered with 0 API calls.
@@ -76,6 +87,11 @@ class CandidateVerdict(BaseModel):
     impact_level: ImpactLevel = "medium"
     summary_en: str
     summary_pt: str
+    deadlines_en: Optional[str] = None
+    deadlines_pt: Optional[str] = None
+    key_takeaways_en: list[str] = Field(default_factory=list)
+    key_takeaways_pt: list[str] = Field(default_factory=list)
+    pdf_parsed: bool = False
     reason: str
 
 
@@ -86,7 +102,7 @@ class CandidateVerdictBatch(BaseModel):
 class WebSearchFinding(BaseModel):
     jurisdiction: str
     agency: str
-    category: str = "State Regulation"
+    category: str = "Official Notice"
     doc_number: Optional[str] = None
     title: str
     url: str
@@ -95,6 +111,10 @@ class WebSearchFinding(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     summary_en: str
     summary_pt: str
+    deadlines_en: Optional[str] = None
+    deadlines_pt: Optional[str] = None
+    key_takeaways_en: list[str] = Field(default_factory=list)
+    key_takeaways_pt: list[str] = Field(default_factory=list)
     reason: str
 
 
@@ -136,8 +156,9 @@ class GeminiFilter:
             raise RuntimeError("All Gemini free-tier models exhausted daily quota; will resume after quota reset.")
 
         last_exc: Optional[Exception] = None
+        backoff_seconds = (2, 6)
         for model_name in models:
-            for attempt in range(2):
+            for attempt in range(len(backoff_seconds) + 1):
                 try:
                     return client.models.generate_content(
                         model=model_name,
@@ -154,8 +175,8 @@ class GeminiFilter:
                         code in msg
                         for code in ("503", "504", "UNAVAILABLE", "DEADLINE_EXCEEDED", "429", "RESOURCE_EXHAUSTED")
                     )
-                    if transient and attempt == 0:
-                        time.sleep(3)
+                    if transient and attempt < len(backoff_seconds):
+                        time.sleep(backoff_seconds[attempt])
                         continue
                     break
         raise last_exc  # pragma: no cover
@@ -204,8 +225,13 @@ class GeminiFilter:
             if i > 0:
                 time.sleep(1.2)
             batch = to_verify[i : i + batch_size]
-            payload = [
-                {
+            pdf_parsed_keys: set[str] = set()
+            payload = []
+            for c in batch:
+                pdf_excerpt = fetch_pdf_text(c.url) if ".pdf" in c.url.lower() else None
+                if pdf_excerpt:
+                    pdf_parsed_keys.add(c.item_key)
+                entry = {
                     "item_key": c.item_key,
                     "kind": c.kind,
                     "title": c.title,
@@ -214,9 +240,11 @@ class GeminiFilter:
                     "date_hint": c.date_hint,
                     "snippet": c.snippet[:400],
                 }
-                for c in batch
-            ]
+                if pdf_excerpt:
+                    entry["pdf_excerpt"] = pdf_excerpt
+                payload.append(entry)
 
+            categories_str = ", ".join(STANDARD_CATEGORIES)
             prompt = f"""You are a senior Brazilian iGaming and iLottery regulatory compliance analyst.
 Review the newly detected items from the following monitored source and decide for EACH item whether it is a GENUINE regulatory, legal, accreditation, or technical (SIGAP) update relevant to iGaming, fixed-odds sports betting (apostas de quota fixa), iLottery, or state/federal lotteries in Brazil.
 
@@ -232,13 +260,18 @@ STRICT ANTI-FALSE-POSITIVE RULES:
    - Navigation menus, institutional "about us" / FAQ / contact / accessibility pages, login links, or social media links.
    - Layout/UI changes, cookie notices, footer timestamps, or generic homepage banners without substantive regulatory content.
    - On multi-sector portals (e.g., ARSP, AGRESE, SEFAZ-RN, Parcerias SP, Tocantins Parcerias), mark is_relevant = FALSE for unrelated sectors such as water, sanitation, energy, gas, highways, public transit, healthcare, education, or general state taxes unrelated to betting/lotteries.
-2. Mark is_relevant = TRUE ONLY for:
+2. Mark is_relevant = TRUE for:
    - New or amended Portarias, Instruções Normativas, Resoluções, Decretos, Leis, Atos Normativos, Notas Técnicas, Editais de Credenciamento / Concessão, or official compliance/licensing announcements for betting, iGaming, or lotteries.
    - For SIGAP documentation sources, mark is_relevant = TRUE for genuine API specification, endpoint, schema, data model, or integration requirement updates.
-3. Impact levels:
-   - "high": Binding new regulation, Portaria, Edital/accreditation rule, compliance deadline, or breaking SIGAP API/data model change.
+   - Internal lottery agency administrative ordinances (e.g., internal LGPD/privacy committees, internal HR/governance portarias on dedicated lottery portals like LOTERJ/Lottopar): keep is_relevant = TRUE so nothing is missed, MUST set category = "Internal / Admin Notice" and impact_level = "info".
+3. Standardized category — MUST be exactly one of: {categories_str}
+4. Impact levels:
+   - "high": Binding operator/supplier/lab regulation, mandatory compliance rule, Edital/accreditation rule, hard deadline, or breaking SIGAP API/data model change.
    - "medium": Official regulatory guidance, consultation, minor amendment, or state lottery concession milestone.
-   - "info": Notable official announcement or non-breaking documentation note.
+   - "info": Internal agency administrative/governance notice, or non-breaking informational update.
+5. Deadlines & Key Takeaways (especially when pdf_excerpt is provided):
+   - deadlines_en / deadlines_pt: Extract any concrete effective date, compliance deadline, or submission window (or null if none stated).
+   - key_takeaways_en / key_takeaways_pt: 2-3 concise, concrete bullet points summarizing obligations, scope, or technical requirements (empty list if noise).
 
 Evaluate every item in this JSON array and return one verdict per item_key:
 {json.dumps(payload, ensure_ascii=False, indent=2)}
@@ -255,6 +288,9 @@ Evaluate every item in this JSON array and return one verdict per item_key:
             )
 
             parsed = CandidateVerdictBatch.model_validate_json(response.text)
+            for v in parsed.verdicts:
+                if v.item_key in pdf_parsed_keys:
+                    v.pdf_parsed = True
             all_verdicts.extend(parsed.verdicts)
 
         return all_verdicts

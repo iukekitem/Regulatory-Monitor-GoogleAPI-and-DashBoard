@@ -370,6 +370,41 @@ body {
   margin-bottom: 12px;
 }
 
+.card-callout {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: #0c4a6e;
+}
+
+.card-callout-deadline {
+  margin-bottom: 6px;
+}
+
+.card-callout-deadline strong,
+.card-callout-takeaways strong {
+  color: #0369a1;
+}
+
+.card-callout-takeaways ul {
+  margin: 4px 0 0 18px;
+  padding: 0;
+  color: #334155;
+}
+
+.card-callout-takeaways li {
+  margin-bottom: 3px;
+}
+
+.badge-pdf {
+  background: rgba(2, 132, 199, 0.14);
+  color: #0369a1;
+}
+
 .card-footer {
   display: flex;
   justify-content: space-between;
