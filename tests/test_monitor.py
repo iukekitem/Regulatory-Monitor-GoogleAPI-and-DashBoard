@@ -145,6 +145,10 @@ def test_state_store_diff_and_dedup(tmp_path: Path):
     )
     assert store.add_verified_update(u) is True
     assert store.add_verified_update(u) is False  # Deduplicated
+    store.save()
+    feed_xml = (tmp_path.parent / "feed.xml").read_text(encoding="utf-8")
+    assert "<rss version=\"2.0\">" in feed_xml
+    assert "Portaria 1234" in feed_xml
 
 
 def test_extract_json_array_helper():

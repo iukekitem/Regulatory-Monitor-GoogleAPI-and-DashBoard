@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
+from email.utils import format_datetime
+import html
 import json
 from pathlib import Path
 from typing import Any
+from xml.etree import ElementTree as ET
 
 from monitor.models import ExtractedItem, RunRecord, SourceConfig, SourceHealth, VerifiedUpdate
+
+DEFAULT_DASHBOARD_URL = "https://iukekitem.github.io/Regulatory-Monitor-GoogleAPI-and-DashBoard/"
 
 
 class StateStore:
@@ -46,6 +52,61 @@ class StateStore:
             json.dumps(self.runs[:50], ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
+        self.write_rss_feed()
+
+    def write_rss_feed(self, dashboard_url: str = DEFAULT_DASHBOARD_URL) -> Path:
+        """Generate a valid RSS 2.0 feed at docs/feed.xml for Copilot / Power Automate / Teams ingestion."""
+        feed_path = self.data_dir.parent / "feed.xml"
+        rss = ET.Element("rss", version="2.0")
+        channel = ET.SubElement(rss, "channel")
+        ET.SubElement(channel, "title").text = "Brazil iGaming & iLottery Regulatory Radar"
+        ET.SubElement(channel, "link").text = dashboard_url
+        ET.SubElement(channel, "description").text = (
+            "AI-verified Brazilian federal (SPA/MF, SIGAP) and state iGaming & iLottery regulatory updates."
+        )
+        ET.SubElement(channel, "language").text = "en-us"
+        ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
+
+        for u in self.updates[:50]:
+            item = ET.SubElement(channel, "item")
+            impact = str(u.get("impact_level", "medium")).upper()
+            jur = u.get("jurisdiction", "Brazil")
+            agency = u.get("agency", "")
+            title = u.get("title", "Regulatory Update")
+            url = u.get("url", dashboard_url)
+
+            ET.SubElement(item, "title").text = f"[{impact}] {jur} ({agency}) — {title}"
+            ET.SubElement(item, "link").text = url
+            guid = ET.SubElement(item, "guid", isPermaLink="false")
+            guid.text = str(u.get("id") or u.get("item_key") or url)
+            ET.SubElement(item, "category").text = str(u.get("category", "Regulation"))
+
+            detected = u.get("detected_at")
+            if detected:
+                try:
+                    dt = datetime.fromisoformat(detected.replace("Z", "+00:00"))
+                    ET.SubElement(item, "pubDate").text = format_datetime(dt)
+                except ValueError:
+                    pass
+
+            parts = [
+                f"Jurisdiction: {jur} | Agency: {agency} | Impact: {impact}",
+                f"Document: {u.get('doc_number')}" if u.get("doc_number") else "",
+                f"Summary (EN): {u.get('summary_en', '')}",
+                f"Summary (PT): {u.get('summary_pt', '')}",
+                f"Compliance Deadline: {u.get('deadlines_en')}" if u.get("deadlines_en") else "",
+            ]
+            takeaways = u.get("key_takeaways_en") or []
+            if takeaways:
+                parts.append("Key Takeaways: " + " ; ".join(takeaways))
+            parts.append(f"Official URL: {url}")
+
+            ET.SubElement(item, "description").text = "\n".join(p for p in parts if p)
+
+        ET.indent(rss, space="  ")
+        xml_str = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(rss, encoding="unicode")
+        feed_path.write_text(xml_str + "\n", encoding="utf-8")
+        return feed_path
 
     def ensure_sources_registered(self, sources: list[SourceConfig]) -> None:
         sources_map = self.state.setdefault("sources", {})
