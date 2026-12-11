@@ -1,5 +1,35 @@
 [
   {
+    "id": "rj_loterj_portarias-dd5d5e06",
+    "detected_at": "2026-12-11T04:29:58+00:00",
+    "source_id": "rj_loterj_portarias",
+    "source_name": "LOTERJ — Portarias",
+    "jurisdiction": "Rio de Janeiro",
+    "agency": "LOTERJ",
+    "schedule": "weekly",
+    "category": "Internal / Admin Notice",
+    "doc_number": "Portaria 774",
+    "title": "Portaria nº 774 - Atualização e Consolidação da Designação de Gestores e Fiscais de Contratos da LOTERJ",
+    "url": "https://www.loterj.rj.gov.br/uploads/Portarias/ordinance-774-0-774-2026-12-03-atualiza-e-consolida-a-designac-a-o-dos-gestores-e-fiscais-dos-contratos-administrativos-e-demais-instrumentos-contratuais-da-loterj-20261210-174305-8a694e1b.pdf",
+    "impact_level": "info",
+    "confidence": 0.95,
+    "summary_en": "LOTERJ Ordinance No. 774 updates and consolidates the designation of administrative contract managers and supervisors across LOTERJ's active contracts and agreements.",
+    "summary_pt": "Portaria LOTERJ nº 774 atualiza e consolida a designação dos gestores e fiscais dos contratos administrativos e demais instrumentos contratuais da LOTERJ.",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "Internal governance ordinance designating administrative managers and supervisors for LOTERJ contracts.",
+      "Ensures ongoing administrative monitoring and compliance for state lottery contracts and agreements."
+    ],
+    "key_takeaways_pt": [
+      "Portaria de governança interna que designa gestores e fiscais para contratos da autarquia.",
+      "Garante o acompanhamento administrativo contínuo dos contratos e instrumentos da LOTERJ."
+    ],
+    "pdf_parsed": false,
+    "reason": "Official LOTERJ administrative ordinance updating contract managers; falls under internal lottery administrative governance notices.",
+    "item_key": "link:https://www.loterj.rj.gov.br/uploads/Portarias/ordinance-774-0-774-2026-12-03-atualiza-e-consolida-a-designac-a-o-dos-gestores-e-fiscais-dos-contratos-administrativos-e-demais-instrumentos-contratuais-da-loterj-20261210-174305-8a694e1b.pdf"
+  },
+  {
     "id": "rj_loterj_portarias-b40e3a9c",
     "detected_at": "2026-12-08T22:28:07+00:00",
     "source_id": "rj_loterj_portarias",
