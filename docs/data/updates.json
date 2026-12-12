@@ -1,5 +1,131 @@
 [
   {
+    "id": "rj_loterj_portarias-4e4a8a1f",
+    "detected_at": "2026-12-12T04:20:13+00:00",
+    "source_id": "rj_loterj_portarias",
+    "source_name": "LOTERJ — Portarias",
+    "jurisdiction": "Rio de Janeiro",
+    "agency": "LOTERJ",
+    "schedule": "weekly",
+    "category": "Internal / Admin Notice",
+    "doc_number": "764",
+    "title": "Portaria LOTERJ Nº 764 - Fluxo Interno de Contratações e Controles Obrigatórios",
+    "url": "https://www.loterj.rj.gov.br/uploads/Portarias/ordinance-764-0-764-2026-12-11-institui-o-fluxo-interno-das-contratac-o-es-da-loterj-estabelece-controles-obrigato-rios-de-planejamemto-contratac-a-o-direta-pesquisa-de-prec-os-formalizac-a-o-20261211-151504-e10c40c4.pdf",
+    "impact_level": "info",
+    "confidence": 0.95,
+    "summary_en": "LOTERJ Ordinance No. 764 establishes the internal workflow for agency procurements, establishing mandatory controls for planning, direct contracting, price research, and contract formalization.",
+    "summary_pt": "Portaria LOTERJ nº 764 institui o fluxo interno das contratações da autarquia, estabelecendo controles obrigatórios de planejamento, contratação direta, pesquisa de preços e formalização contratual.",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "Defines the internal procedural flow for LOTERJ administrative procurements and direct contracting.",
+      "Establishes mandatory controls for planning, pricing research, and contractual formalization within the state lottery agency."
+    ],
+    "key_takeaways_pt": [
+      "Define o fluxo procedimental interno para as contratações administrativas e compras diretas da LOTERJ.",
+      "Estabelece controles obrigatórios relativos a planejamento, pesquisa de preços e formalização no âmbito da autarquia estadual."
+    ],
+    "pdf_parsed": false,
+    "reason": "Internal procurement and governance ordinance issued by LOTERJ; relevant as an internal administrative notice for complete tracking of agency regulations.",
+    "item_key": "link:https://www.loterj.rj.gov.br/uploads/Portarias/ordinance-764-0-764-2026-12-11-institui-o-fluxo-interno-das-contratac-o-es-da-loterj-estabelece-controles-obrigato-rios-de-planejamemto-contratac-a-o-direta-pesquisa-de-prec-os-formalizac-a-o-20261211-151504-e10c40c4.pdf"
+  },
+  {
+    "id": "pr_lottopar_portarias-3dec3c1d",
+    "detected_at": "2026-12-12T04:19:47+00:00",
+    "source_id": "pr_lottopar_portarias",
+    "source_name": "Lottopar — Portarias",
+    "jurisdiction": "Paraná",
+    "agency": "Lottopar",
+    "schedule": "weekly",
+    "category": "Portaria",
+    "doc_number": "078/2026",
+    "title": "Portaria nº 078/2026 - Comissão de processo administrativo - GAEV Concessionária de Loterias do Paraná - Prorrogação de prazo",
+    "url": "https://www.lottopar.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-12/Portaria%20078.2026%20-%20Comiss%C3%A3o%20de%20processo%20administrativo%20-%20GAEV%20Concession%C3%A1ria%20de%20Loterias%20do%20Paran%C3%A1%20-%20Prorroga%C3%A7%C3%A3o%20de%20prazo.pdf",
+    "impact_level": "medium",
+    "confidence": 0.98,
+    "summary_en": "Lottopar grants a 60-day extension for the administrative process commission investigating potential liability and contractual infringements by concessionaire GAEV Concessionária de Loterias do Paraná SPE under Contract No. 022/2023.",
+    "summary_pt": "A Lottopar prorroga por 60 dias a Comissão de Processo Administrativo que apura supostas infrações ao Contrato nº 022/2023 pela empresa GAEV Concessionária de Loterias do Paraná SPE.",
+    "deadlines_en": "Commission working period extended for 60 days starting from the publication date (December 7, 2026).",
+    "deadlines_pt": "Prazo dos trabalhos da comissão prorrogado por 60 dias a contar da publicação (07 de dezembro de 2026).",
+    "key_takeaways_en": [
+      "Extends the administrative proceeding commission examining GAEV Concessionária de Loterias by 60 days.",
+      "Scrutinizes potential contractual non-compliance under Contract No. 022/2023 and sanctions under Lei 14.133/2021.",
+      "Invalidates the previous Portaria nº 74/2026."
+    ],
+    "key_takeaways_pt": [
+      "Prorroga por 60 dias a apuração administrativa referente à GAEV Concessionária de Loterias.",
+      "Examina eventual descumprimento do Contrato nº 022/2023 passível de sanções pela Lei 14.133/2021.",
+      "Torna sem efeito a Portaria anterior nº 74/2026."
+    ],
+    "pdf_parsed": true,
+    "reason": "Official regulatory ordinance detailing disciplinary/administrative proceedings against a licensed lottery concessionaire in Paraná.",
+    "item_key": "link:https://www.lottopar.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-12/Portaria%20078.2026%20-%20Comiss%C3%A3o%20de%20processo%20administrativo%20-%20GAEV%20Concession%C3%A1ria%20de%20Loterias%20do%20Paran%C3%A1%20-%20Prorroga%C3%A7%C3%A3o%20de%20prazo.pdf"
+  },
+  {
+    "id": "pr_lottopar_portarias-cec7d354",
+    "detected_at": "2026-12-12T04:19:47+00:00",
+    "source_id": "pr_lottopar_portarias",
+    "source_name": "Lottopar — Portarias",
+    "jurisdiction": "Paraná",
+    "agency": "Lottopar",
+    "schedule": "weekly",
+    "category": "Portaria",
+    "doc_number": "077/2026",
+    "title": "Portaria nº 077/2026 - Comissão de processo administrativo - LPR Concessionária de Serviços do Estado do Paraná - Prorrogação de prazo",
+    "url": "https://www.lottopar.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-12/Portaria%20077.2026%20-%20Comiss%C3%A3o%20de%20processo%20administrativo%20-%20LPR%20Concession%C3%A1ria%20de%20Servi%C3%A7os%20do%20Estado%20do%20Parana%20-%20Prorroga%C3%A7%C3%A3o%20de%20prazo.pdf",
+    "impact_level": "medium",
+    "confidence": 0.98,
+    "summary_en": "Lottopar extends by 60 days the investigative term of the administrative process commission examining alleged contractual breaches by LPR Concessionária de Serviços do Estado do Paraná SPE Ltda. under Contract No. 017/2023.",
+    "summary_pt": "A Lottopar prorroga por 60 dias os trabalhos da Comissão de Processo Administrativo relativa à empresa LPR Concessionária de Serviços do Estado do Paraná SPE Ltda., referente à apuração de suposta infração ao Contrato nº 017/2023.",
+    "deadlines_en": "Commission working period extended for 60 days starting from the publication date (December 7, 2026).",
+    "deadlines_pt": "Prazo dos trabalhos da comissão prorrogado por 60 dias a contar da publicação (07 de dezembro de 2026).",
+    "key_takeaways_en": [
+      "Grants a 60-day extension to the administrative inquiry into concessionaire LPR.",
+      "Evaluates liability for alleged infringements of Contract No. 017/2023 pursuant to Lei 14.133/2021.",
+      "Revokes and renders ineffective the publication of Portaria nº 72/2026."
+    ],
+    "key_takeaways_pt": [
+      "Prorroga por 60 dias o prazo de apuração da comissão sobre a concessionária LPR.",
+      "Avalia responsabilidade por supostas infrações no Contrato nº 017/2023 com base na Lei 14.133/2021.",
+      "Torna sem efeito a publicação da Portaria nº 72/2026."
+    ],
+    "pdf_parsed": true,
+    "reason": "Official regulatory ordinance extending an administrative enforcement proceeding against a state lottery operator.",
+    "item_key": "link:https://www.lottopar.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-12/Portaria%20077.2026%20-%20Comiss%C3%A3o%20de%20processo%20administrativo%20-%20LPR%20Concession%C3%A1ria%20de%20Servi%C3%A7os%20do%20Estado%20do%20Parana%20-%20Prorroga%C3%A7%C3%A3o%20de%20prazo.pdf"
+  },
+  {
+    "id": "pr_lottopar_portarias-501355b3",
+    "detected_at": "2026-12-12T04:19:47+00:00",
+    "source_id": "pr_lottopar_portarias",
+    "source_name": "Lottopar — Portarias",
+    "jurisdiction": "Paraná",
+    "agency": "Lottopar",
+    "schedule": "weekly",
+    "category": "Portaria",
+    "doc_number": "076/2026",
+    "title": "Portaria nº 076/2026 - Comissão de processo administrativo - WLC Paraná Exploração de jogos e apostas - Prorrogação de prazo",
+    "url": "https://www.lottopar.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-12/Portaria%20076.2026%20-%20Comiss%C3%A3o%20de%20processo%20administrativo%20-%20WLC%20Paran%C3%A1%20Explora%C3%A7%C3%A3o%20de%20jogos%20e%20apostas%20-%20Prorroga%C3%A7%C3%A3o%20de%20prazo.pdf",
+    "impact_level": "medium",
+    "confidence": 0.98,
+    "summary_en": "Lottopar extends by 60 days the operational period of the administrative process commission investigating potential contractual violations by concessionaire WLC Paraná Exploração de Jogos e Apostas SPE under Contract No. 018/2023.",
+    "summary_pt": "A Lottopar prorroga por 60 dias o prazo de atuação da Comissão de Processo Administrativo instaurada para apurar supostas infrações contratuais pela concessionária WLC Paraná Exploração de Jogos e Apostas SPE no âmbito do Contrato nº 018/2023.",
+    "deadlines_en": "Commission working period extended for 60 days starting from the publication date (December 7, 2026).",
+    "deadlines_pt": "Prazo dos trabalhos da comissão prorrogado por 60 dias a contar da publicação (07 de dezembro de 2026).",
+    "key_takeaways_en": [
+      "Extends the administrative inquiry into WLC Paraná for an additional 60 days.",
+      "Investigation concerns alleged breaches under Contract No. 018/2023 subject to Lei 14.133/2021 penalties.",
+      "Formally nullifies Portaria nº 73/2026."
+    ],
+    "key_takeaways_pt": [
+      "Prorroga por 60 dias o processo administrativo que apura conduta da concessionária WLC Paraná.",
+      "Apuração versa sobre suposto descumprimento do Contrato nº 018/2023 sob a Lei de Licitações (Lei nº 14.133/2021).",
+      "Torna sem efeito a Portaria anterior nº 73/2026."
+    ],
+    "pdf_parsed": true,
+    "reason": "Official ordinance issued by Lottopar regarding an administrative sanctioning proceeding against an authorized lottery/betting concessionaire.",
+    "item_key": "link:https://www.lottopar.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-12/Portaria%20076.2026%20-%20Comiss%C3%A3o%20de%20processo%20administrativo%20-%20WLC%20Paran%C3%A1%20Explora%C3%A7%C3%A3o%20de%20jogos%20e%20apostas%20-%20Prorroga%C3%A7%C3%A3o%20de%20prazo.pdf"
+  },
+  {
     "id": "rj_loterj_portarias-dd5d5e06",
     "detected_at": "2026-12-11T04:29:58+00:00",
     "source_id": "rj_loterj_portarias",

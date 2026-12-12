@@ -1,5 +1,21 @@
 [
   {
+    "run_id": "2e9931abdf",
+    "started_at": "2026-12-12T04:18:31+00:00",
+    "finished_at": "2026-12-12T04:22:20+00:00",
+    "schedule": "all",
+    "baseline_mode": false,
+    "sources_checked": 19,
+    "sources_ok": 19,
+    "sources_failed": 0,
+    "candidates_found": 4,
+    "noise_filtered_out": 0,
+    "verified_updates": 4,
+    "notes": [
+      "Email digest sent to 2 recipient(s) (4 update(s))."
+    ]
+  },
+  {
     "run_id": "2ee5288881",
     "started_at": "2026-12-11T04:28:41+00:00",
     "finished_at": "2026-12-11T04:31:33+00:00",
