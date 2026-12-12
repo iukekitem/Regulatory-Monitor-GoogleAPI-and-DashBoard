@@ -117,6 +117,19 @@ sources:
       - "article"
     notes: "Paraná State Lottery ordinances (Portarias)."
 
+  - id: pr_agepar
+    name: "AGEPAR — Resoluções e Atos (Paraná)"
+    jurisdiction: "Paraná"
+    agency: "AGEPAR"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.agepar.pr.gov.br/"
+    content_selectors:
+      - "main"
+      - ".region-content"
+      - "article"
+    notes: "Paraná regulatory agency (potential oversight shift from Lottopar to AGEPAR in 2027)."
+
   - id: rj_loterj_portarias
     name: "LOTERJ — Portarias"
     jurisdiction: "Rio de Janeiro"
@@ -157,6 +170,19 @@ sources:
       - "article"
     notes: "Tocantins State Lottery official website."
 
+  - id: to_spi
+    name: "SPI-TO — Secretaria de Parcerias e Investimentos"
+    jurisdiction: "Tocantins"
+    agency: "SPI-TO"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://parcerias.to.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "Tocantins Partnerships & Investments Secretariat (2027 lottery framework counterpart)."
+
   - id: pb_lotep_legislacao
     name: "LOTEP — Legislação"
     jurisdiction: "Paraíba"
@@ -182,6 +208,19 @@ sources:
       - "#content"
       - "article"
     notes: "São Paulo state lottery / concession partnership updates."
+
+  - id: sp_arsesp
+    name: "ARSESP — Regulação de Loterias (São Paulo)"
+    jurisdiction: "São Paulo"
+    agency: "ARSESP"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.arsesp.sp.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "São Paulo public services regulator overseeing lottery accreditation notices & technical requirements."
 
   - id: es_arsp_resolucoes
     name: "ARSP — Resoluções"
@@ -237,6 +276,110 @@ sources:
     notes: "Rio Grande do Norte Finance Secretariat portal."
 
   # ============================================================================
+  # GLI 2027 PRIORITY EXPANSION STATES (Gov Affairs Report — Dec 2026)
+  # ============================================================================
+  - id: ms_lotesul
+    name: "LOTESUL / SEFAZ-MS (Mato Grosso do Sul)"
+    jurisdiction: "Mato Grosso do Sul"
+    agency: "SEFAZ-MS / LOTESUL"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.lotesul.ms.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "100% 2027 outlook — platform concession finalized; operator tender & lab accreditation in progress."
+
+  - id: ce_cearapar
+    name: "CearáPar (Ceará)"
+    jurisdiction: "Ceará"
+    agency: "CearáPar"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://cepart.com.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "100% 2027 outlook — Ceará lottery concession project resuming under CearáPar."
+
+  - id: sc_scpar
+    name: "SCPar / SEF-SC (Santa Catarina)"
+    jurisdiction: "Santa Catarina"
+    agency: "SCPar / SEF-SC"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.scpar.sc.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "100% 2027 outlook — Santa Catarina expected to revive state lottery project using Paraná's model."
+
+  - id: ba_sde_sefaz
+    name: "SDE / SEFAZ-BA (Bahia)"
+    jurisdiction: "Bahia"
+    agency: "SDE / SEFAZ-BA"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.sde.ba.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "75% 2027 outlook — Bahia preparing to restart state lottery concession (Q1 2027 Phase 1 priority)."
+
+  - id: ro_agero
+    name: "AGERO (Rondônia)"
+    jurisdiction: "Rondônia"
+    agency: "AGERO"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://rondonia.ro.gov.br/agero/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "75% 2027 outlook — AGERO finalizing lottery draft rules and concession tender."
+
+  - id: am_sefaz
+    name: "SEFAZ-AM (Amazonas)"
+    jurisdiction: "Amazonas"
+    agency: "SEFAZ-AM"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.sefaz.am.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "75% 2027 outlook — Amazonas lottery project watch for formal restart under new administration."
+
+  - id: rs_lotergs_search
+    name: "LOTERGS / SEFAZ-RS (Rio Grande do Sul)"
+    jurisdiction: "Rio Grande do Sul"
+    agency: "LOTERGS / SEFAZ-RS"
+    schedule: "weekly"
+    type: "web_search"
+    url: "https://www.estado.rs.gov.br/"
+    search_query: 'LOTERGS OR "Loteria do Estado do Rio Grande do Sul" OR ("loteria estadual" "Rio Grande do Sul") apostas portaria decreto edital concessão'
+    notes: "50% 2027 outlook — active regulatory development; draft reviewed with positive feedback."
+
+  - id: pe_sefaz
+    name: "SEFAZ-PE (Pernambuco)"
+    jurisdiction: "Pernambuco"
+    agency: "SEFAZ-PE"
+    schedule: "weekly"
+    type: "portal"
+    url: "https://www.sefaz.pe.gov.br/"
+    content_selectors:
+      - "main"
+      - "#content"
+      - "article"
+    notes: "50% 2027 outlook — immediate focus for early engagement on new Pernambuco lottery regulations."
+
+  # ============================================================================
   # GOOGLE NEWS RSS + GEMINI AI REGULATORY SWEEPS (100% FREE TIER)
   # ============================================================================
   - id: se_banese_ctlotese_search
@@ -256,5 +399,5 @@ sources:
     schedule: "weekly"
     type: "web_search"
     url: "https://www.gov.br/"
-    search_query: "loteria estadual OR Amapá OR Bahia OR Ceará OR Goiás OR Pernambuco OR Distrito Federal OR Mato Grosso apostas de quota fixa iGaming iLottery portaria decreto resolução credenciamento edital regulamentação Brasil"
-    notes: "Automated Google News RSS sweep filtered by Gemini AI across all other Brazilian states (such as Amapá and any emerging jurisdictions) publishing new iGaming, sportsbook, or lottery regulations."
+    search_query: 'loteria estadual OR Amapá OR Acre OR "Distrito Federal" OR Pará OR Alagoas OR Piauí OR Roraima OR Goiás OR "Mato Grosso" apostas de quota fixa iGaming iLottery portaria decreto resolução credenciamento edital regulamentação Brasil'
+    notes: "Automated Google News RSS sweep filtered by Gemini AI across remaining Brazilian states (AC, DF, PA, AL, AP, PI, RR, GO, MT) for emerging iGaming or lottery regulations."

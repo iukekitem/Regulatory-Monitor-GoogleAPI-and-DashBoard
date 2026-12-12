@@ -58,17 +58,32 @@ BRAZIL_RELEVANCE_KEYWORDS = (
     "lotema",
     "ctlotese",
     "banese",
+    "lotesul",
+    "cearapar",
+    "lotergs",
+    "arsesp",
+    "agepar",
+    "agero",
     "concessão lotérica",
     "concessao loterica",
 )
 
 MULTI_SECTOR_SOURCE_IDS = {
     "to_tocantins_parcerias",
+    "to_spi",
     "sp_parcerias",
+    "sp_arsesp",
+    "pr_agepar",
     "es_arsp_resolucoes",
     "ma_mapa_lotema",
     "se_agrese",
     "rn_sefaz",
+    "ce_cearapar",
+    "sc_scpar",
+    "ba_sde_sefaz",
+    "ro_agero",
+    "am_sefaz",
+    "pe_sefaz",
 }
 
 
