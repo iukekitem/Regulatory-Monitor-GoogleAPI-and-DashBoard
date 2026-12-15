@@ -106,6 +106,9 @@ def fetch_page(
     )
 
 
+_LAST_RSS_FETCH_TS: float = 0.0
+
+
 def fetch_google_news_rss(
     query: str,
     lookback_days: int = 14,
@@ -115,7 +118,8 @@ def fetch_google_news_rss(
     max_items: int = 15,
     timeout: float = 20.0,
 ) -> list[dict[str, str]]:
-    """Fetch recent regulatory news/gazette items via free public Google News RSS."""
+    """Fetch recent regulatory news/gazette items via free public Google News RSS with 429 pacing."""
+    global _LAST_RSS_FETCH_TS
     q = query.strip()
     if not q:
         return []
@@ -127,10 +131,23 @@ def fetch_google_news_rss(
         f"?q={quote_plus(q)}&hl={hl}&gl={gl}&ceid={ceid}"
     )
 
-    with httpx.Client(headers=DEFAULT_HEADERS, follow_redirects=True, timeout=timeout) as client:
-        resp = client.get(rss_url)
-        resp.raise_for_status()
-        root = ET.fromstring(resp.text)
+    # Polite pacing between consecutive Google News RSS requests to prevent HTTP 429 throttling
+    elapsed = time.monotonic() - _LAST_RSS_FETCH_TS
+    if _LAST_RSS_FETCH_TS > 0 and elapsed < 2.5:
+        time.sleep(2.5 - elapsed)
+
+    backoff = (5.0, 12.0)
+    resp = None
+    for attempt in range(len(backoff) + 1):
+        with httpx.Client(headers=DEFAULT_HEADERS, follow_redirects=True, timeout=timeout) as client:
+            resp = client.get(rss_url)
+            _LAST_RSS_FETCH_TS = time.monotonic()
+            if resp.status_code == 429 and attempt < len(backoff):
+                time.sleep(backoff[attempt])
+                continue
+            resp.raise_for_status()
+            break
+    root = ET.fromstring(resp.text)
 
     items: list[dict[str, str]] = []
     for node in root.findall("./channel/item")[:max_items]:

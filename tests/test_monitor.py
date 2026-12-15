@@ -50,11 +50,11 @@ SAMPLE_DOCS_HTML = """
 
 def test_sources_yaml_loads_all_configured_sources():
     sources = load_sources()
-    assert len(sources) == 30
+    assert len(sources) == 31
     daily = [s for s in sources if s.schedule == "daily"]
     weekly = [s for s in sources if s.schedule == "weekly"]
     assert len(daily) == 4
-    assert len(weekly) == 26
+    assert len(weekly) == 27
 
 
 def test_canonicalize_url_strips_volatile_params():

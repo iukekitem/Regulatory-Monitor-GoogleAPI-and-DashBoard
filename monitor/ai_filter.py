@@ -18,7 +18,7 @@ from monitor.models import ExtractedItem, ImpactLevel, SourceConfig
 
 MIN_CONFIDENCE_THRESHOLD = 0.75
 DEFAULT_MODEL = "gemini-3.8-flash"
-MODEL_FALLBACK_CHAIN = ("gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite")
+MODEL_FALLBACK_CHAIN = ("gemini-3.8-flash", "gemini-3.5-flash-lite")
 
 STANDARD_CATEGORIES = (
     "Portaria",

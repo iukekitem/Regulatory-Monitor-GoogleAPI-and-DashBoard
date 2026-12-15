@@ -1,5 +1,37 @@
 [
   {
+    "id": "rs_lotergs_search-lei16578",
+    "detected_at": "2026-12-15T21:50:00+00:00",
+    "source_id": "rs_lotergs_search",
+    "source_name": "LOTERGS / SEFAZ-RS / DOE-RS (Rio Grande do Sul)",
+    "jurisdiction": "Rio Grande do Sul",
+    "agency": "Governo do Estado do RS / DOE-RS",
+    "schedule": "weekly",
+    "category": "Decreto / Lei",
+    "doc_number": "Lei Estadual nº 16.578/2026",
+    "title": "Lei Estadual nº 16.578, de 10 de dezembro de 2026 — Proibição de uso de recursos de programas sociais estaduais em apostas esportivas online (bets)",
+    "url": "https://www.legisweb.com.br/legislacao/?id=505959",
+    "impact_level": "high",
+    "confidence": 1.0,
+    "summary_en": "Prohibits beneficiaries of Rio Grande do Sul state income-transfer programs from using those funds for online fixed-odds sports betting via any electronic payment method (cards, bank transfers, PIX, digital wallets) and requires operators to implement technical blocking mechanisms.",
+    "summary_pt": "Proíbe beneficiários de programas estaduais de transferência de renda do Rio Grande do Sul de utilizar esses recursos em apostas esportivas online de quota fixa (bets) por qualquer meio eletrônico (cartões, transferências, PIX ou carteiras digitais) e exige bloqueio técnico pelos operadores.",
+    "deadlines_en": "Effective immediately upon publication (Dec 10, 2026); technical controls subject to forthcoming state regulation.",
+    "deadlines_pt": "Em vigor imediatamente na data da publicação (10/12/2026); controles técnicos sujeitos a regulamentação estadual.",
+    "key_takeaways_en": [
+      "Payment Restriction: Blocks RS state income-transfer funds on cards, bank transfers, PIX, and digital wallets for online bets.",
+      "Operator Controls: Websites and apps must implement technical mechanisms to block restricted state-granted funds.",
+      "Penalties: Fines up to R$ 5,000,000 (up to 10x for repeat offenses), up to 12-month suspension, and license/authorization revocation."
+    ],
+    "key_takeaways_pt": [
+      "Restrição de Pagamento: Veda uso de recursos de programas sociais do RS via cartões, transferências, PIX e carteiras digitais em bets.",
+      "Controles de Operadores: Sites e apps devem implementar mecanismos técnicos para bloquear o uso desses recursos.",
+      "Penalidades: Multas de até R$ 5.000.000 (até 10x em reincidência), suspensão de até 12 meses e cassação de autorização/concessão."
+    ],
+    "pdf_parsed": false,
+    "reason": "Binding Rio Grande do Sul state law published in DOE-RS imposing mandatory technical payment-blocking obligations and up to R$ 5M fines on online betting operators.",
+    "item_key": "link:https://www.legisweb.com.br/legislacao/?id=505959"
+  },
+  {
     "id": "rj_loterj_portarias-4e4a8a1f",
     "detected_at": "2026-12-12T04:20:13+00:00",
     "source_id": "rj_loterj_portarias",

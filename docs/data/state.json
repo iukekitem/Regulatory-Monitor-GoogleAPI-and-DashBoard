@@ -450,9 +450,9 @@
     },
     "rs_lotergs_search": {
       "source_id": "rs_lotergs_search",
-      "name": "LOTERGS / SEFAZ-RS (Rio Grande do Sul)",
+      "name": "LOTERGS / SEFAZ-RS / DOE-RS (Rio Grande do Sul)",
       "jurisdiction": "Rio Grande do Sul",
-      "agency": "LOTERGS / SEFAZ-RS",
+      "agency": "LOTERGS / SEFAZ-RS / DOE-RS",
       "schedule": "weekly",
       "type": "web_search",
       "url": "https://www.estado.rs.gov.br/",
@@ -478,6 +478,22 @@
       "http_status": 200,
       "ssl_fallback_used": false,
       "items_tracked": 176,
+      "error_message": null
+    },
+    "br_state_betting_laws_search": {
+      "source_id": "br_state_betting_laws_search",
+      "name": "All Brazilian States — Non-Lottery Betting Laws (Leis Estaduais / Bets)",
+      "jurisdiction": "Other States",
+      "agency": "State Legislatures / Diários Oficiais (DOE)",
+      "schedule": "weekly",
+      "type": "web_search",
+      "url": "https://www.legisweb.com.br/",
+      "status": "never_run",
+      "last_checked": null,
+      "last_success": null,
+      "http_status": null,
+      "ssl_fallback_used": false,
+      "items_tracked": 0,
       "error_message": null
     }
   },

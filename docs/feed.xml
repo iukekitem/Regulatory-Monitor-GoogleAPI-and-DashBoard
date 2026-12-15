@@ -5,7 +5,21 @@
     <link>https://iukekitem.github.io/Regulatory-Monitor-GoogleAPI-and-DashBoard/</link>
     <description>AI-verified Brazilian federal (SPA/MF, SIGAP) and state iGaming &amp; iLottery regulatory updates.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 08:47:03 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 21:52:58 +0000</lastBuildDate>
+    <item>
+      <title>[HIGH] Rio Grande do Sul (Governo do Estado do RS / DOE-RS) — Lei Estadual nº 16.578, de 10 de dezembro de 2026 — Proibição de uso de recursos de programas sociais estaduais em apostas esportivas online (bets)</title>
+      <link>https://www.legisweb.com.br/legislacao/?id=505959</link>
+      <guid isPermaLink="false">rs_lotergs_search-lei16578</guid>
+      <category>Decreto / Lei</category>
+      <pubDate>Tue, 15 Dec 2026 21:50:00 +0000</pubDate>
+      <description>Jurisdiction: Rio Grande do Sul | Agency: Governo do Estado do RS / DOE-RS | Impact: HIGH
+Document: Lei Estadual nº 16.578/2026
+Summary (EN): Prohibits beneficiaries of Rio Grande do Sul state income-transfer programs from using those funds for online fixed-odds sports betting via any electronic payment method (cards, bank transfers, PIX, digital wallets) and requires operators to implement technical blocking mechanisms.
+Summary (PT): Proíbe beneficiários de programas estaduais de transferência de renda do Rio Grande do Sul de utilizar esses recursos em apostas esportivas online de quota fixa (bets) por qualquer meio eletrônico (cartões, transferências, PIX ou carteiras digitais) e exige bloqueio técnico pelos operadores.
+Compliance Deadline: Effective immediately upon publication (Dec 10, 2026); technical controls subject to forthcoming state regulation.
+Key Takeaways: Payment Restriction: Blocks RS state income-transfer funds on cards, bank transfers, PIX, and digital wallets for online bets. ; Operator Controls: Websites and apps must implement technical mechanisms to block restricted state-granted funds. ; Penalties: Fines up to R$ 5,000,000 (up to 10x for repeat offenses), up to 12-month suspension, and license/authorization revocation.
+Official URL: https://www.legisweb.com.br/legislacao/?id=505959</description>
+    </item>
     <item>
       <title>[INFO] Rio de Janeiro (LOTERJ) — Portaria LOTERJ Nº 764 - Fluxo Interno de Contratações e Controles Obrigatórios</title>
       <link>https://www.loterj.rj.gov.br/uploads/Portarias/ordinance-764-0-764-2026-12-11-institui-o-fluxo-interno-das-contratac-o-es-da-loterj-estabelece-controles-obrigato-rios-de-planejamemto-contratac-a-o-direta-pesquisa-de-prec-os-formalizac-a-o-20261211-151504-e10c40c4.pdf</link>

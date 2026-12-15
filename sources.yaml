@@ -357,14 +357,14 @@ sources:
     notes: "75% 2027 outlook — Amazonas lottery project watch for formal restart under new administration."
 
   - id: rs_lotergs_search
-    name: "LOTERGS / SEFAZ-RS (Rio Grande do Sul)"
+    name: "LOTERGS / SEFAZ-RS / DOE-RS (Rio Grande do Sul)"
     jurisdiction: "Rio Grande do Sul"
-    agency: "LOTERGS / SEFAZ-RS"
+    agency: "LOTERGS / SEFAZ-RS / DOE-RS"
     schedule: "weekly"
     type: "web_search"
     url: "https://www.estado.rs.gov.br/"
-    search_query: 'LOTERGS OR "Loteria do Estado do Rio Grande do Sul" OR ("loteria estadual" "Rio Grande do Sul") apostas portaria decreto edital concessão'
-    notes: "50% 2027 outlook — active regulatory development; draft reviewed with positive feedback."
+    search_query: '(LOTERGS OR "Loteria do Estado do Rio Grande do Sul" OR "Rio Grande do Sul" OR "DOE-RS") (apostas OR bets OR "quota fixa" OR "loteria estadual") ("Lei Estadual" OR portaria OR decreto OR edital OR concessão OR bloqueio)'
+    notes: "Tracks LOTERGS, SEFAZ-RS, and Rio Grande do Sul state laws (DOE-RS) affecting iGaming, sports betting, payments, or state lotteries."
 
   - id: pe_sefaz
     name: "SEFAZ-PE (Pernambuco)"
@@ -401,3 +401,13 @@ sources:
     url: "https://www.gov.br/"
     search_query: 'loteria estadual OR Amapá OR Acre OR "Distrito Federal" OR Pará OR Alagoas OR Piauí OR Roraima OR Goiás OR "Mato Grosso" apostas de quota fixa iGaming iLottery portaria decreto resolução credenciamento edital regulamentação Brasil'
     notes: "Automated Google News RSS sweep filtered by Gemini AI across remaining Brazilian states (AC, DF, PA, AL, AP, PI, RR, GO, MT) for emerging iGaming or lottery regulations."
+
+  - id: br_state_betting_laws_search
+    name: "All Brazilian States — Non-Lottery Betting Laws (Leis Estaduais / Bets)"
+    jurisdiction: "Other States"
+    agency: "State Legislatures / Diários Oficiais (DOE)"
+    schedule: "weekly"
+    type: "web_search"
+    url: "https://www.legisweb.com.br/"
+    search_query: '("Lei Estadual" OR "Diário Oficial do Estado" OR "Assembleia Legislativa") ("apostas de quota fixa" OR "apostas esportivas" OR "apostas online" OR "bets") (proíbe OR bloqueio OR multa OR regulamentação OR pagamento OR PIX)'
+    notes: "Dedicated sweep for state-level laws (e.g., payment/welfare-fund bans, operator technical blocks, advertising rules) passed outside state lottery agencies."
