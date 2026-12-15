@@ -315,6 +315,7 @@ Evaluate every item in this JSON array and return one verdict per item_key:
         source: SourceConfig,
         lookback_days: int = 14,
         seen_keys: Optional[set[str]] = None,
+        recent_updates: Optional[list[dict]] = None,
     ) -> tuple[list[WebSearchFinding], list[str]]:
         """Fetch free Google News RSS items, pre-dedup against seen_keys, and filter only unseen items via Gemini.
 
@@ -356,6 +357,16 @@ Evaluate every item in this JSON array and return one verdict per item_key:
 
         today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
+        recent_context = [
+            {
+                "title": u.get("title", ""),
+                "agency": u.get("agency", ""),
+                "doc_number": u.get("doc_number"),
+                "summary_en": u.get("summary_en", ""),
+            }
+            for u in (recent_updates or [])[:20]
+        ]
+
         prompt = f"""You are a senior Brazilian iGaming and iLottery regulatory compliance analyst.
 Today's date is {today_str}.
 
@@ -363,11 +374,16 @@ Below are recent articles/notices fetched from Google News RSS (last {lookback_d
 - Scope: {source.name}
 - Focus: {source.notes}
 
-STRICT ANTI-FALSE-POSITIVE RULES:
+STRICT ANTI-FALSE-POSITIVE & EVENT DEDUPLICATION RULES:
 - Include ONLY items reporting genuine official government/regulatory publications, new state decrees, portarias, resolutions, editais de credenciamento, SEFAZ-RN announcements, Banese/CTLOTESE updates, or other Brazilian state lottery/iGaming regulatory milestones.
 - Exclude casino promotions, affiliate blogs, sports match previews, betting odds, opinion pieces, or unrelated non-betting news.
+- WITHIN THIS BATCH: If multiple RSS articles from different news outlets cover the SAME underlying regulatory event (e.g., multiple outlets reporting on the same portaria, edital, or court/agency decision), return AT MOST ONE finding (pick the most authoritative/clear source) and skip the duplicates.
+- AGAINST ALREADY-REPORTED ALERTS: Check the `Already-Reported Recent Alerts` list below. If an RSS item is simply another news outlet or follow-up article covering the SAME regulation, portaria, or edital already listed there, DO NOT emit it unless it announces a genuinely NEW official act, new document number, new amendment, or new deadline.
 - Use the EXACT `url` from the input item — never invent URLs.
-- If NONE of the RSS items are genuine regulatory updates, return `{{"findings": []}}`.
+- If NONE of the RSS items are genuinely NEW regulatory updates, return `{{"findings": []}}`.
+
+Already-Reported Recent Alerts (do NOT duplicate these underlying events):
+{json.dumps(recent_context, ensure_ascii=False, indent=2)}
 
 RSS Items to evaluate:
 {json.dumps(unseen_items, ensure_ascii=False, indent=2)}

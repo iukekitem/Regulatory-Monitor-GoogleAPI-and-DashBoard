@@ -208,7 +208,10 @@ def _process_portal_source(
                 else:
                     seen_keys = set(store.state.get("web_search_seen", {}).get(src.id, []))
                     findings, evaluated_keys = ai_filter.run_rss_search(
-                        fallback_src, lookback_days=7, seen_keys=seen_keys
+                        fallback_src,
+                        lookback_days=7,
+                        seen_keys=seen_keys,
+                        recent_updates=store.updates[:20],
                     )
                     for key in evaluated_keys:
                         store.mark_web_search_url_seen(src.id, key)
@@ -451,7 +454,9 @@ def _process_web_search_source(
             return
 
         seen_keys = set(store.state.get("web_search_seen", {}).get(src.id, []))
-        findings, evaluated_keys = ai_filter.run_rss_search(src, seen_keys=seen_keys)
+        findings, evaluated_keys = ai_filter.run_rss_search(
+            src, seen_keys=seen_keys, recent_updates=store.updates[:20]
+        )
         for key in evaluated_keys:
             store.mark_web_search_url_seen(src.id, key)
         record.sources_ok += 1
