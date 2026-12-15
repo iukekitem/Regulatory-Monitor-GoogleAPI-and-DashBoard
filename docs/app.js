@@ -10,7 +10,7 @@
       kpiNoiseMeta: "Filtered by 3-layer AI gate",
       kpiLastRun: "Last Automated Run",
       kpiHoursSaved: "Est. Time Saved",
-      hoursSavedMeta: (runs) => `${runs} run(s) · 7 days/wk (~57 min/day)`,
+      hoursSavedMeta: (runs, dailyHrs) => `${runs} run(s) · ~${dailyHrs} hrs/day + 45m/PDF`,
       hoursUnit: "hrs",
       minsUnit: "min",
       tabUpdates: "Verified Updates",
@@ -88,7 +88,7 @@
       kpiNoiseMeta: "Filtrados pela IA em 3 camadas",
       kpiLastRun: "Última Execução",
       kpiHoursSaved: "Tempo Economizado Est.",
-      hoursSavedMeta: (runs) => `${runs} execução(ões) · 7 dias/sem (~57 min/dia)`,
+      hoursSavedMeta: (runs, dailyHrs) => `${runs} execução(ões) · ~${dailyHrs} h/dia + 45m/PDF`,
       hoursUnit: "h",
       minsUnit: "min",
       tabUpdates: "Atualizações Verificadas",
@@ -281,11 +281,17 @@
       ? t("scopeLabel")(lastRun.schedule, lastRun.baseline_mode)
       : t("runToInit");
 
-    // Estimate human time saved: ~3 min per source checked (~57 min/full 19-source run) + 10 min per verified update summarized
+    // Estimate human compliance engineer time saved:
+    // 5 min/source checked + 2 min/noisy candidate triaged + 45 min/verified update (PDF read, bilingual summary, deadlines & takeaways)
     const totalMinutesSaved = state.runs.reduce(
-      (acc, r) => acc + (r.sources_checked || 0) * 3 + (r.verified_updates || 0) * 10,
+      (acc, r) =>
+        acc +
+        (r.sources_checked || 0) * 5 +
+        (r.noise_filtered_out || 0) * 2 +
+        (r.verified_updates || 0) * 45,
       0
     );
+    const dailyHrs = ((state.sources.length * 5) / 60).toFixed(1);
     const hoursEl = document.getElementById("kpi-hours-saved");
     const hoursMetaEl = document.getElementById("kpi-hours-meta");
     if (hoursEl && hoursMetaEl) {
@@ -294,7 +300,7 @@
       } else {
         hoursEl.textContent = `${(totalMinutesSaved / 60).toFixed(1)} ${t("hoursUnit")}`;
       }
-      hoursMetaEl.textContent = t("hoursSavedMeta")(state.runs.length);
+      hoursMetaEl.textContent = t("hoursSavedMeta")(state.runs.length, dailyHrs);
     }
 
     document.getElementById("badge-updates").textContent = String(state.updates.length);
