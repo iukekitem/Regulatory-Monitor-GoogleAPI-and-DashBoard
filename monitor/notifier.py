@@ -124,8 +124,8 @@ def build_email_message(
         "Federal" if schedule == "daily" else "State" if schedule == "weekly" else "Brazil"
     )
     high_count = sum(1 for u in updates if u.impact_level == "high")
-    prefix = f"[HIGH IMPACT · {high_count}] " if high_count else ""
-    subject = f"{prefix}[Regulatory Radar] {len(updates)} New {scope_label} iGaming/iLottery Update(s) — {date_str}"
+    high_tag = f" [HIGH IMPACT · {high_count}]" if high_count else ""
+    subject = f"[Regulatory Radar]{high_tag} {len(updates)} New {scope_label} iGaming/iLottery Update(s) — {date_str}"
 
     # Group updates by impact level: high -> medium -> info
     grouped: dict[str, list[VerifiedUpdate]] = {lvl: [] for lvl in IMPACT_ORDER}

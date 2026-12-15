@@ -14,6 +14,10 @@ on:
         description: "Send a test email to verify SMTP credentials"
         type: boolean
         default: false
+      send_latest_email:
+        description: "Email the most recent verified update from updates.json"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,7 +49,9 @@ jobs:
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
         run: |
-          if [ "${{ inputs.test_email }}" = "true" ]; then
+          if [ "${{ inputs.send_latest_email }}" = "true" ]; then
+            python -m monitor --send-latest-email
+          elif [ "${{ inputs.test_email }}" = "true" ]; then
             python -m monitor --test-email
           elif [ "${{ inputs.baseline }}" = "true" ]; then
             python -m monitor --schedule all --baseline

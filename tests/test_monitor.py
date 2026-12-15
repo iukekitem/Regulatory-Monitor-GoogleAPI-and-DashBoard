@@ -283,7 +283,7 @@ def test_email_notifier_skips_when_empty_and_sends_html_digest(monkeypatch):
         recipients=["compliance@company.com"],
         dashboard_url="https://user.github.io/regulatory-radar/",
     )
-    assert "[HIGH IMPACT · 1] [Regulatory Radar] 1 New Federal" in email_msg["Subject"]
+    assert "[Regulatory Radar] [HIGH IMPACT · 1] 1 New Federal" in email_msg["Subject"]
     html_body = email_msg.get_body(preferencelist=("html",)).get_content()
     assert "Portaria SPA/MF nº 99/2026" in html_body
     assert "Effective January 15, 2027" in html_body

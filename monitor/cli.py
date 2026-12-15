@@ -557,7 +557,21 @@ def main(argv: Optional[list[str]] = None) -> int:
         action="store_true",
         help="Send a sample test email to verify SMTP credentials.",
     )
+    parser.add_argument(
+        "--send-latest-email",
+        action="store_true",
+        help="Send an email digest containing the most recent verified update from updates.json.",
+    )
     args = parser.parse_args(argv)
+    if args.send_latest_email:
+        store = StateStore(DEFAULT_DATA_DIR)
+        if not store.updates:
+            print("[LATEST EMAIL] No verified updates found in docs/data/updates.json.")
+            return 1
+        latest = VerifiedUpdate.model_validate(store.updates[0])
+        sent, msg = send_email_digest([latest], schedule="all")
+        print(f"[LATEST EMAIL] {msg}")
+        return 0 if sent else 1
     if args.test_email:
         sample = VerifiedUpdate(
             id="test-email-check",
