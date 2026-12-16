@@ -1,5 +1,21 @@
 [
   {
+    "run_id": "69f5ed1933",
+    "started_at": "2026-12-16T20:20:18+00:00",
+    "finished_at": "2026-12-16T20:26:02+00:00",
+    "schedule": "all",
+    "baseline_mode": false,
+    "sources_checked": 31,
+    "sources_ok": 27,
+    "sources_failed": 4,
+    "candidates_found": 10,
+    "noise_filtered_out": 10,
+    "verified_updates": 0,
+    "notes": [
+      "Health warning email sent to 2 recipient(s)."
+    ]
+  },
+  {
     "run_id": "ffe3e6a8a3",
     "started_at": "2026-12-16T05:04:40+00:00",
     "finished_at": "2026-12-16T05:12:23+00:00",
