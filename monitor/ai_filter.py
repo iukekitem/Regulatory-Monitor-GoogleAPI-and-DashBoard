@@ -165,6 +165,8 @@ class GeminiFilter:
 
     def _generate_with_retry(self, contents: str, config):
         """Call Gemini with smart model fallback and backoff (never wastes retries on exhausted daily quotas)."""
+        from google.genai import types
+
         client = self._get_client()
         models = self._candidate_models()
         if not models:
@@ -173,12 +175,13 @@ class GeminiFilter:
         last_exc: Optional[Exception] = None
         backoff_seconds = (2, 6)
         for model_name in models:
+            active_config = config
             for attempt in range(len(backoff_seconds) + 1):
                 try:
                     return client.models.generate_content(
                         model=model_name,
                         contents=contents,
-                        config=config,
+                        config=active_config,
                     )
                 except Exception as exc:
                     last_exc = exc
@@ -186,6 +189,14 @@ class GeminiFilter:
                     if "404" in msg or "NOT_FOUND" in msg or "per day" in msg.lower() or "free_tier_requests" in msg:
                         self._exhausted_models.add(model_name)
                         break
+                    # If a model rejects thinking_config or a complex Pydantic response_schema with 400,
+                    # retry once with plain JSON mode on the same model before falling back.
+                    if ("400" in msg or "INVALID_ARGUMENT" in msg) and active_config is config:
+                        active_config = types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            temperature=0.1,
+                        )
+                        continue
                     transient = any(
                         code in msg
                         for code in ("503", "504", "UNAVAILABLE", "DEADLINE_EXCEEDED", "429", "RESOURCE_EXHAUSTED")
@@ -298,7 +309,6 @@ Evaluate every item in this JSON array and return one verdict per item_key:
                     response_mime_type="application/json",
                     response_schema=CandidateVerdictBatch,
                     temperature=0.1,
-                    thinking_config=types.ThinkingConfig(thinking_budget=0),
                 ),
             )
 
@@ -400,7 +410,6 @@ RSS Items to evaluate:
                 response_mime_type="application/json",
                 response_schema=WebSearchFindingBatch,
                 temperature=0.1,
-                thinking_config=types.ThinkingConfig(thinking_budget=0),
             ),
         )
 
