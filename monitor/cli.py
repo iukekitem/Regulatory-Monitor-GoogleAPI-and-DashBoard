@@ -235,6 +235,10 @@ def _process_portal_source(
                             confidence=f.confidence,
                             summary_en=f.summary_en,
                             summary_pt=f.summary_pt,
+                            deadlines_en=f.deadlines_en,
+                            deadlines_pt=f.deadlines_pt,
+                            key_takeaways_en=f.key_takeaways_en,
+                            key_takeaways_pt=f.key_takeaways_pt,
                             reason=f.reason,
                             item_key=f"search:{dedup_key}",
                         )
@@ -480,6 +484,10 @@ def _process_web_search_source(
                 confidence=f.confidence,
                 summary_en=f.summary_en,
                 summary_pt=f.summary_pt,
+                deadlines_en=f.deadlines_en,
+                deadlines_pt=f.deadlines_pt,
+                key_takeaways_en=f.key_takeaways_en,
+                key_takeaways_pt=f.key_takeaways_pt,
                 reason=f.reason,
                 item_key=f"search:{dedup_key}",
             )

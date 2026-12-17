@@ -367,6 +367,7 @@ Evaluate every item in this JSON array and return one verdict per item_key:
             for u in (recent_updates or [])[:20]
         ]
 
+        categories_str = ", ".join(STANDARD_CATEGORIES)
         prompt = f"""You are a senior Brazilian iGaming and iLottery regulatory compliance analyst.
 Today's date is {today_str}.
 
@@ -379,6 +380,10 @@ STRICT ANTI-FALSE-POSITIVE & EVENT DEDUPLICATION RULES:
 - Exclude casino promotions, affiliate blogs, sports match previews, betting odds, opinion pieces, or unrelated non-betting news.
 - WITHIN THIS BATCH: If multiple RSS articles from different news outlets cover the SAME underlying regulatory event (e.g., multiple outlets reporting on the same portaria, edital, or court/agency decision), return AT MOST ONE finding (pick the most authoritative/clear source) and skip the duplicates.
 - AGAINST ALREADY-REPORTED ALERTS: Check the `Already-Reported Recent Alerts` list below. If an RSS item is simply another news outlet or follow-up article covering the SAME regulation, portaria, or edital already listed there, DO NOT emit it unless it announces a genuinely NEW official act, new document number, new amendment, or new deadline.
+- Standardized category — MUST be exactly one of: {categories_str}
+- Deadlines & Key Takeaways (REQUIRED for every returned finding):
+  - deadlines_en / deadlines_pt: Extract any concrete effective date, compliance deadline, or submission window mentioned (or null if none stated).
+  - key_takeaways_en / key_takeaways_pt: Provide 2-3 concise, concrete compliance bullet points summarizing obligations, licensing/technical scope, or operator impact in English and Portuguese.
 - Use the EXACT `url` from the input item — never invent URLs.
 - If NONE of the RSS items are genuinely NEW regulatory updates, return `{{"findings": []}}`.
 
