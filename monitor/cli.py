@@ -167,12 +167,14 @@ def _process_portal_source(
 ) -> None:
     print(f"[FETCH] {src.id} ({src.jurisdiction}) -> {src.url}")
     result = prefetched_result if prefetched_result is not None else fetch_page(src.url)
+    items = extract_items(result.html, src, final_url=result.final_url) if result.ok else []
 
-    if not result.ok:
-        print(f"  [ERROR] {result.error}")
-        fallback_note = result.error
+    if not result.ok or (not baseline and not items):
+        fetch_reason = result.error if not result.ok else "JS-only portal (0 static links extracted)"
+        print(f"  [ERROR] {fetch_reason}")
+        fallback_note = fetch_reason
 
-        # Automatic sanctioned fallback: if direct fetch is geo-blocked or times out,
+        # Automatic sanctioned fallback: if direct fetch is geo-blocked, times out, or is JS-only,
         # query free Google News RSS feeds and filter via Gemini AI.
         if not baseline and ai_filter.enabled:
             print(f"  [FALLBACK] Running Google News RSS + Gemini fallback for {src.agency} ({src.jurisdiction})...")
@@ -249,7 +251,7 @@ def _process_portal_source(
                             newly_verified.append(update)
                             print(f"    [VERIFIED FALLBACK] ({src.jurisdiction}) {f.title}")
 
-                    fallback_note = f"Direct fetch failed ({result.error}); covered via Google News RSS + Gemini fallback."
+                    fallback_note = f"Direct fetch skipped ({fetch_reason}); covered via Google News RSS + Gemini fallback."
                     print(f"  [FALLBACK OK] {added} new verified update(s) via Google News RSS.")
                 record.sources_ok += 1
                 store.update_source_health(
@@ -295,7 +297,6 @@ def _process_portal_source(
         )
         return
 
-    items = extract_items(result.html, src, final_url=result.final_url)
     was_initialized = store.is_source_initialized(src.id)
     new_candidates = store.diff_items(src.id, items)
 
