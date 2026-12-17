@@ -3,6 +3,7 @@
     en: {
       appTitle: "Brazil iGaming & iLottery Regulatory Radar",
       appSubtitle: "Automated Daily Federal & State Compliance Monitor (08:00 BRT)",
+      suggestSourcesBtn: "+ Suggest Sources",
       refreshBtn: "Refresh Data",
       kpiUpdates: "Verified Updates",
       kpiHealth: "Sources Healthy",
@@ -81,6 +82,7 @@
     pt: {
       appTitle: "Radar Regulatório de iGaming & iLottery — Brasil",
       appSubtitle: "Monitoramento Diário Automatizado Federal e Estadual (08:00 BRT)",
+      suggestSourcesBtn: "+ Sugerir Fontes",
       refreshBtn: "Atualizar Dados",
       kpiUpdates: "Atualizações Verificadas",
       kpiHealth: "Fontes Saudáveis",

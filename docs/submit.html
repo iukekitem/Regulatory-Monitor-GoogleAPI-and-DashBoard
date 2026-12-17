@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Regulatory Sources — Regulatory Radar</title>
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <div>
+          <h1 data-i18n="pageTitle">Submit Regulatory Sources</h1>
+          <p class="subtitle" data-i18n="pageSubtitle">Suggest jurisdictions and official regulator URLs for automated monitoring</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="lang-en" class="lang-btn active" type="button">EN</button>
+          <button id="lang-pt" class="lang-btn" type="button">PT</button>
+        </div>
+        <a href="index.html" class="btn-secondary btn-link" data-i18n="backToDashboard">← Back to Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container intake-main">
+    <!-- Bulk CSV Banner -->
+    <section class="info-banner intake-banner" role="note">
+      <div class="info-banner-icon" aria-hidden="true">↗</div>
+      <div class="info-banner-body intake-banner-flex">
+        <div>
+          <strong data-i18n="bulkTitle">Have many jurisdictions to add?</strong>
+          <p data-i18n="bulkDesc">Use this form for a single jurisdiction (with one or multiple URLs), or download our ready-to-fill CSV template for Excel / Google Sheets bulk onboarding.</p>
+        </div>
+        <button id="download-template-btn" class="btn-secondary" type="button" data-i18n="downloadTemplate">
+          Download CSV Template
+        </button>
+      </div>
+    </section>
+
+    <!-- Connection Status Notice -->
+    <div id="webhook-notice" class="intake-notice" hidden></div>
+
+    <form id="intake-form" class="intake-form" novalidate>
+      <!-- Section 1: Jurisdiction & Ownership -->
+      <section class="form-card">
+        <div class="form-card-header">
+          <span class="step-badge">1</span>
+          <div>
+            <h2 data-i18n="sec1Title">Jurisdiction &amp; Ownership</h2>
+            <p class="form-hint" data-i18n="sec1Hint">Applies to all sources you add below.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="region" data-i18n="lblRegion">Region *</label>
+            <select id="region" name="region" required>
+              <option value="Latin America">Latin America</option>
+              <option value="Europe">Europe</option>
+              <option value="United States">United States</option>
+              <option value="North America (Other)">North America (Other)</option>
+              <option value="APAC / Other">APAC / Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="country" data-i18n="lblCountry">Country *</label>
+            <input id="country" name="country" list="country-list" required placeholder="e.g. Brazil, Spain, United States, Colombia" />
+            <datalist id="country-list"></datalist>
+          </div>
+
+          <div class="field">
+            <label for="jurisdiction" data-i18n="lblJurisdiction">State / Province / Sub-Jurisdiction *</label>
+            <input id="jurisdiction" name="jurisdiction" required value="Federal / National" placeholder="e.g. Federal / National, New Jersey, Buenos Aires" />
+          </div>
+
+          <div class="field">
+            <label for="language" data-i18n="lblLanguage">Primary Document Language *</label>
+            <select id="language" name="language" required>
+              <option value="English">English</option>
+              <option value="Portuguese">Portuguese</option>
+              <option value="Spanish">Spanish</option>
+              <option value="French">French</option>
+              <option value="German">German</option>
+              <option value="Italian">Italian</option>
+              <option value="Dutch">Dutch</option>
+              <option value="Nordic / Other EU">Nordic / Other EU</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="owner_name" data-i18n="lblOwnerName">Your Name *</label>
+            <input id="owner_name" name="owner_name" required placeholder="e.g. Maria Silva" />
+          </div>
+
+          <div class="field">
+            <label for="owner_email" data-i18n="lblOwnerEmail">Owner / Alert Email *</label>
+            <input id="owner_email" name="owner_email" type="email" required placeholder="name@company.com" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Repeatable Sources -->
+      <section class="form-card">
+        <div class="form-card-header form-card-header-split">
+          <div class="form-card-header-left">
+            <span class="step-badge">2</span>
+            <div>
+              <h2 data-i18n="sec2Title">Official Sources to Monitor</h2>
+              <p class="form-hint" data-i18n="sec2Hint">Add one or more legislation pages, gazettes, or technical standards links for this jurisdiction.</p>
+            </div>
+          </div>
+          <button id="add-source-btn" class="btn-secondary" type="button" data-i18n="addSourceBtn">
+            + Add Another Source
+          </button>
+        </div>
+
+        <div id="sources-container" class="sources-stack"></div>
+      </section>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button id="submit-btn" class="btn-primary" type="submit" data-i18n="submitBtn">
+          Submit Sources
+        </button>
+        <button id="preview-yaml-btn" class="btn-secondary" type="button" data-i18n="previewYamlBtn">
+          Preview YAML / CSV
+        </button>
+      </div>
+    </form>
+
+    <!-- Submission Result / Export Panel -->
+    <section id="result-panel" class="form-card result-card" hidden>
+      <div id="result-banner" class="result-banner"></div>
+      <div class="result-actions">
+        <button id="copy-yaml-btn" class="btn-secondary" type="button" data-i18n="copyYamlBtn">Copy YAML</button>
+        <button id="download-csv-btn" class="btn-secondary" type="button" data-i18n="downloadCsvBtn">Download as CSV</button>
+        <button id="reset-form-btn" class="btn-secondary" type="button" data-i18n="submitAnotherBtn">Submit Another Jurisdiction</button>
+      </div>
+      <details class="yaml-details">
+        <summary data-i18n="viewYamlSummary">View generated sources.yaml snippet</summary>
+        <pre id="yaml-output" class="code-block"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span data-i18n="footerText">Automated Regulatory Monitoring · Powered by GitHub Actions + Gemini AI Filter</span>
+    <span class="footer-credit" data-i18n="footerCredit">Developed by Joao Victor</span>
+  </footer>
+
+  <script src="submit-config.js?v=1"></script>
+  <script src="submit.js?v=2"></script>
+</body>
+</html>
