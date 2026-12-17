@@ -1,5 +1,65 @@
 [
   {
+    "id": "br_other_states_search-e6dba39f",
+    "detected_at": "2026-12-17T17:17:24+00:00",
+    "source_id": "br_other_states_search",
+    "source_name": "Other Brazilian States — Lottery & Betting Laws (Unlisted States)",
+    "jurisdiction": "Amapá",
+    "agency": "Governo do Estado do Amapá",
+    "schedule": "weekly",
+    "category": "Edital / Accreditation",
+    "doc_number": null,
+    "title": "Amapá suspende licitação da loteria estadual para adequar edital à MP das bets",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVnhVQWJHWGJfQU9qT2k3eWJmamEzZWpIQ1ZsbDNLaFFYOXVvamo5OVkyNWZyNk8ybmIteUkwOWEyYVpLWE5qUHJ4ZHA5d1NsOVhiQXdvZTc4MEl3aHVteWZtTm1JMkoyamc4eXZmcG1VRVo2NEhrX2xfa3ptWXByV2pnM2thbl80U3cwWGtyVmI1VlRjMS1fOFZPME9DNnB3OGt0UQ?oc=5",
+    "impact_level": "medium",
+    "confidence": 0.9,
+    "summary_en": "The State of Amapá has officially suspended its state lottery bidding process (licitação) in order to review and adapt its tender documents (edital) to federal provisional measures and regulations surrounding fixed-odds betting.",
+    "summary_pt": "O Estado do Amapá suspendeu oficialmente a licitação de sua loteria estadual para revisar e adequar o edital às normas e medidas provisórias federais referentes às apostas de quota fixa.",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "State lottery tender (licitação) temporarily suspended.",
+      "Adjustment required to align local rules with federal betting legislation."
+    ],
+    "key_takeaways_pt": [
+      "Licitação da loteria estadual temporariamente suspensa.",
+      "Necessidade de adequação das regras locais à legislação federal de apostas."
+    ],
+    "pdf_parsed": false,
+    "reason": "Reports a genuine official administrative act suspending a state lottery bidding process to align with federal rules.",
+    "item_key": "search:e6dba39f1f2c2d8a"
+  },
+  {
+    "id": "mg_loteria_mineira-5a1ab40b",
+    "detected_at": "2026-12-17T17:15:54+00:00",
+    "source_id": "mg_loteria_mineira",
+    "source_name": "Loteria Mineira (LEMG)",
+    "jurisdiction": "Minas Gerais",
+    "agency": "LEMG",
+    "schedule": "weekly",
+    "category": "Internal / Admin Notice",
+    "doc_number": null,
+    "title": "Luciano França e Vanderlei Daniel da Silva assumem o comando da Loteria Mineira",
+    "url": "https://www.loteriamineira.mg.gov.br/noticias/nova-composicao-diretoria-loteria-mineira",
+    "impact_level": "info",
+    "confidence": 0.9,
+    "summary_en": "Loteria Mineira (LEMG) announced the appointment of new leadership, with Luciano França and Vanderlei Daniel da Silva taking over as General Director and Vice-General Director, respectively.",
+    "summary_pt": "A Loteria Mineira (LEMG) anunciou a nova composição de sua diretoria, com Luciano França e Vanderlei Daniel da Silva assumindo os cargos de Diretor-Geral e Vice-Diretor-Geral, respectivamente.",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "New General Director and Vice-General Director appointed at Loteria Mineira.",
+      "The new leadership brings background in legal, internal control, and correctional fields."
+    ],
+    "key_takeaways_pt": [
+      "Nomeação de novo Diretor-Geral e Vice-Diretor-Geral na Loteria Mineira.",
+      "A nova gestão possui experiência nas áreas jurídica, de controle interno e correição."
+    ],
+    "pdf_parsed": false,
+    "reason": "This is an official administrative update regarding leadership changes at the state lottery agency (LEMG), which falls under relevant institutional governance tracking.",
+    "item_key": "link:https://www.loteriamineira.mg.gov.br/noticias/nova-composicao-diretoria-loteria-mineira"
+  },
+  {
     "id": "rs_lotergs_search-lei16578",
     "detected_at": "2026-12-15T21:50:00+00:00",
     "source_id": "rs_lotergs_search",
