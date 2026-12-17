@@ -290,9 +290,9 @@
     },
     "br_other_states_search": {
       "source_id": "br_other_states_search",
-      "name": "Other Brazilian States — New iGaming / Lottery Regulations",
+      "name": "Other Brazilian States — Lottery & Betting Laws (Unlisted States)",
       "jurisdiction": "Other States",
-      "agency": "State Governments / Emerging State Lotteries",
+      "agency": "State Governments / Legislatures (AC, AL, AP, DF, GO, MT, PA, PI, RR)",
       "schedule": "weekly",
       "type": "web_search",
       "url": "https://www.gov.br/",
@@ -479,22 +479,6 @@
       "ssl_fallback_used": false,
       "items_tracked": 176,
       "error_message": null
-    },
-    "br_state_betting_laws_search": {
-      "source_id": "br_state_betting_laws_search",
-      "name": "All Brazilian States — Non-Lottery Betting Laws (Leis Estaduais / Bets)",
-      "jurisdiction": "Other States",
-      "agency": "State Legislatures / Diários Oficiais (DOE)",
-      "schedule": "weekly",
-      "type": "web_search",
-      "url": "https://www.legisweb.com.br/",
-      "status": "error",
-      "last_checked": "2026-12-16T20:24:58+00:00",
-      "last_success": "2026-12-16T05:12:20+00:00",
-      "http_status": null,
-      "ssl_fallback_used": false,
-      "items_tracked": 12,
-      "error_message": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Request contains an invalid argument.', 'status': 'INVALID_ARGUMENT'}}"
     }
   },
   "seen_items": {
@@ -2273,20 +2257,6 @@
       "8f6fe6b41e79c478",
       "11d16f9bc2e26cf5",
       "feb15099af094563"
-    ],
-    "br_state_betting_laws_search": [
-      "74cb9739bf909fb4",
-      "ccc95f543c169cc2",
-      "8efe135141e7bb45",
-      "c61f62fc989ea9a6",
-      "c0410c064be9f6e9",
-      "c18dc224ad975bd6",
-      "89e24858bde5fa22",
-      "03c43488cc325a28",
-      "78a3b76f4283c133",
-      "e026643795cd1373",
-      "08620a9beca91651",
-      "c4405273a30ae6b8"
     ]
   }
 }
