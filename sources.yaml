@@ -61,6 +61,16 @@ sources:
       - "body"
     notes: "SIGAP data model, schemas, and field specification updates."
 
+  - id: dou_spa_mf_search
+    name: "DOU — Diário Oficial da União (SPA/MF & Federal Acts)"
+    jurisdiction: "Federal"
+    agency: "Diário Oficial da União (DOU / SPA/MF)"
+    schedule: "daily"
+    type: "web_search"
+    url: "https://www.in.gov.br/consulta/-/buscar/dou?q=%22Secretaria+de+Pr%C3%AAmios+e+Apostas%22&s=todos&exactDate=semana&sortType=0"
+    search_query: '"Portaria SPA/MF" OR "Instrução Normativa SPA/MF" OR ("Secretaria de Prêmios e Apostas" ("Diário Oficial" OR DOU OR portaria OR "Medida Provisória"))'
+    notes: "Daily sweep catching SPA/MF Portarias, Instruções Normativas, and Federal MPs the same day they publish in the DOU—even before gov.br/fazenda/legislacao is updated."
+
   # ============================================================================
   # WEEKLY STATE SCREEN (Tuesdays 9:00 AM BRT)
   # ============================================================================

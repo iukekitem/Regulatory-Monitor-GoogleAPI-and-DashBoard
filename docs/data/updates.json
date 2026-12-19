@@ -1,5 +1,37 @@
 [
   {
+    "id": "dou_spa_mf_search-portaria3715",
+    "detected_at": "2026-12-19T16:38:00+00:00",
+    "source_id": "dou_spa_mf_search",
+    "source_name": "DOU — Diário Oficial da União (SPA/MF & Federal Acts)",
+    "jurisdiction": "Federal",
+    "agency": "Ministry of Finance (SPA/MF · DOU)",
+    "schedule": "daily",
+    "category": "Portaria",
+    "doc_number": "Portaria SPA/MF nº 3.715/2026",
+    "title": "Portaria SPA/MF nº 3.715, de 15 de dezembro de 2026 — Prorrogação de prazos de encerramento, obrigações regulatórias e envio ao SIGAP (altera Portaria nº 3.005/2026)",
+    "url": "https://www.in.gov.br/consulta/-/buscar/dou?q=%22Portaria+SPA%2FMF+n%C2%BA+3.715%22&s=todos&exactDate=mes&sortType=0",
+    "impact_level": "high",
+    "confidence": 1.0,
+    "summary_en": "Amends Portaria SPA/MF nº 3.005/2026 (published in the DOU on Dec 17, 2026), extending the deadline from Dec 15, 2026 to February 15, 2027 for operators whose federal authorizations are being extinguished under MP nº 1.394/2026 to complete all regulatory, financial, accounting, and SIGAP data transmission obligations.",
+    "summary_pt": "Altera a Portaria SPA/MF nº 3.005/2026 (publicada no DOU em 17/12/2026), prorrogando de 15/12/2026 para 15 de fevereiro de 2027 o prazo para operadores com autorizações federais em extinção sob a MP nº 1.394/2026 cumprirem todas as obrigações regulatórias, pecuniárias, contábeis e transmissões ao SIGAP.",
+    "deadlines_en": "Extended to February 15, 2027 (previously December 15, 2026) for Art. 4º (Portaria 3.005 / SIGAP) and Art. 5º (MP 1.394/2026 Art. 10, caput, inciso I). Effective immediately upon publication.",
+    "deadlines_pt": "Prorrogado para 15 de fevereiro de 2027 (antes 15/12/2026) para o Art. 4º (Portaria 3.005 / SIGAP) e Art. 5º (MP 1.394/2026 Art. 10, caput, inciso I). Vigência imediata na publicação.",
+    "key_takeaways_en": [
+      "Amends Portaria SPA/MF nº 3.005/2026 governing wind-down workflows for operators exiting under MP nº 1.394/2026.",
+      "Art. 4º extends the deadline to Feb 15, 2027 for all regulatory, financial, registration, accounting, and SIGAP data transmissions (pre-extinction and transition periods).",
+      "Art. 5º extends compliance under MP 1.394/2026 Art. 10, caput, inciso I to Feb 15, 2027; signed by SPA/MF Secretary Daniele Correa Cardoso."
+    ],
+    "key_takeaways_pt": [
+      "Altera a Portaria SPA/MF nº 3.005/2026 sobre procedimentos de encerramento de operadores sob a MP nº 1.394/2026.",
+      "Art. 4º prorroga para 15/02/2027 o cumprimento das obrigações regulatórias, pecuniárias, cadastrais, contábeis e envios ao SIGAP (períodos pré-extinção e transição).",
+      "Art. 5º estende o prazo do art. 10, caput, inciso I da MP 1.394/2026 para 15/02/2027; assinada pela Secretária Daniele Correa Cardoso."
+    ],
+    "pdf_parsed": false,
+    "reason": "Binding federal SPA/MF ordinance published in the DOU extending mandatory SIGAP and MP 1.394/2026 compliance deadlines.",
+    "item_key": "dou:portaria-spa-mf-3715-2026"
+  },
+  {
     "id": "br_other_states_search-e6dba39f",
     "detected_at": "2026-12-17T17:17:24+00:00",
     "source_id": "br_other_states_search",

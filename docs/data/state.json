@@ -479,6 +479,22 @@
       "ssl_fallback_used": false,
       "items_tracked": 177,
       "error_message": null
+    },
+    "dou_spa_mf_search": {
+      "source_id": "dou_spa_mf_search",
+      "name": "DOU — Diário Oficial da União (SPA/MF & Federal Acts)",
+      "jurisdiction": "Federal",
+      "agency": "Diário Oficial da União (DOU / SPA/MF)",
+      "schedule": "daily",
+      "type": "web_search",
+      "url": "https://www.in.gov.br/consulta/-/buscar/dou?q=%22Secretaria+de+Pr%C3%AAmios+e+Apostas%22&s=todos&exactDate=semana&sortType=0",
+      "status": "never_run",
+      "last_checked": null,
+      "last_success": null,
+      "http_status": null,
+      "ssl_fallback_used": false,
+      "items_tracked": 0,
+      "error_message": null
     }
   },
   "seen_items": {
