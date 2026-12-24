@@ -1,5 +1,35 @@
 [
   {
+    "id": "mg_loteria_mineira-a970dd45",
+    "detected_at": "2026-12-24T17:49:56+00:00",
+    "source_id": "mg_loteria_mineira",
+    "source_name": "Loteria Mineira (LEMG)",
+    "jurisdiction": "Minas Gerais",
+    "agency": "LEMG",
+    "schedule": "weekly",
+    "category": "Official Notice",
+    "doc_number": null,
+    "title": "Loteria Mineira apresenta Plano de Governança voltado à modernização e ao fortalecimento institucional",
+    "url": "https://www.loteriamineira.mg.gov.br/plano-de-governanca",
+    "impact_level": "info",
+    "confidence": 0.85,
+    "summary_en": "LEMG published its Governance Plan aimed at institutional modernization, regulatory supervision, transparency, integrity, and lottery operational management in Minas Gerais.",
+    "summary_pt": "A LEMG apresentou seu Plano de Governança voltado à modernização institucional, aprimoramento da fiscalização, controle, transparência, integridade e gestão das atividades lotéricas em Minas Gerais.",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "Focuses on strengthening oversight, transparency, and operational control of lottery activities in Minas Gerais.",
+      "Introduces institutional governance guidelines, internal integrity measures, and operational supervision frameworks."
+    ],
+    "key_takeaways_pt": [
+      "Foco no fortalecimento da fiscalização, transparência e controle operacional das atividades lotéricas em Minas Gerais.",
+      "Apresenta diretrizes de governança institucional, medidas de integridade e aprimoramento da supervisão das operações."
+    ],
+    "pdf_parsed": false,
+    "reason": "Official announcement and institutional governance plan published by Loteria Mineira (LEMG) regarding oversight, AML, and operational management of state lotteries.",
+    "item_key": "link:https://www.loteriamineira.mg.gov.br/plano-de-governanca"
+  },
+  {
     "id": "dou_spa_mf_search-portaria3715",
     "detected_at": "2026-12-19T16:38:00+00:00",
     "source_id": "dou_spa_mf_search",
