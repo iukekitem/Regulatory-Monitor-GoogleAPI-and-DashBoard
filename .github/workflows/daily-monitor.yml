@@ -25,7 +25,7 @@ permissions:
 jobs:
   monitor-all:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -50,13 +50,13 @@ jobs:
           DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
         run: |
           if [ "${{ inputs.send_latest_email }}" = "true" ]; then
-            python -m monitor --send-latest-email
+            python -u -m monitor --send-latest-email
           elif [ "${{ inputs.test_email }}" = "true" ]; then
-            python -m monitor --test-email
+            python -u -m monitor --test-email
           elif [ "${{ inputs.baseline }}" = "true" ]; then
-            python -m monitor --schedule all --baseline
+            python -u -m monitor --schedule all --baseline
           else
-            python -m monitor --schedule all
+            python -u -m monitor --schedule all
           fi
 
       - name: Commit updated state and dashboard data

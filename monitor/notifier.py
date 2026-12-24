@@ -106,7 +106,7 @@ def _render_update_card_html(u: VerifiedUpdate) -> str:
       </p>
       {callout_html}
       <a href="{html.escape(u.url)}" style="color:#059669;font-size:13px;font-weight:600;text-decoration:none;">
-        Open Official Source →
+        Open Source →
       </a>
     </div>
     """
