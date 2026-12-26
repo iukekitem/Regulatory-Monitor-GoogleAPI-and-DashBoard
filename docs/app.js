@@ -32,9 +32,9 @@
       statusWarning: "Warning / Fallback",
       statusError: "Error",
       statusPending: "Pending",
-      fallbackTitle: "Automatic Google News RSS Fallback for Geo-Restricted Portals",
+      fallbackTitle: "Live Coverage Across SPA/MF, SIGAP, DOU & 16+ State Regulators",
       fallbackDesc:
-        "Some Brazilian state .gov.br portals restrict automated requests from cloud servers outside Brazil (returning HTTP 403 or timeout). Whenever direct access is unavailable, this monitor automatically checks free Google News RSS feeds filtered by Gemini AI for that agency to capture new portarias, editais, and resolutions—ensuring continuous coverage.",
+        "Monitors federal fixed-odds betting & technical specs directly across SPA/MF (gov.br), SIGAP (SERPRO), and the Diário Oficial da União (DOU), alongside state lottery & regulatory agencies including Lottopar, AGEPAR, LOTERJ, ARSESP, LEMG, LOTEP, ARSP, LOTEMA, AGRESE, LOTESUL, CearáPar, SCPar, AGERO, and SEFAZ portals. Whenever a geo-restricted or JS-only portal is unreachable, the monitor automatically checks Google News RSS feeds filtered by Gemini AI—ensuring continuous coverage.",
       colStatus: "Status",
       colSource: "Source",
       colJurisdiction: "Jurisdiction",
@@ -111,9 +111,9 @@
       statusWarning: "Aviso / Fallback",
       statusError: "Erro",
       statusPending: "Pendente",
-      fallbackTitle: "Fallback Automático via Google News RSS para Portais Bloqueados",
+      fallbackTitle: "Cobertura em Vivo em SPA/MF, SIGAP, DOU e 16+ Órgãos Estaduais",
       fallbackDesc:
-        "Alguns portais estaduais .gov.br restringem acessos automatizados de servidores fora do Brasil (retornando HTTP 403 ou timeout). Sempre que o acesso direto fica indisponível, o monitor consulta automaticamente feeds gratuitos do Google News RSS filtrados por Gemini AI para aquele órgão, capturando novas portarias, editais e resoluções sem perda de cobertura.",
+        "Monitora regras federais de apostas de quota fixa e especificações técnicas diretamente na SPA/MF (gov.br), SIGAP (SERPRO) e Diário Oficial da União (DOU), além de loterias e agências estaduais como Lottopar, AGEPAR, LOTERJ, ARSESP, LEMG, LOTEP, ARSP, LOTEMA, AGRESE, LOTESUL, CearáPar, SCPar, AGERO e portais SEFAZ. Sempre que um portal estadual estiver bloqueado ou indisponível, o monitor consulta automaticamente feeds do Google News RSS filtrados por Gemini AI, garantindo cobertura contínua.",
       colStatus: "Status",
       colSource: "Fonte",
       colJurisdiction: "Jurisdição",
