@@ -2,7 +2,7 @@
   const I18N = {
     en: {
       appTitle: "Brazil iGaming & iLottery Regulatory Radar",
-      appSubtitle: "Automated Daily Federal & State Compliance Monitor (08:00 BRT)",
+      appSubtitle: "Automated Daily SPA/MF, SIGAP, DOU & State Lotteries Monitor (08:17 BRT)",
       suggestSourcesBtn: "+ Suggest Sources",
       refreshBtn: "Refresh Data",
       kpiUpdates: "Verified Updates",
@@ -81,7 +81,7 @@
     },
     pt: {
       appTitle: "Radar Regulatório de iGaming & iLottery — Brasil",
-      appSubtitle: "Monitoramento Diário Automatizado Federal e Estadual (08:00 BRT)",
+      appSubtitle: "Monitoramento Diário Automatizado de SPA/MF, SIGAP, DOU e Loterias Estaduais (08:17 BRT)",
       suggestSourcesBtn: "+ Sugerir Fontes",
       refreshBtn: "Atualizar Dados",
       kpiUpdates: "Atualizações Verificadas",
