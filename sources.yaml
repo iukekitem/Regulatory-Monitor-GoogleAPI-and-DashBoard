@@ -101,6 +101,16 @@ sources:
       - "article"
     notes: "Minas Gerais institutional portal page for LEMG."
 
+  - id: mg_jornal_oficial
+    name: "Jornal Minas Gerais — Diário do Executivo (LEMG)"
+    jurisdiction: "Minas Gerais"
+    agency: "LEMG / Imprensa Oficial MG"
+    schedule: "daily"
+    type: "jornal_mg"
+    url: "https://www.jornalminasgerais.mg.gov.br/"
+    search_query: "Loteria do Estado de Minas Gerais"
+    notes: "Official Minas Gerais State Gazette (Diário do Executivo) — publishes binding Portarias LEMG first."
+
   - id: pr_lottopar_atos
     name: "Lottopar — Atos Normativos"
     jurisdiction: "Paraná"

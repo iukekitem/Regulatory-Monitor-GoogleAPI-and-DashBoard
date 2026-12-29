@@ -230,3 +230,80 @@ def fetch_pdf_text(
         return extracted[:max_chars] if extracted else None
     except Exception:
         return None
+
+
+def fetch_jornal_mg_publications(
+    search_text: str = "Loteria do Estado de Minas Gerais",
+    lookback_days: int = 7,
+    timeout: float = 15.0,
+) -> list[dict[str, str]]:
+    """Query the public Jornal Minas Gerais (Diário do Executivo) search API for LEMG publications."""
+    from datetime import datetime, timedelta, timezone
+    from urllib.parse import quote
+    import json
+
+    end_dt = datetime.now(timezone.utc)
+    start_dt = end_dt - timedelta(days=lookback_days)
+    start_str = start_dt.strftime("%Y-%m-%d")
+    end_str = end_dt.strftime("%Y-%m-%d")
+
+    with httpx.Client(headers=DEFAULT_HEADERS, follow_redirects=True, timeout=timeout, verify=False) as client:
+        auth_resp = client.post(
+            "https://www.jornalminasgerais.mg.gov.br/api/v1/Autenticacao/Autenticar",
+            json={},
+        )
+        auth_resp.raise_for_status()
+        token = auth_resp.json().get("dados")
+        if not token or not isinstance(token, str):
+            return []
+
+        q = quote(search_text)
+        api_url = (
+            "https://www.jornalminasgerais.mg.gov.br/api/v1/Pesquisa/PesquisarJornaisPaginados"
+            f"?DataPublicacaoInicial={start_str}&DataPublicacaoFinal={end_str}"
+            f"&TextoPesquisa={q}&DiarioExecutivo=true&DiarioMunicipios=false"
+            f"&DiarioTerceiros=false&EdicaoExtra=false&DiarioJudiciario=false"
+            f"&DiarioLegislativo=false&PaginaAtual=1&TamanhoPagina=20"
+        )
+        resp = client.get(api_url, headers={"Authorization": f"Bearer {token}"})
+        resp.raise_for_status()
+        rows = resp.json().get("dados") or []
+
+    results: list[dict[str, str]] = []
+    for row in rows:
+        raw_txt = row.get("textoResultado") or ""
+        clean_txt = re.sub(r"<[^>]+>", " ", raw_txt)
+        clean_txt = re.sub(r"\s+", " ", clean_txt).strip()
+        if not clean_txt:
+            continue
+
+        pub_id = str(row.get("publicacaoId") or "")
+        edicao_id = str(row.get("edicaoId") or "")
+        pub_date = str(row.get("dataPublicacao") or "")[:10] or end_str
+        search_payload = json.dumps(
+            {
+                "PaginaAtual": 1,
+                "TamanhoPagina": 20,
+                "textoPesquisa": search_text,
+                "dataPublicacaoInicial": pub_date,
+                "dataPublicacaoFinal": pub_date,
+                "diarioExecutivo": True,
+                "diarioMunicipios": False,
+                "diarioTerceiros": False,
+                "edicaoExtra": False,
+                "diarioJudiciario": False,
+                "diarioLegislativo": False,
+            },
+            separators=(",", ":"),
+        )
+        view_url = f"https://www.jornalminasgerais.mg.gov.br/pesquisa?dadosPesquisa={quote(search_payload)}"
+        results.append(
+            {
+                "pub_id": pub_id,
+                "edicao_id": edicao_id,
+                "pub_date": pub_date,
+                "snippet": clean_txt[:500],
+                "url": view_url,
+            }
+        )
+    return results

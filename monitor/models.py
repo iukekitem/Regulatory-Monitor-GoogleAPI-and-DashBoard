@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 
 ScheduleType = Literal["daily", "weekly"]
-SourceType = Literal["portal", "docs", "web_search"]
+SourceType = Literal["portal", "docs", "web_search", "jornal_mg"]
 ImpactLevel = Literal["high", "medium", "info"]
 HealthStatus = Literal["ok", "warning", "error", "never_run"]
 

@@ -13,9 +13,9 @@ from typing import Optional
 import yaml
 
 from monitor.ai_filter import GeminiFilter, MIN_CONFIDENCE_THRESHOLD
-from monitor.extractor import extract_items, sha256_short
-from monitor.fetcher import FetchResult, fetch_google_news_rss, fetch_page
-from monitor.models import RunRecord, SourceConfig, SourceHealth, VerifiedUpdate
+from monitor.extractor import extract_doc_id, extract_items, sha256_short
+from monitor.fetcher import FetchResult, fetch_google_news_rss, fetch_jornal_mg_publications, fetch_page
+from monitor.models import ExtractedItem, RunRecord, SourceConfig, SourceHealth, VerifiedUpdate
 from monitor.notifier import send_email_digest, send_health_warning_email
 from monitor.state import StateStore
 
@@ -73,7 +73,7 @@ def run_monitor(
     newly_verified: list[VerifiedUpdate] = []
 
     # Pre-fetch portal HTTP pages in parallel (~6x faster end-to-end runtime)
-    portal_sources = [s for s in selected if s.type != "web_search"]
+    portal_sources = [s for s in selected if s.type not in ("web_search", "jornal_mg")]
     prefetched: dict[str, FetchResult] = {}
     if portal_sources:
         with ThreadPoolExecutor(max_workers=min(8, len(portal_sources))) as pool:
@@ -89,6 +89,10 @@ def run_monitor(
 
         if src.type == "web_search":
             _process_web_search_source(
+                src, store, ai_filter, record, baseline, now, prev_last_success, newly_verified
+            )
+        elif src.type == "jornal_mg":
+            _process_jornal_mg_source(
                 src, store, ai_filter, record, baseline, now, prev_last_success, newly_verified
             )
         else:
@@ -386,6 +390,141 @@ def _process_portal_source(
             ssl_fallback_used=result.ssl_fallback_used,
             items_tracked=len(store.state.get("seen_items", {}).get(src.id, {})),
             error_message=warning_msg,
+        )
+    )
+
+
+def _process_jornal_mg_source(
+    src: SourceConfig,
+    store: StateStore,
+    ai_filter: GeminiFilter,
+    record: RunRecord,
+    baseline: bool,
+    now: str,
+    prev_last_success: Optional[str],
+    newly_verified: list[VerifiedUpdate],
+) -> None:
+    print(f"[GAZETTE] {src.id} ({src.jurisdiction}) -> {src.url}")
+    try:
+        pubs = fetch_jornal_mg_publications(
+            search_text=src.search_query or "Loteria do Estado de Minas Gerais",
+            lookback_days=7,
+        )
+    except Exception as exc:
+        print(f"  [ERROR] Jornal MG API failed: {exc}")
+        record.sources_failed += 1
+        store.update_source_health(
+            SourceHealth(
+                source_id=src.id,
+                name=src.name,
+                jurisdiction=src.jurisdiction,
+                agency=src.agency,
+                schedule=src.schedule,
+                type=src.type,
+                url=src.url,
+                status="error",
+                last_checked=now,
+                last_success=prev_last_success,
+                items_tracked=len(store.state.get("seen_items", {}).get(src.id, {})),
+                error_message=str(exc),
+            )
+        )
+        return
+
+    items: list[ExtractedItem] = []
+    for pub in pubs:
+        snippet = pub["snippet"]
+        doc_id = extract_doc_id(snippet)
+        key_basis = f"{pub['edicao_id']}:{pub['pub_id']}:{pub['pub_date']}" if pub["pub_id"] else sha256_short(snippet)
+        item_key = f"jornal_mg:{key_basis}"
+        title = doc_id or f"Diário do Executivo MG ({pub['pub_date']}) — {snippet[:90]}"
+        items.append(
+            ExtractedItem(
+                item_key=item_key,
+                title=title[:240],
+                url=pub["url"],
+                kind="link",
+                doc_id=doc_id,
+                date_hint=pub["pub_date"],
+                snippet=snippet,
+                content_hash=sha256_short(snippet),
+            )
+        )
+
+    was_initialized = store.is_source_initialized(src.id)
+    new_candidates = store.diff_items(src.id, items)
+    record.sources_ok += 1
+
+    if baseline or not was_initialized:
+        store.mark_items_seen(src.id, items)
+        print(f"  [OK] baseline: indexed {len(items)} gazette item(s).")
+    elif not new_candidates:
+        print(f"  [OK] No new gazette items ({len(items)} recent checked).")
+    else:
+        print(f"  [DIFF] {len(new_candidates)} new gazette publication(s) found.")
+        record.candidates_found += len(new_candidates)
+        if ai_filter.enabled:
+            try:
+                verdicts = ai_filter.verify_candidates(src, new_candidates)
+                verdict_by_key = {v.item_key: v for v in verdicts}
+                accepted = 0
+                rejected = 0
+                for cand in new_candidates:
+                    verdict = verdict_by_key.get(cand.item_key)
+                    if verdict and verdict.is_relevant and verdict.confidence >= MIN_CONFIDENCE_THRESHOLD:
+                        update = VerifiedUpdate(
+                            id=f"{src.id}-{sha256_short(cand.item_key + now)[:8]}",
+                            detected_at=now,
+                            source_id=src.id,
+                            source_name=src.name,
+                            jurisdiction=src.jurisdiction,
+                            agency=src.agency,
+                            schedule=src.schedule,
+                            category=verdict.category,
+                            doc_number=verdict.doc_number or cand.doc_id,
+                            title=verdict.title or cand.title,
+                            url=cand.url,
+                            impact_level=verdict.impact_level,
+                            confidence=verdict.confidence,
+                            summary_en=verdict.summary_en,
+                            summary_pt=verdict.summary_pt,
+                            deadlines_en=verdict.deadlines_en,
+                            deadlines_pt=verdict.deadlines_pt,
+                            key_takeaways_en=verdict.key_takeaways_en,
+                            key_takeaways_pt=verdict.key_takeaways_pt,
+                            pdf_parsed=False,
+                            reason=verdict.reason,
+                            item_key=cand.item_key,
+                        )
+                        if store.add_verified_update(update):
+                            accepted += 1
+                            record.verified_updates += 1
+                            newly_verified.append(update)
+                            print(f"    [VERIFIED GAZETTE] ({verdict.impact_level.upper()}) {update.title}")
+                    else:
+                        rejected += 1
+                        record.noise_filtered_out += 1
+                print(f"  [FILTER] Accepted {accepted}, filtered out {rejected} as noise.")
+                store.mark_items_seen(src.id, items)
+            except Exception as exc:
+                print(f"  [WARN] AI verification error on Jornal MG (will retry next run): {exc}")
+        else:
+            print("  [SKIP] AI filter disabled; skipping alert generation.")
+
+    store.update_source_health(
+        SourceHealth(
+            source_id=src.id,
+            name=src.name,
+            jurisdiction=src.jurisdiction,
+            agency=src.agency,
+            schedule=src.schedule,
+            type=src.type,
+            url=src.url,
+            status="ok",
+            last_checked=now,
+            last_success=now,
+            http_status=200,
+            items_tracked=len(store.state.get("seen_items", {}).get(src.id, {})),
         )
     )
 

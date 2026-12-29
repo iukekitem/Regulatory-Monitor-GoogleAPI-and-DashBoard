@@ -50,10 +50,10 @@ SAMPLE_DOCS_HTML = """
 
 def test_sources_yaml_loads_all_configured_sources():
     sources = load_sources()
-    assert len(sources) == 31
+    assert len(sources) == 32
     daily = [s for s in sources if s.schedule == "daily"]
     weekly = [s for s in sources if s.schedule == "weekly"]
-    assert len(daily) == 5
+    assert len(daily) == 6
     assert len(weekly) == 26
 
 

@@ -1,5 +1,37 @@
 [
   {
+    "id": "mg_jornal_oficial-lemg33",
+    "detected_at": "2026-12-29T11:00:00+00:00",
+    "source_id": "mg_jornal_oficial",
+    "source_name": "Jornal Minas Gerais — Diário do Executivo (LEMG)",
+    "jurisdiction": "Minas Gerais",
+    "agency": "LEMG",
+    "schedule": "daily",
+    "category": "Portaria",
+    "doc_number": "Portaria LEMG nº 33/2026",
+    "title": "Portaria LEMG Nº 33, de 28 de Dezembro de 2026 — Credenciamento e Autorização da GLI como Entidade Certificadora em MG",
+    "url": "https://www.jornalminasgerais.mg.gov.br/pesquisa?dadosPesquisa=%7B%22PaginaAtual%22:1,%22TamanhoPagina%22:20,%22textoPesquisa%22:%22loteria%22,%22dataPublicacaoInicial%22:%222026-12-24%22,%22dataPublicacaoFinal%22:%222026-12-29%22,%22diarioExecutivo%22:true,%22diarioMunicipios%22:false,%22diarioTerceiros%22:false,%22edicaoExtra%22:false,%22diarioJudiciario%22:false,%22diarioLegislativo%22:false%7D",
+    "impact_level": "high",
+    "confidence": 1.0,
+    "summary_en": "LEMG officially grants accreditation, registration, and regulatory authorization to Gaming Laboratories International, LLC (GLI) to act as a certifying entity for lottery systems, equipment, software, and components in Minas Gerais, pursuant to Portaria LEMG nº 29/2026.",
+    "summary_pt": "A LEMG concede oficialmente o credenciamento, o registro e a autorização regulatória à Gaming Laboratories International, LLC (GLI) para atuar como entidade certificadora dos sistemas, equipamentos, programas e demais componentes das modalidades lotéricas de Minas Gerais, nos termos da Portaria LEMG nº 29/2026.",
+    "deadlines_en": "In force upon publication (December 29, 2026); valid while technical accreditation and Portaria LEMG nº 29/2026 requirements are maintained.",
+    "deadlines_pt": "Em vigor na data de sua publicação (29/12/2026); válida enquanto mantidas a acreditação e as condições da Portaria LEMG nº 29/2026.",
+    "key_takeaways_en": [
+      "Authorizes GLI to certify lottery systems, equipment, software, and related components for LEMG in Minas Gerais within its proven technical scope.",
+      "Authorization remains valid as long as accreditation and Portaria LEMG nº 29/2026 conditions are maintained (Art. 2 & Art. 8).",
+      "Loss, suspension, or cancellation of accreditation triggers administrative control measures under Arts. 8 and 14 of Portaria LEMG nº 29/2026."
+    ],
+    "key_takeaways_pt": [
+      "Autoriza a GLI a certificar sistemas, equipamentos, programas e componentes lotéricos da LEMG em Minas Gerais dentro do escopo técnico comprovado.",
+      "Validade condicionada à manutenção da acreditação e dos requisitos da Portaria LEMG nº 29/2026 (arts. 2º e 8º).",
+      "Perda, suspensão ou cancelamento da acreditação sujeita a entidade às medidas de controle dos arts. 8º e 14 da Portaria LEMG nº 29/2026."
+    ],
+    "pdf_parsed": false,
+    "reason": "Official Minas Gerais State Gazette (Diário do Executivo) publication #3000174-0 granting certifying entity authorization under Portaria LEMG nº 29/2026.",
+    "item_key": "jornal_mg:1005:1192:2026-12-29"
+  },
+  {
     "id": "mg_loteria_mineira-a970dd45",
     "detected_at": "2026-12-24T17:49:56+00:00",
     "source_id": "mg_loteria_mineira",

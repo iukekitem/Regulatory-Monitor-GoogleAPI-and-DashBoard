@@ -1,5 +1,19 @@
 [
   {
+    "run_id": "4661e2a00f",
+    "started_at": "2026-12-29T15:50:33+00:00",
+    "finished_at": "2026-12-29T15:50:34+00:00",
+    "schedule": "mg_jornal_oficial",
+    "baseline_mode": true,
+    "sources_checked": 1,
+    "sources_ok": 1,
+    "sources_failed": 0,
+    "candidates_found": 0,
+    "noise_filtered_out": 0,
+    "verified_updates": 0,
+    "notes": []
+  },
+  {
     "run_id": "8af386b7e5",
     "started_at": "2026-12-28T21:33:29+00:00",
     "finished_at": "2026-12-28T21:40:14+00:00",
