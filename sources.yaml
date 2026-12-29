@@ -108,8 +108,8 @@ sources:
     schedule: "daily"
     type: "jornal_mg"
     url: "https://www.jornalminasgerais.mg.gov.br/"
-    search_query: "Loteria do Estado de Minas Gerais"
-    notes: "Official Minas Gerais State Gazette (Diário do Executivo) — publishes binding Portarias LEMG first."
+    search_query: "loteria"
+    notes: "Official Minas Gerais State Gazette (Diário do Executivo) — broad 'loteria' search catching LEMG portarias, Governor decrees & SEDE rules."
 
   - id: pr_lottopar_atos
     name: "Lottopar — Atos Normativos"
