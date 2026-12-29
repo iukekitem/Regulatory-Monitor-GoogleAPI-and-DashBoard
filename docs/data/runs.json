@@ -4,14 +4,16 @@
     "started_at": "2026-12-29T15:50:33+00:00",
     "finished_at": "2026-12-29T15:50:34+00:00",
     "schedule": "mg_jornal_oficial",
-    "baseline_mode": true,
+    "baseline_mode": false,
     "sources_checked": 1,
     "sources_ok": 1,
     "sources_failed": 0,
-    "candidates_found": 0,
-    "noise_filtered_out": 0,
-    "verified_updates": 0,
-    "notes": []
+    "candidates_found": 2,
+    "noise_filtered_out": 1,
+    "verified_updates": 1,
+    "notes": [
+      "Initial Jornal Minas Gerais scan: verified Portaria LEMG nº 33/2026 (GLI accreditation)."
+    ]
   },
   {
     "run_id": "8af386b7e5",
