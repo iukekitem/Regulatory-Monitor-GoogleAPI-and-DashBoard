@@ -1,5 +1,37 @@
 [
   {
+    "id": "mg_jornal_oficial-3f849140",
+    "detected_at": "2026-12-30T23:10:00+00:00",
+    "source_id": "mg_jornal_oficial",
+    "source_name": "Jornal Minas Gerais — Diário do Executivo (LEMG)",
+    "jurisdiction": "Minas Gerais",
+    "agency": "LEMG / Imprensa Oficial MG",
+    "schedule": "daily",
+    "category": "Portaria",
+    "doc_number": null,
+    "title": "Acreditação de Entidade Certificadora na LEMG",
+    "url": "https://www.jornalminasgerais.mg.gov.br/pesquisa?dadosPesquisa=%7B%22PaginaAtual%22%3A1%2C%22TamanhoPagina%22%3A20%2C%22textoPesquisa%22%3A%22loteria%22%2C%22dataPublicacaoInicial%22%3A%222026-12-30%22%2C%22dataPublicacaoFinal%22%3A%222026-12-30%22%2C%22diarioExecutivo%22%3Atrue%2C%22diarioMunicipios%22%3Afalse%2C%22diarioTerceiros%22%3Afalse%2C%22edicaoExtra%22%3Afalse%2C%22diarioJudiciario%22%3Afalse%2C%22diarioLegislativo%22%3Afalse%7D",
+    "impact_level": "high",
+    "confidence": 1.0,
+    "summary_en": "Official publication from the Director-General of the State Lottery of Minas Gerais (LEMG) regarding the accreditation and operation of certifying entities within the State of Minas Gerais.",
+    "summary_pt": "Publicação oficial do Diretor-Geral da Loteria do Estado de Minas Gerais (LEMG) referente à atuação de entidade certificadora no âmbito do Estado de Minas Gerais.",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "Addresses the accreditation requirements for testing and certifying entities in Minas Gerais.",
+      "Issued by the Director-General of LEMG.",
+      "Directly impacts betting suppliers and laboratories seeking certification in the state."
+    ],
+    "key_takeaways_pt": [
+      "Trata dos requisitos de credenciamento para entidades de teste e certificação em Minas Gerais.",
+      "Emitido pelo Diretor-Geral da LEMG.",
+      "Impacta diretamente fornecedores de apostas e laboratórios que buscam certificação no estado."
+    ],
+    "pdf_parsed": false,
+    "reason": "The item is a genuine regulatory update regarding certifying entities for the State Lottery of Minas Gerais (LEMG), directly relevant to the Brazilian gambling and lottery compliance framework.",
+    "item_key": "jornal_mg:1006:1931:2026-12-30"
+  },
+  {
     "id": "mg_jornal_oficial-lemg33",
     "detected_at": "2026-12-29T11:00:00+00:00",
     "source_id": "mg_jornal_oficial",
