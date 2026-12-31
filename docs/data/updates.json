@@ -1,5 +1,65 @@
 [
   {
+    "id": "mg_jornal_oficial-30aa4c4c",
+    "detected_at": "2026-12-31T18:53:00+00:00",
+    "source_id": "mg_jornal_oficial",
+    "source_name": "Jornal Minas Gerais — Diário do Executivo (LEMG)",
+    "jurisdiction": "Minas Gerais",
+    "agency": "LEMG / Imprensa Oficial MG",
+    "schedule": "daily",
+    "category": "Portaria",
+    "doc_number": "COFIN/LEMG N 001/2026",
+    "title": "Resolução/Ato COFIN/LEMG Nº 001, de 17 de Dezembro de 2026",
+    "url": "https://www.jornalminasgerais.mg.gov.br/pesquisa?dadosPesquisa=%7B%22PaginaAtual%22%3A1%2C%22TamanhoPagina%22%3A20%2C%22textoPesquisa%22%3A%22loteria%22%2C%22dataPublicacaoInicial%22%3A%222026-12-24%22%2C%22dataPublicacaoFinal%22%3A%222026-12-24%22%2C%22diarioExecutivo%22%3Atrue%2C%22diarioMunicipios%22%3Afalse%2C%22diarioTerceiros%22%3Afalse%2C%22edicaoExtra%22%3Afalse%2C%22diarioJudiciario%22%3Afalse%2C%22diarioLegislativo%22%3Afalse%7D",
+    "impact_level": "medium",
+    "confidence": 0.95,
+    "summary_en": "Establishes goals and indicators to be met by the Lottery of the State of Minas Gerais (LEMG) and defines parameters for financial support.",
+    "summary_pt": "Estabelece metas e indicadores a serem cumpridos pela Loteria do Estado de Minas Gerais - LEMG e define os parâmetros e valores para o pagamento de ajuda de custo.",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "Sets performance goals and indicators for LEMG.",
+      "Defines parameters and amounts for financial aid payments linked to the lottery agency."
+    ],
+    "key_takeaways_pt": [
+      "Estabelece metas e indicadores de desempenho para a LEMG.",
+      "Define parâmetros e valores para pagamentos de ajuda de custo vinculados à autarquia de loteria."
+    ],
+    "pdf_parsed": false,
+    "reason": "This is a direct administrative and regulatory act (COFIN/LEMG Nº 001) targeting the governance, goals, and financial parameters of the Minas Gerais state lottery.",
+    "item_key": "jornal_mg:b9f665f824b7c1b8"
+  },
+  {
+    "id": "mg_jornal_oficial-874f3e3c",
+    "detected_at": "2026-12-31T18:53:00+00:00",
+    "source_id": "mg_jornal_oficial",
+    "source_name": "Jornal Minas Gerais — Diário do Executivo (LEMG)",
+    "jurisdiction": "Minas Gerais",
+    "agency": "LEMG / Imprensa Oficial MG",
+    "schedule": "daily",
+    "category": "Portaria",
+    "doc_number": null,
+    "title": "Diário do Executivo MG - Secretaria de Estado de Desenvolvimento Econômico / Loteria do Estado de Minas Gerais",
+    "url": "https://www.jornalminasgerais.mg.gov.br/pesquisa?dadosPesquisa=%7B%22PaginaAtual%22%3A1%2C%22TamanhoPagina%22%3A20%2C%22textoPesquisa%22%3A%22loteria%22%2C%22dataPublicacaoInicial%22%3A%222026-12-30%22%2C%22dataPublicacaoFinal%22%3A%222026-12-30%22%2C%22diarioExecutivo%22%3Atrue%2C%22diarioMunicipios%22%3Afalse%2C%22diarioTerceiros%22%3Afalse%2C%22edicaoExtra%22%3Afalse%2C%22diarioJudiciario%22%3Afalse%2C%22diarioLegislativo%22%3Afalse%7D",
+    "impact_level": "medium",
+    "confidence": 0.85,
+    "summary_en": "An official publication from Minas Gerais involving the State Secretariat of Economic Development and the Loteria do Estado de Minas Gerais (LEMG).",
+    "summary_pt": "Publicação oficial de Minas Gerais envolvendo a Secretaria de Estado de Desenvolvimento Econômico e a Loteria do Estado de Minas Gerais (LEMG).",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "Involves state-level administrative action regarding LEMG operations.",
+      "Issued via the Secretariat of Economic Development."
+    ],
+    "key_takeaways_pt": [
+      "Envolve ação administrativa estadual relacionada às operações da LEMG.",
+      "Emitido por meio da Secretaria de Estado de Desenvolvimento Econômico."
+    ],
+    "pdf_parsed": false,
+    "reason": "The snippet explicitly mentions the Loteria do Estado de Minas Gerais (LEMG) and state secretariats, indicating a relevant state lottery regulatory or administrative act.",
+    "item_key": "jornal_mg:1006:2206:2026-12-30"
+  },
+  {
     "id": "mg_jornal_oficial-3f849140",
     "detected_at": "2026-12-30T23:10:00+00:00",
     "source_id": "mg_jornal_oficial",
