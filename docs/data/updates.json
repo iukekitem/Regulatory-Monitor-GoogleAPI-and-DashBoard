@@ -1,5 +1,69 @@
 [
   {
+    "id": "dou_spa_mf_search-62a45220",
+    "detected_at": "2027-01-01T18:55:08+00:00",
+    "source_id": "dou_spa_mf_search",
+    "source_name": "DOU — Diário Oficial da União (SPA/MF & Federal Acts)",
+    "jurisdiction": "Federal",
+    "agency": "Ministry of Finance (SPA/MF · DOU)",
+    "schedule": "daily",
+    "category": "Portaria",
+    "doc_number": null,
+    "title": "Secretaria de Prêmios e Apostas amplia hipóteses de vale-brinde em ações 'compre e ganhe' e proíbe loterias como prêmio",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdXhVS2wyVHBRRm1XMEZ4TzBQTHVlQ05CdnZLeThCYmNHejdzb1VMSHpiS0Q1UmowdWt3Nmp5MHRhOXhLcTRNdFdWSUFYR0tWb0RwTzdIZFZoUFhlN3FqTkZ5SnRnY3F5cTVSQi16TW1ELWc0RFgtaFVKUGFWWlVOaDFOMmpyWndJQnNxNDhkRE5fRFhUTnZIb1R5NVpPUWcwVWc?oc=5",
+    "impact_level": "medium",
+    "confidence": 0.9,
+    "summary_en": "The Secretariat of Prizes and Betting (SPA/MF) expanded the criteria and hypotheses for voucher-prizes ('vale-brinde') in 'buy-and-win' ('compre e ganhe') commercial campaigns while expressly prohibiting lotteries as prizes.",
+    "summary_pt": "A Secretaria de Prêmios e Apostas (SPA/MF) ampliou as hipóteses de vale-brinde em ações do tipo 'compre e ganhe' e proibiu a utilização de loterias como prêmio em campanhas comerciais.",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "Expands the legal scenarios for 'vale-brinde' in 'buy-and-win' promotional actions.",
+      "Prohibits offering lottery products or tickets as promotional prizes.",
+      "Enforced by the Secretariat of Prizes and Betting (SPA/MF) for commercial promotional activities."
+    ],
+    "key_takeaways_pt": [
+      "Amplia as hipóteses legais para a modalidade 'vale-brinde' em ações promocionais do tipo 'compre e ganhe'.",
+      "Proíbe expressamente a oferta de loterias como prêmio em campanhas.",
+      "Fiscalizado pela Secretaria de Prêmios e Apostas (SPA/MF) no âmbito de promoções comerciais."
+    ],
+    "pdf_parsed": false,
+    "reason": "Official regulatory update from SPA/MF concerning commercial promotions, voucher rules, and prohibitions on lotteries as prizes.",
+    "item_key": "search:62a45220f6d845d4"
+  },
+  {
+    "id": "dou_spa_mf_search-672037d5",
+    "detected_at": "2027-01-01T18:55:08+00:00",
+    "source_id": "dou_spa_mf_search",
+    "source_name": "DOU — Diário Oficial da União (SPA/MF & Federal Acts)",
+    "jurisdiction": "Federal",
+    "agency": "Ministry of Finance (SPA/MF · DOU)",
+    "schedule": "daily",
+    "category": "Portaria",
+    "doc_number": "Portaria SPA/MF nº 3.874/2026",
+    "title": "Portaria SPA/MF 3.874/2026 (DOU): Altera a Portaria SEAE/ME nº 7.638/2022",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVHVoWlZKVmpxRFV0QXZIVGQ2T3h5bjZZMHBYTk9aRERFNkRIU3VsQndnczl5VXhZM1hXVXVhdG43YVJ6NExOdlBvMTlPMTJkZDN4X1pBeGpnRVUxRnpLRlV0VTg0Q2t5dHZtSnlLUzFCcG1DdWxwTmwyaHd1MjJMTUJBUEo2VjdQaWw2WlZhcXFjVUVEUFJraUNMa091Zlc0?oc=5",
+    "impact_level": "medium",
+    "confidence": 0.95,
+    "summary_en": "Portaria SPA/MF nº 3.874/2026, published in the DOU, officially amends previous regulations under Portaria SEAE/ME nº 7.638 of October 18, 2022, concerning promotional contests and commercial promotional campaigns.",
+    "summary_pt": "A Portaria SPA/MF nº 3.874/2026, publicada no DOU, altera formalmente as regras anteriores estabelecidas pela Portaria SEAE/ME nº 7.638, de 18 de outubro de 2022, relativas a concursos e campanhas promocionais comerciais.",
+    "deadlines_en": null,
+    "deadlines_pt": null,
+    "key_takeaways_en": [
+      "Amends commercial promotion and promotional sweepstakes regulations originally set by Portaria SEAE/ME nº 7.638/2022.",
+      "Issued by the Secretariat of Prizes and Betting (SPA/MF) under federal jurisdiction.",
+      "Applies directly to regulated entities conducting promotional marketing campaigns."
+    ],
+    "key_takeaways_pt": [
+      "Altera regulamentações de promoção comercial e sorteios promocionais originalmente estabelecidas pela Portaria SEAE/ME nº 7.638/2022.",
+      "Emitido pela Secretaria de Prêmios e Apostas (SPA/MF) no âmbito federal.",
+      "Aplica-se diretamente a entidades reguladas que conduzem campanhas de marketing promocional."
+    ],
+    "pdf_parsed": false,
+    "reason": "Official federal regulatory update published in the DOU by SPA/MF modifying previous commercial promotion rules.",
+    "item_key": "search:672037d53be83e95"
+  },
+  {
     "id": "mg_jornal_oficial-30aa4c4c",
     "detected_at": "2026-12-31T18:53:00+00:00",
     "source_id": "mg_jornal_oficial",
